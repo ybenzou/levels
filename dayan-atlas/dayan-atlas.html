@@ -102,14 +102,14 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .ring-bagua-inner{fill:none;stroke:rgba(226,192,122,.22);stroke-width:1}
 .ring-frontier{fill:none;stroke:rgba(226,192,122,.28);stroke-width:1.35;stroke-dasharray:4 10}
 .asterism{
-  fill:none;stroke:rgba(226,192,122,.42);stroke-width:1.35;
+  fill:none;stroke:rgba(236,214,160,.72);stroke-width:2.05;
   stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
 }
-.asterism.fo{stroke:rgba(143,208,184,.48)}
-.asterism.folk{stroke:rgba(212,165,116,.5)}
+.asterism.fo{stroke:rgba(159,224,200,.78)}
+.asterism.folk{stroke:rgba(224,180,132,.78)}
 .asterism-label{
-  fill:rgba(232,214,170,.72);font:11px var(--serif);
-  paint-order:stroke;stroke:rgba(8,14,12,.75);stroke-width:3px;
+  fill:rgba(245,230,190,.9);font:600 13px var(--serif);
+  paint-order:stroke;stroke:rgba(8,14,12,.88);stroke-width:4px;
   pointer-events:none;
 }
 .star-pt{fill:#f0e2b8;stroke:rgba(226,192,122,.9);stroke-width:1.1}
@@ -356,7 +356,7 @@ dialog::backdrop{background:rgba(8,16,14,.78)}
   <div class="seal" aria-hidden="true">遺<br>一</div>
   <div class="brand"><h1>大衍遗一</h1><span>世界志</span></div>
   <div class="headtools">
-    <button type="button" id="weaveToggle" aria-pressed="true" title="显示或隐藏条目之间的关联线">关联线</button>
+    <button type="button" id="weaveToggle" aria-pressed="false" title="显示或隐藏条目之间的关联线">关联线</button>
     <select id="guideSelect" aria-label="按故事线阅读"></select>
     <button type="button" id="folioOpen" title="按卷通读正文">通读一卷</button>
     <button type="button" id="searchOpen" title="按关键词搜索">搜索</button>
@@ -518,7 +518,7 @@ motionBtn.onclick = () => {
 let selected = "root";
 let revealDepth = 6; /* 兼容旧调用：始终按满深度布点，可见性由 revealR 决定 */
 let pinned = null;
-let weaving = true;
+let weaving = false; /* 默认关掉互见织线，避免盖住星座成象 */
 let thread = "all";
 let guideId = "";
 let camera = { x: 0, y: 0, k: 1 };
@@ -720,16 +720,16 @@ function normalizeConstelPts(pts) {
   return pts.map(([x, y]) => [(x - cx) / span, (y - cy) / span]);
 }
 
-/** 把局部星座点变换到父节点外侧：+Y 朝向圆心外法线（径向） */
-function placeConstelPoints(parent, localPts, scale) {
+/**
+ * 把局部星座点放到世界坐标。
+ * centerAng/centerR：星座中心极坐标；scale：座形成像素尺寸；twist：座形绕中心额外旋转。
+ */
+function placeConstelPointsAt(centerAng, centerR, localPts, scale, twist = 0) {
   const norm = normalizeConstelPts(localPts);
-  const ang = parent.ang;
-  // 星座中心落在父节点更外一截
-  const center = polar(ang, parent.r + scale * 1.15 + 36);
-  // 旋转：局部 +Y → 径向朝外（polar 的方向）
-  const cos = Math.cos(ang - Math.PI / 2);
-  const sin = Math.sin(ang - Math.PI / 2);
-  // 再让局部 +X 沿切向
+  const center = polar(centerAng, centerR);
+  const rot = centerAng - Math.PI / 2 + twist;
+  const cos = Math.cos(rot);
+  const sin = Math.sin(rot);
   return norm.map(([lx, ly]) => {
     const x = center.x + (lx * -sin + ly * cos) * scale;
     const y = center.y + (lx * cos + ly * sin) * scale;
@@ -737,7 +737,7 @@ function placeConstelPoints(parent, localPts, scale) {
   });
 }
 
-let asterisms = []; /* { ids, name, trad, path } 星象连线 */
+let asterisms = []; /* { ids, name, trad, parentId, labelX, labelY } */
 
 function layoutTree() {
   const focusPath = new Set(chain(selected).map((n) => n.id));
@@ -844,24 +844,17 @@ function layoutTree() {
     setPos(b.id, b.angle, R_VOL, { affinity: 1, dispersion: 0 });
   }
 
-  // —— 2. 外围：子节点按星座模板落位（布局成象，如北斗勺形） ——
+  // —— 2. 外围：每卷独占扇区，篇/条星座分层外推，互不压叠 ——
   asterisms = [];
   const placed = new Set(staged.keys());
+  const SECTOR = (Math.PI * 2) / 8; // 八卦一宫
 
-  function placeGroupAsConstellation(parentId) {
-    const parent = staged.get(parentId);
-    if (!parent) return;
-    const kids = visibleKids(parentId).filter((k) => !placed.has(k.id) && !baguaById.has(k.id));
-    if (!kids.length) return;
-    const trad = VOL_TRAD[volume(parentId)] || VOL_TRAD[parentId] || (sect(parentId) === "choice" ? "fo" : "yi");
-    const figure = pickConstellation(kids.length, trad, hash(parentId));
-    const scale = 52 + kids.length * 10 + (parent.kind === "卷" ? 28 : 0);
-    const worldPts = placeConstelPoints(parent, figure.pts, scale);
+  function commitConstellation(parentId, kids, figure, trad, centerAng, centerR, scale, twist) {
+    const worldPts = placeConstelPointsAt(centerAng, centerR, figure.pts, scale, twist);
     const ids = [];
     for (let i = 0; i < kids.length; i++) {
       const k = kids[i];
       const w = worldPts[i];
-      const aff = affinityScores(k.id);
       staged.set(k.id, {
         id: k.id,
         ang: w.ang,
@@ -870,101 +863,126 @@ function layoutTree() {
         y: w.y,
         a0: w.ang,
         a1: w.ang,
-        span: 0.1,
+        span: 0.08,
         hidden: 0,
         sect: sect(k.id),
         kind: k.k,
         bagua: null,
-        affinity: aff.max,
-        dispersion: aff.dispersion,
+        affinity: 1,
+        dispersion: 0,
         constel: figure.name,
         constelTrad: trad,
         constelIdx: i,
         constelParent: parentId,
+        dense: true, // 默认藏字，放大/选中再显
       });
       placed.add(k.id);
       ids.push(k.id);
     }
-    // 星象连线：按模板顺序连接（北斗勺柄→勺口）
-    const path = ids.map((id) => {
-      const p = staged.get(id);
-      return `${p.x},${p.y}`;
-    }).join(" ");
     asterisms.push({
       ids,
       name: figure.name,
       trad,
       parentId,
-      d: `M${ids.map((id) => {
-        const p = staged.get(id);
-        return `${p.x} ${p.y}`;
-      }).join(" L")}`,
+      d: `M${ids.map((id, i) => `${worldPts[i].x} ${worldPts[i].y}`).join(" L")}`,
       labelX: worldPts.reduce((s, p) => s + p.x, 0) / worldPts.length,
       labelY: worldPts.reduce((s, p) => s + p.y, 0) / worldPts.length,
+      cx: centerAng,
+      cr: centerR,
+      scale,
     });
   }
 
-  // 先按卷落篇星座，再按篇落条星座（深度优先保证父已定位）
-  for (const b of BAGUA) placeGroupAsConstellation(b.id);
-  const chapterParents = nodeList.filter((n) => n.k === "篇" && staged.has(n.id));
-  for (const ch of chapterParents) placeGroupAsConstellation(ch.id);
+  // 卷 → 篇：落在本宫扇区中轴外环
+  for (const b of BAGUA) {
+    const parent = staged.get(b.id);
+    if (!parent) continue;
+    const kids = visibleKids(b.id).filter((k) => !placed.has(k.id));
+    if (!kids.length) continue;
+    const trad = VOL_TRAD[b.id] || "yi";
+    const figure = pickConstellation(kids.length, trad, hash(b.id));
+    const scale = Math.max(90, 70 + kids.length * 18);
+    commitConstellation(b.id, kids, figure, trad, b.angle, R_VOL + 150 + scale * 0.55, scale, 0.15);
+  }
 
-  // 若仍有遗漏（无卷父等），退回相性落点
+  // 篇 → 条：在本宫扇区内按篇序错开角度与半径，避免叠在篇星座上
+  const chapters = nodeList.filter((n) => n.k === "篇" && staged.has(n.id));
+  const chaptersByVol = new Map();
+  for (const ch of chapters) {
+    const v = volume(ch.id);
+    if (!chaptersByVol.has(v)) chaptersByVol.set(v, []);
+    chaptersByVol.get(v).push(ch);
+  }
+  for (const [volId, list] of chaptersByVol) {
+    const volPos = staged.get(volId);
+    const bagua = baguaById.get(volId);
+    if (!volPos || !bagua) continue;
+    const trad = VOL_TRAD[volId] || "yi";
+    const nCh = list.length;
+    list.forEach((ch, ci) => {
+      const kids = visibleKids(ch.id).filter((k) => !placed.has(k.id));
+      if (!kids.length) return;
+      const figure = pickConstellation(kids.length, trad, hash(ch.id));
+      const scale = Math.max(100, 78 + kids.length * 16);
+      // 扇区内均分，略留边距
+      const slot = nCh <= 1 ? 0 : (ci - (nCh - 1) / 2) / nCh;
+      const ang = bagua.angle + slot * SECTOR * 0.72;
+      const ring = R_VOL + 320 + ci * (scale * 1.35 + 90) + scale * 0.6;
+      const twist = (hash(ch.id) % 7) * 0.08 - 0.24;
+      commitConstellation(ch.id, kids, figure, trad, ang, ring, scale, twist);
+    });
+  }
+
+  // 遗漏节点：甩到更外、按相性，并标 dense
   const pending = nodeList.filter((n) => isShown(n.id) && !staged.has(n.id));
   pending.sort((a, b) => depthOf(a.id) - depthOf(b.id));
   for (const n of pending) {
     const aff = affinityScores(n.id);
     const parentPos = staged.get(n.p);
     let ang = aff.empty ? (parentPos?.ang || 0) : angleFromAffinity(aff.scores);
-    const dist = aff.empty && parentPos
-      ? Math.max(90, parentPos.r - R_VOL + 110)
-      : distanceFromAffinity(n.id, aff);
-    setPos(n.id, ang, R_VOL + dist, { affinity: aff.max, dispersion: aff.dispersion });
+    const dist = (aff.empty && parentPos ? Math.max(120, parentPos.r - R_VOL + 160) : distanceFromAffinity(n.id, aff)) + 200;
+    setPos(n.id, ang, R_VOL + dist, { affinity: aff.max, dispersion: aff.dispersion, dense: true });
   }
 
-  // —— 3. 轻斥力：只拆不同星座之间的重叠，同座内保持成象 ——
-  const outer = [...staged.values()].filter((p) => depthOf(p.id) > 3);
-  const cell = 52;
-  for (let iter = 0; iter < 2; iter++) {
-    const grid = new Map();
-    for (const p of outer) {
-      const key = (Math.floor(p.x / cell) + 512) + "|" + (Math.floor(p.y / cell) + 512);
-      if (!grid.has(key)) grid.set(key, []);
-      grid.get(key).push(p);
-    }
-    for (const p of outer) {
-      const cx = Math.floor(p.x / cell), cy = Math.floor(p.y / cell);
-      for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) {
-        const bucket = grid.get((cx + ox + 512) + "|" + (cy + oy + 512));
-        if (!bucket) continue;
-        for (const q of bucket) {
-          if (q.id <= p.id) continue;
-          // 同一星座内不推，保住北斗勺形
-          if (p.constelParent && p.constelParent === q.constelParent) continue;
-          const dx = q.x - p.x, dy = q.y - p.y;
-          const d = Math.hypot(dx, dy) || 0.01;
-          const minD = 40;
-          if (d >= minD) continue;
-          const push = (minD - d) * 0.28;
-          const ux = dx / d, uy = dy / d;
-          p.x -= ux * push; p.y -= uy * push;
-          q.x += ux * push; q.y += uy * push;
-        }
-      }
-    }
-    for (const p of outer) {
+  // —— 3. 整座刚体分离：中心距不足则整组平移，保住座内相对形状 ——
+  function refreshAsterism(ast) {
+    const mx = ast.ids.reduce((s, id) => s + staged.get(id).x, 0) / ast.ids.length;
+    const my = ast.ids.reduce((s, id) => s + staged.get(id).y, 0) / ast.ids.length;
+    const mid = polarFromXY(mx, my);
+    ast.cx = mid.ang;
+    ast.cr = mid.r;
+    ast.labelX = mx;
+    ast.labelY = my;
+    ast.d = `M${ast.ids.map((id) => {
+      const p = staged.get(id);
+      return `${p.x} ${p.y}`;
+    }).join(" L")}`;
+  }
+  function shiftAsterism(ast, sx, sy) {
+    for (const id of ast.ids) {
+      const p = staged.get(id);
+      p.x += sx;
+      p.y += sy;
       const pol = polarFromXY(p.x, p.y);
       p.r = pol.r;
       p.ang = pol.ang;
     }
-    // 斥力后刷新星象折线
-    for (const a of asterisms) {
-      a.d = `M${a.ids.map((id) => {
-        const p = staged.get(id);
-        return `${p.x} ${p.y}`;
-      }).join(" L")}`;
-      a.labelX = a.ids.reduce((s, id) => s + staged.get(id).x, 0) / a.ids.length;
-      a.labelY = a.ids.reduce((s, id) => s + staged.get(id).y, 0) / a.ids.length;
+    refreshAsterism(ast);
+  }
+  for (let iter = 0; iter < 6; iter++) {
+    for (let i = 0; i < asterisms.length; i++) {
+      for (let j = i + 1; j < asterisms.length; j++) {
+        const A = asterisms[i], B = asterisms[j];
+        const pa = polar(A.cx, A.cr), pb = polar(B.cx, B.cr);
+        const dx = pb.x - pa.x, dy = pb.y - pa.y;
+        const d = Math.hypot(dx, dy) || 0.01;
+        const minD = (A.scale + B.scale) * 0.92 + 90;
+        if (d >= minD) continue;
+        const push = (minD - d) * 0.55;
+        const ux = dx / d, uy = dy / d;
+        shiftAsterism(A, -ux * push * 0.5, -uy * push * 0.5);
+        shiftAsterism(B, ux * push * 0.5, uy * push * 0.5);
+      }
     }
   }
 
@@ -981,6 +999,11 @@ function layoutTree() {
     for (const p of all) {
       if (p.kind === "卷首" || p.kind === "纲" || p.kind === "卷") {
         p.dense = false;
+        continue;
+      }
+      if (p.constel) {
+        p.dense = true;
+        p.span = 0.06;
         continue;
       }
       let near = 0;
@@ -1001,7 +1024,7 @@ function layoutTree() {
   targets = staged;
   let maxR = R_VOL;
   for (const t of targets.values()) if (t.r > maxR) maxR = t.r;
-  REVEAL_MAX = maxR + 80;
+  REVEAL_MAX = maxR + 120;
   layoutDirty = false;
 }
 
@@ -1190,19 +1213,49 @@ function tickCamera() {
 function updateLabelDensity() {
   const zoom = camera.k;
   const onPath = new Set(chain(selected).map((n) => n.id));
+  // 先按规则决定显隐，再做屏幕空间碰撞剔除
+  const candidates = [];
   for (const [id, el] of nodeEls) {
     const p = positions.get(id);
     if (!p || !el) continue;
     const focused = onPath.has(id) || id === selected;
     let show = focused;
     if (!show) {
-      if (p.kind === "卷首" || p.kind === "纲" || p.kind === "卷") show = true;
-      else if (p.kind === "篇") show = zoom >= 0.55 || !p.dense;
-      else if (p.kind === "条") show = zoom >= 0.85 || (!p.dense && zoom >= 0.7);
-      else if (p.kind === "志") show = zoom >= 1.1 && !p.dense;
+      if (p.kind === "卷首" || p.kind === "纲") show = true;
+      else if (p.kind === "卷") show = zoom >= 0.45;
+      else if (p.kind === "篇") show = zoom >= 1.25;
+      else if (p.kind === "条" || p.kind === "志") show = zoom >= 1.85;
     }
-    el.classList.toggle("dense", !show);
-    el.classList.toggle("dim", !focused && p.dense && (p.kind === "条" || p.kind === "志") && zoom < 1.2);
+    // 星座成员：未选中时不显示节点名，只靠座名
+    if (p.constel && !focused) show = false;
+    candidates.push({ id, el, p, focused, show });
+  }
+  // 屏幕碰撞：同屏标签中心距过近则藏优先级低的
+  const shown = [];
+  const priority = (c) => (c.focused ? 100 : 0) + ({ "卷首": 50, "纲": 40, "卷": 30, "篇": 20, "条": 10, "志": 5 }[c.p.kind] || 0);
+  candidates.sort((a, b) => priority(b) - priority(a));
+  for (const c of candidates) {
+    if (!c.show) {
+      c.el.classList.add("dense");
+      c.el.classList.toggle("dim", !c.focused && (c.p.kind === "条" || c.p.kind === "志"));
+      continue;
+    }
+    const scr = worldToScreen(c.p.x, c.p.y);
+    let clash = false;
+    for (const s of shown) {
+      if (Math.hypot(scr.x - s.x, scr.y - s.y) < (c.focused ? 22 : 38)) {
+        clash = true;
+        break;
+      }
+    }
+    if (clash && !c.focused) {
+      c.el.classList.add("dense");
+      c.el.classList.add("dim");
+      continue;
+    }
+    shown.push(scr);
+    c.el.classList.remove("dense");
+    c.el.classList.remove("dim");
   }
 }
 
@@ -1891,8 +1944,8 @@ function drawNodeShape(g, p, n) {
     glyph.append(svg("text", { class: "lbl", x: 0, y: 48, "text-anchor": "middle" }, n.n));
     glyph.append(svg("text", { class: "sub", x: 0, y: 62, "text-anchor": "middle" }, "太极·三教共象"));
   } else if (asStar) {
-    glyph.append(radialLabel(p, p.kind === "篇" ? 18 : 14, labelText(n.n, p.kind)));
-    glyph.append(radialLabel(p, p.kind === "篇" ? 32 : 26, `${p.constel}·星座`, "sub"));
+    // 节点名默认由 dense 隐藏；副标不再重复「某某·星座」（座名画在星象层）
+    glyph.append(radialLabel(p, p.kind === "篇" ? 16 : 13, labelText(n.n, p.kind)));
   } else {
     glyph.append(radialLabel(p, p.kind === "志" ? 20 : 26, labelText(n.n, p.kind)));
     glyph.append(radialLabel(p, p.kind === "志" ? 34 : 40, `${sym?.name || ""}${tradLabel ? "·" + tradLabel : ""}`, "sub"));
@@ -2218,7 +2271,7 @@ function pathBetween(a, b) {
   return `M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
 }
 
-/** 兄弟边合并：多子节点先汇成一条主管道，再分出短支 */
+/** 结构干管只连到骨架；星座成员不拉放射短支，成象靠星象折线 */
 function buildLinkPlan(focusSet) {
   const byParent = new Map();
   for (const [id, p] of positions) {
@@ -2233,48 +2286,68 @@ function buildLinkPlan(focusSet) {
     const pp = positions.get(par);
     const pd = depthOf(par);
     const structural = pd < 3;
-    if (structural || kids.length <= 2) {
+    const constelKids = kids.filter((k) => k.constelParent === par);
+    const plainKids = kids.filter((k) => k.constelParent !== par);
+
+    // 骨架层：照常连
+    if (structural) {
       for (const k of kids) {
         plan.push({
           key: par + ">" + k.id,
           from: pp,
           to: k,
           id: k.id,
-          mode: structural ? "trunk" : (focusSet.has(k.id) ? "branch" : "stub"),
+          mode: "trunk",
           sect: k.sect,
-          pipe: structural || focusSet.has(k.id),
+          pipe: true,
         });
       }
       continue;
     }
-    let sx = 0, sy = 0, sumR = 0;
-    for (const k of kids) {
-      const pt = polar(k.ang, 1);
-      sx += pt.x; sy += pt.y; sumR += k.r;
+
+    // 星座：父节点只连到座心，不拉到每颗星（避免放射网糊掉勺形）
+    if (constelKids.length) {
+      const ast = asterisms.find((a) => a.parentId === par && a.ids.some((id) => positions.has(id)));
+      const live = constelKids.filter((k) => positions.has(k.id));
+      if (live.length) {
+        const mx = live.reduce((s, k) => s + k.x, 0) / live.length;
+        const my = live.reduce((s, k) => s + k.y, 0) / live.length;
+        const hub = { x: mx, y: my, r: Math.hypot(mx, my), ang: Math.atan2(mx, -my) };
+        const hubFocus = live.some((k) => focusSet.has(k.id));
+        plan.push({
+          key: par + ">@constel",
+          from: pp,
+          to: hub,
+          id: par,
+          mode: hubFocus ? "branch" : "stub",
+          sect: live[0].sect,
+          pipe: hubFocus,
+          hub: true,
+        });
+        // 选中谱系时才补父→星短支，便于追踪
+        for (const k of live) {
+          if (!focusSet.has(k.id) && k.id !== selected) continue;
+          plan.push({
+            key: par + ">" + k.id,
+            from: hub,
+            to: k,
+            id: k.id,
+            mode: "branch",
+            sect: k.sect,
+            pipe: true,
+          });
+        }
+        void ast;
+      }
     }
-    const hubAng = Math.atan2(sx, -sy);
-    const hubR = (pp.r + sumR / kids.length) * 0.55 + pp.r * 0.15;
-    const hubXY = polar(hubAng, hubR);
-    const hub = { x: hubXY.x, y: hubXY.y, r: hubR, ang: hubAng, growing: kids.some((k) => k.growing) };
-    const sect = kids[0].sect;
-    const hubFocus = kids.some((k) => focusSet.has(k.id));
-    plan.push({
-      key: par + ">@hub",
-      from: pp,
-      to: hub,
-      id: par,
-      mode: "pipe",
-      sect,
-      pipe: true,
-      hub: true,
-    });
-    for (const k of kids) {
+
+    for (const k of plainKids) {
       plan.push({
         key: par + ">" + k.id,
-        from: hub,
+        from: pp,
         to: k,
         id: k.id,
-        mode: focusSet.has(k.id) || (hubFocus && depthOf(k.id) === depthOf(selected)) ? "branch" : "stub",
+        mode: focusSet.has(k.id) ? "branch" : "stub",
         sect: k.sect,
         pipe: focusSet.has(k.id),
       });
@@ -2342,8 +2415,10 @@ function drawAsterisms(guides) {
     guides.append(layer);
   }
   layer.replaceChildren();
+  const onPath = new Set(chain(selected).map((n) => n.id));
+  const zoom = camera.k;
+  const labelPlaced = [];
   for (const a of asterisms) {
-    // 仅当座内多数星已显现时描线，避免半截闪烁
     const live = a.ids.filter((id) => positions.has(id));
     if (live.length < 2) continue;
     const d = `M${live.map((id) => {
@@ -2351,13 +2426,18 @@ function drawAsterisms(guides) {
       return `${p.x} ${p.y}`;
     }).join(" L")}`;
     layer.append(svg("path", { class: `asterism ${a.trad || ""}`, d }));
-    if (live.length >= Math.ceil(a.ids.length * 0.6)) {
-      const lx = live.reduce((s, id) => s + positions.get(id).x, 0) / live.length;
-      const ly = live.reduce((s, id) => s + positions.get(id).y, 0) / live.length;
-      layer.append(svg("text", {
-        class: "asterism-label", x: lx, y: ly - 18, "text-anchor": "middle",
-      }, a.name));
-    }
+    const hot = a.ids.some((id) => onPath.has(id));
+    // 座名：放大后或谱系命中才标；并做碰撞避免座名互压
+    if (live.length < Math.ceil(a.ids.length * 0.6)) continue;
+    if (!hot && zoom < 0.95) continue;
+    const lx = live.reduce((s, id) => s + positions.get(id).x, 0) / live.length;
+    const ly = live.reduce((s, id) => s + positions.get(id).y, 0) / live.length;
+    const scr = worldToScreen(lx, ly);
+    if (!hot && labelPlaced.some((s) => Math.hypot(s.x - scr.x, s.y - scr.y) < 48)) continue;
+    labelPlaced.push(scr);
+    layer.append(svg("text", {
+      class: "asterism-label", x: lx, y: ly - 22, "text-anchor": "middle",
+    }, a.name));
   }
 }
 
@@ -2686,7 +2766,7 @@ async function playDebut() {
   render({ animate: false, keepCam: true, skipSlip: true, fitReveal: true });
   // 开场：波前扩到八卦环外，露出第一圈星座成象
   await new Promise((resolve) => {
-    const from = REVEAL_MIN, to = R_VOL + 280;
+    const from = REVEAL_MIN, to = R_VOL + 520;
     const t0 = performance.now();
     const dur = 1600;
     const tick = (now) => {
