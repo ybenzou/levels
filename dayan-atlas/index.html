@@ -47,16 +47,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
   animation:none;
 }
 .node.on .select-ring{
-  stroke:rgba(226,192,122,.85);
-  stroke-width:1.6;
-  animation:selPulse 1.8s ease-in-out infinite;
-}
-@keyframes selPulse{
-  0%,100%{stroke-opacity:.35;stroke-width:1.4}
-  50%{stroke-opacity:.95;stroke-width:2.2}
-}
-@media(prefers-reduced-motion:reduce){
-  .node.on .select-ring{animation:none;stroke-opacity:.85}
+  stroke:rgba(226,192,122,.92);
+  stroke-width:2;
+  stroke-opacity:.88;
 }
 a{color:#9ec4b3;text-underline-offset:3px}
 [hidden]{display:none!important}
@@ -107,7 +100,7 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .ring-guide{fill:none;stroke:#2a3d37;stroke-width:1;opacity:.45}
 .ring-bagua{fill:none;stroke:rgba(226,192,122,.38);stroke-width:1.5}
 .ring-bagua-inner{fill:none;stroke:rgba(226,192,122,.22);stroke-width:1}
-.ring-frontier{fill:none;stroke:rgba(226,192,122,.2);stroke-width:1.1;stroke-dasharray:3 9}
+.ring-frontier{fill:none;stroke:rgba(226,192,122,.28);stroke-width:1.35;stroke-dasharray:4 10}
 .bagua-yao{fill:none;stroke:rgba(232,205,140,.92);stroke-width:2.15;stroke-linecap:square}
 .bagua-axis{fill:none;stroke:rgba(226,192,122,.28);stroke-width:1}
 .bagua-flow{fill:none;stroke:rgba(201,169,106,.45);stroke-width:1.2;stroke-dasharray:2 8;marker-end:url(#flowArrow)}
@@ -121,44 +114,38 @@ a{color:#9ec4b3;text-underline-offset:3px}
 
 .link{
   fill:none;stroke-linecap:round;stroke-linejoin:round;
-  opacity:.5;cursor:pointer;
+  opacity:.78;cursor:pointer;
 }
-.link.steady{stroke:#d4b06a;stroke-width:1.5}
-.link.choice{stroke:#7ec4ae;stroke-width:1.35;stroke-dasharray:1.5 5.5}
+.link.steady{stroke:#e2c07a;stroke-width:2.05}
+.link.choice{stroke:#8fd0b8;stroke-width:1.85;stroke-dasharray:2 6}
 .link.trunk{
-  opacity:.96;stroke-width:2.55;
-  stroke-dasharray:7 10;
-  animation:pipe-flow 2.6s linear infinite;
+  opacity:.98;stroke-width:3.15;
+  stroke-dasharray:8 11;
 }
 .link.pipe{
-  opacity:.88;stroke-width:2.15;
-  stroke-dasharray:6 11;
-  animation:pipe-flow 2.6s linear infinite;
+  opacity:.94;stroke-width:2.65;
+  stroke-dasharray:7 12;
 }
 .link.choice.trunk,.link.choice.pipe{stroke-dasharray:3 9}
-.link.stub{opacity:.3;stroke-width:1.1}
+.link.stub{opacity:.42;stroke-width:1.45}
 .link.sprout{
-  opacity:.9;stroke-width:1.85;
-  stroke-dasharray:4 7;
-  animation:pipe-flow 1.6s linear infinite;
+  opacity:.95;stroke-width:2.35;
+  stroke-dasharray:5 8;
 }
-.link.active{opacity:1;stroke-width:2.55}
-.link.grow{opacity:.55}
-.node.arrive .glyph{animation:node-in .45s ease-out both}
+.link.active{opacity:1;stroke-width:3.4}
+.link.grow{opacity:.7}
+.node.arrive .glyph{animation:node-in .28s ease-out both}
 @keyframes node-in{
-  from{opacity:0;transform:scale(.55)}
+  from{opacity:.35;transform:scale(.82)}
   to{opacity:1;transform:scale(1)}
 }
 .link.weave{
-  stroke:#9c3b2f;stroke-width:1.45;stroke-dasharray:5 8 2 8;opacity:.4;
-  animation:pipe-flow 3.4s linear infinite;
+  stroke:#c45a4a;stroke-width:1.85;stroke-dasharray:6 9 2 9;opacity:.55;
 }
-.link.weave:hover,.link.weave.on{opacity:.95;stroke-width:1.9}
-@keyframes pipe-flow{to{stroke-dashoffset:-17}}
-@media (prefers-reduced-motion:reduce){
-  .link.trunk,.link.pipe,.link.weave{animation:none}
-}
-.flow{pointer-events:none}
+.link.weave:hover,.link.weave.on{opacity:.98;stroke-width:2.35}
+/* 去掉无限 dash 滚动，避免满屏闪烁；仅选中干管用极慢静态错位 */
+.link.active.trunk,.link.active.pipe{stroke-dashoffset:4}
+.flow{pointer-events:none;opacity:.55}
 .flow.yang{fill:#e2c07a}
 .flow.yin{fill:#8fd0b8}
 .flow.seal{fill:#d97868}
@@ -170,7 +157,7 @@ a{color:#9ec4b3;text-underline-offset:3px}
   fill:#f3e6c8;font:600 13px/1.15 var(--serif);
   paint-order:stroke;stroke:rgba(8,14,12,.92);stroke-width:4px;
   pointer-events:none;user-select:none;
-  transition:opacity .28s ease;
+  transition:none;
 }
 .node.kind-卷首 .lbl,.node.kind-纲 .lbl{font-size:14px;fill:#f7ecd4}
 .node.kind-卷 .lbl{font-size:13px;fill:#f0d9a4}
@@ -187,28 +174,51 @@ a{color:#9ec4b3;text-underline-offset:3px}
   pointer-events:none;
 }
 .node .sym{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.node.kind-纲 .sym{stroke:#c9a96a;stroke-width:1.55}
+.node.kind-纲 .sym{stroke:#d4b06a;stroke-width:2.05}
 .node.sect-choice.kind-纲 .sym{stroke:var(--jade)}
-.node.kind-卷 .sym{stroke:var(--gold);stroke-width:2.05}
-.node.kind-篇 .sym,.node.kind-篇 .hex{stroke:#9db5a6;stroke-width:1.55;fill:none;stroke-linecap:butt}
-.node.kind-条 .sym,.node.kind-条 .yao{stroke:#c9b48a;stroke-width:2.05}
-.node.kind-条 .yao-wei{fill:#e2c07a;font:700 9px var(--serif);pointer-events:none}
-.node.kind-志 .fu{stroke:#c44a3a;stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.node.kind-志 .fu-dot{fill:#c44a3a;stroke:none}
-.node.kind-志 .fu-head{stroke:#d97868;stroke-width:1.1;fill:none}
-.si-ling{fill:none;stroke:rgba(201,169,106,.85);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.yi-disk-yang{fill:#d8c89a;stroke:var(--gold);stroke-width:1.1}
-.yi-disk-yin{fill:#1a2421;stroke:var(--jade);stroke-width:1.1}
-.sym-fo{fill:none;stroke:#8fd0b8;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.sym-fo-fill{fill:rgba(143,208,184,.18);stroke:#8fd0b8;stroke-width:1.2}
-.sym-folk{fill:none;stroke:#d4a574;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.sym-folk-fill{fill:rgba(212,165,116,.2);stroke:#d4a574;stroke-width:1.2}
+.node.kind-卷 .sym{stroke:var(--gold);stroke-width:2.55}
+.node.kind-篇 .sym,.node.kind-篇 .hex{stroke:#b7cfc0;stroke-width:2.05;fill:none;stroke-linecap:butt}
+.node.kind-条 .sym,.node.kind-条 .yao{stroke:#e0c89a;stroke-width:2.55}
+.node.kind-条 .yao-wei{fill:#e2c07a;font:700 10px var(--serif);pointer-events:none}
+.node.kind-志 .fu{stroke:#d45a48;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.node.kind-志 .fu-dot{fill:#d45a48;stroke:none}
+.node.kind-志 .fu-head{stroke:#e08a78;stroke-width:1.4;fill:none}
+.si-ling{fill:none;stroke:rgba(226,192,122,.95);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.yi-disk-yang{fill:#d8c89a;stroke:var(--gold);stroke-width:1.45}
+.yi-disk-yin{fill:#1a2421;stroke:var(--jade);stroke-width:1.45}
+.sym-fo{fill:none;stroke:#9fe0c8;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.sym-fo-fill{fill:rgba(143,208,184,.28);stroke:#9fe0c8;stroke-width:1.55}
+.sym-folk{fill:none;stroke:#e0b484;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.sym-folk-fill{fill:rgba(212,165,116,.3);stroke:#e0b484;stroke-width:1.55}
 .node.on .sym,.node.on .yao,.node.on .fu{stroke:var(--gold)}
 .node.on .fu-dot{fill:var(--gold)}
 .node.dim .lbl{opacity:0}
 .node.dense .lbl,.node.dense .sub,.node.dense .trigram{opacity:0}
 .node:hover .lbl,.node.on .lbl,.node:focus-visible .lbl{opacity:1}
 .node:hover .trigram,.node.on .trigram{opacity:1}
+/* 放大后：线更粗、符更亮、标签更早可见 */
+#stage.svg-zoomed .link.steady{stroke-width:2.55}
+#stage.svg-zoomed .link.choice{stroke-width:2.35}
+#stage.svg-zoomed .link.trunk{stroke-width:3.9}
+#stage.svg-zoomed .link.pipe{stroke-width:3.3}
+#stage.svg-zoomed .link.active{stroke-width:4.2}
+#stage.svg-zoomed .link.sprout{stroke-width:2.9}
+#stage.svg-zoomed .link.weave{stroke-width:2.35;opacity:.72}
+#stage.svg-zoomed .node .sym,
+#stage.svg-zoomed .node .yao,
+#stage.svg-zoomed .node .hex,
+#stage.svg-zoomed .node .fu,
+#stage.svg-zoomed .si-ling,
+#stage.svg-zoomed .sym-fo,
+#stage.svg-zoomed .sym-folk{stroke-width:2.35}
+#stage.svg-zoomed .node.kind-卷 .sym{stroke-width:3.1}
+#stage.svg-zoomed .node .lbl{font-size:14px}
+#stage.svg-zoomed .node .sub{font-size:11px;fill:#d5e0d2}
+#stage.svg-zoomed .flow{opacity:.7}
+#stage.svg-close .link{opacity:.9}
+#stage.svg-close .node .glyph{filter:none}
+#stage.svg-close .node.kind-条 .sym,#stage.svg-close .node.kind-条 .yao{stroke-width:3.1}
+#stage.svg-close .node.kind-篇 .sym{stroke-width:2.6}
 
 /* 2.5D 古籍笺：斑驳纸面 + 多层阴影；树图节点造型不变，只统一介绍卡片 */
 .paper-card{
@@ -841,16 +851,16 @@ function fitCameraToReveal(instant) {
 
 function setRevealRadius(next, opts = {}) {
   targetRevealR = Math.max(REVEAL_MIN, Math.min(REVEAL_MAX, next));
-  const paint = () => render({
+  const paint = (fit) => render({
     relayout: false,
     skipSlip: true,
     keepCam: true,
-    fitReveal: opts.fitReveal !== false,
+    fitReveal: fit,
   });
   if (opts.immediate || !motion) {
     cancelAnimationFrame(revealRaf);
     revealR = targetRevealR;
-    paint();
+    paint(opts.fitReveal !== false);
     return;
   }
   cancelAnimationFrame(revealRaf);
@@ -858,11 +868,12 @@ function setRevealRadius(next, opts = {}) {
     const d = targetRevealR - revealR;
     if (Math.abs(d) < 0.8) {
       revealR = targetRevealR;
-      paint();
+      paint(opts.fitReveal !== false);
       return;
     }
-    revealR += d * 0.22;
-    paint();
+    revealR += d * 0.28;
+    // 展开过程中不每帧 fit 相机，避免缩放抖动闪烁；末帧再对齐
+    paint(false);
     revealRaf = requestAnimationFrame(step);
   };
   revealRaf = requestAnimationFrame(step);
@@ -894,6 +905,8 @@ function applyCamera() {
   const cx = rect.width / 2;
   const cy = rect.height / 2 + 18;
   worldG.setAttribute("transform", `translate(${cx} ${cy}) scale(${camera.k}) translate(${camera.x} ${camera.y})`);
+  stage.classList.toggle("svg-zoomed", camera.k >= 1.05);
+  stage.classList.toggle("svg-close", camera.k >= 1.45);
   updateLabelDensity();
   placeSlip();
 }
@@ -924,12 +937,12 @@ function updateLabelDensity() {
     let show = focused;
     if (!show) {
       if (p.kind === "卷首" || p.kind === "纲" || p.kind === "卷") show = true;
-      else if (p.kind === "篇") show = zoom >= 0.72 || !p.dense;
-      else if (p.kind === "条") show = zoom >= 1.05 && !p.dense;
-      else if (p.kind === "志") show = zoom >= 1.35 && !p.dense;
+      else if (p.kind === "篇") show = zoom >= 0.55 || !p.dense;
+      else if (p.kind === "条") show = zoom >= 0.85 || (!p.dense && zoom >= 0.7);
+      else if (p.kind === "志") show = zoom >= 1.1 && !p.dense;
     }
     el.classList.toggle("dense", !show);
-    el.classList.toggle("dim", !focused && p.dense && (p.kind === "条" || p.kind === "志"));
+    el.classList.toggle("dim", !focused && p.dense && (p.kind === "条" || p.kind === "志") && zoom < 1.2);
   }
 }
 
@@ -2031,52 +2044,72 @@ function drawBaguaTrigram(guides, ang, rOuter, lines) {
   }
 }
 
+let scaffoldTier = -1;
+function scaffoldTierOf(r) {
+  if (r < R_YI * 0.45) return 0;
+  if (r < R_GANG * 0.55) return 1;
+  if (r < R_VOL * 0.72) return 2;
+  return 3;
+}
+
 function drawScaffold(guides) {
-  guides.replaceChildren();
-  if (revealR >= R_YI * 0.45) {
-    guides.append(svg("circle", { class: "ring-guide", r: R_YI, cx: 0, cy: 0 }));
+  let staticG = guides.querySelector("#scaffold-static");
+  let frontier = guides.querySelector(".ring-frontier");
+  if (!staticG) {
+    staticG = svg("g", { id: "scaffold-static" });
+    guides.append(staticG);
+  }
+  if (!frontier) {
+    frontier = svg("circle", {
+      class: "ring-frontier", r: Math.max(24, revealR), cx: 0, cy: 0,
+    });
+    guides.append(frontier);
+  } else {
+    frontier.setAttribute("r", String(Math.max(24, revealR)));
+  }
+
+  const tier = scaffoldTierOf(revealR);
+  if (tier === scaffoldTier) return;
+  scaffoldTier = tier;
+  staticG.replaceChildren();
+
+  if (tier >= 1) {
+    staticG.append(svg("circle", { class: "ring-guide", r: R_YI, cx: 0, cy: 0 }));
     const yiA = polar(-Math.PI * 0.28, R_YI);
     const yiB = polar(Math.PI * 0.72, R_YI);
-    guides.append(svg("line", { class: "scaffold-yi", x1: yiA.x, y1: yiA.y, x2: yiB.x, y2: yiB.y }));
+    staticG.append(svg("line", { class: "scaffold-yi", x1: yiA.x, y1: yiA.y, x2: yiB.x, y2: yiB.y }));
   }
-  if (revealR >= R_GANG * 0.55) guides.append(svg("circle", { class: "ring-guide", r: R_GANG, cx: 0, cy: 0 }));
-  // 波前虚环（滚动距离），勿与卦盘混淆
-  guides.append(svg("circle", {
-    class: "ring-frontier", r: Math.max(24, revealR), cx: 0, cy: 0,
-  }));
-  if (revealR < R_VOL * 0.72) return;
+  if (tier >= 2) staticG.append(svg("circle", { class: "ring-guide", r: R_GANG, cx: 0, cy: 0 }));
+  if (tier < 3) return;
 
   const R_OUT = R_VOL;
   const R_IN = R_VOL - 34;
-  // 后天八卦圆盘：外圆 + 内圆，中宫留给太极
-  guides.append(svg("circle", { class: "ring-bagua", r: R_OUT, cx: 0, cy: 0 }));
-  guides.append(svg("circle", { class: "ring-bagua-inner", r: R_IN, cx: 0, cy: 0 }));
+  staticG.append(svg("circle", { class: "ring-bagua", r: R_OUT, cx: 0, cy: 0 }));
+  staticG.append(svg("circle", { class: "ring-bagua-inner", r: R_IN, cx: 0, cy: 0 }));
 
-  // 四正轴：坎北—离南、震东—兑西（后天用）
   const n = polar(0, R_IN - 8), s = polar(Math.PI, R_IN - 8);
   const e = polar(Math.PI / 2, R_IN - 8), w = polar((3 * Math.PI) / 2, R_IN - 8);
-  guides.append(svg("line", { class: "bagua-axis", x1: n.x, y1: n.y, x2: s.x, y2: s.y }));
-  guides.append(svg("line", { class: "bagua-axis", x1: e.x, y1: e.y, x2: w.x, y2: w.y }));
-  guides.append(svg("text", {
+  staticG.append(svg("line", { class: "bagua-axis", x1: n.x, y1: n.y, x2: s.x, y2: s.y }));
+  staticG.append(svg("line", { class: "bagua-axis", x1: e.x, y1: e.y, x2: w.x, y2: w.y }));
+  staticG.append(svg("text", {
     class: "bagua-dir", x: 0, y: 4, "text-anchor": "middle",
   }, "五"));
 
-  // 顺时针流行弧：帝出乎震 → … → 成言乎艮
   const flowR = (R_OUT + R_IN) / 2;
-  guides.append(svg("path", {
+  staticG.append(svg("path", {
     class: "bagua-flow",
     d: `M${polar(Math.PI / 2, flowR).x} ${polar(Math.PI / 2, flowR).y} A${flowR} ${flowR} 0 1 1 ${polar(Math.PI / 4, flowR).x} ${polar(Math.PI / 4, flowR).y}`,
   }));
 
   for (const b of BAGUA) {
     const lines = TRIGRAM_YAO[b.gua] || [true, false, true];
-    drawBaguaTrigram(guides, b.angle, R_OUT, lines);
+    drawBaguaTrigram(staticG, b.angle, R_OUT, lines);
     const label = polar(b.angle, R_OUT + 28);
     const dir = polar(b.angle, R_OUT + 44);
-    guides.append(svg("text", {
+    staticG.append(svg("text", {
       class: "bagua-mark", x: label.x, y: label.y + 4, "text-anchor": "middle",
     }, b.gua));
-    guides.append(svg("text", {
+    staticG.append(svg("text", {
       class: "bagua-dir", x: dir.x, y: dir.y + 3, "text-anchor": "middle",
     }, b.dir));
   }
@@ -2142,18 +2175,12 @@ function render(opts = {}) {
         hit.setAttribute("data-to", clickId || "");
       }
     }
-    // 静态干管/合并管也常驻粒子；谱系支路加第二颗错相粒子
-    if (motion && (L.pipe || on) && L.mode !== "stub") {
+    // 粒子只挂在选中谱系与少量干管上，避免满屏闪点
+    if (motion && on && L.mode !== "stub") {
       const kind = sect === "choice" ? "yin" : "yang";
       const phase = Math.abs(hash(L.key)) % 1800;
-      const slot = upsertFlow("f:" + L.key, L.from.x, L.from.y, L.to.x, L.to.y, kind, flows, phase);
+      upsertFlow("f:" + L.key, L.from.x, L.from.y, L.to.x, L.to.y, kind, flows, phase);
       liveFlow.add("f:" + L.key);
-      if (on) {
-        const slot2 = upsertFlow("f2:" + L.key, L.from.x, L.from.y, L.to.x, L.to.y, kind, flows, phase + 900);
-        liveFlow.add("f2:" + L.key);
-        void slot2;
-      }
-      void slot;
     }
   }
 
@@ -2177,11 +2204,6 @@ function render(opts = {}) {
     } else {
       el.setAttribute("class", cls);
       el.setAttribute("d", d);
-    }
-    if (motion) {
-      const phase = Math.abs(hash(tip.childId)) % 1200;
-      upsertFlow("f:" + key, from.x, from.y, to.x, to.y, sect === "choice" ? "yin" : "yang", flows, phase);
-      liveFlow.add("f:" + key);
     }
   }
   for (const [key, el] of [...linkEls]) {
@@ -2238,7 +2260,7 @@ function render(opts = {}) {
     }
     el.__edge = W.sample;
     el.setAttribute("aria-label", W.e.l || "关联");
-    if (motion) {
+    if (motion && W.on) {
       const phase = Math.abs(hash(key)) % 2000;
       upsertFlow("w:" + key, W.a.x, W.a.y, W.b.x, W.b.y, "seal", flows, phase);
       liveFlow.add("w:" + key);
@@ -2321,16 +2343,16 @@ function startFlow() {
       return;
     }
     frame++;
-    if (frame % 2 === 0) {
+    // 降采样 + 恒定亮度，去掉 sin 脉冲闪烁
+    if (frame % 3 === 0) {
       for (const p of pipes) {
-        const span = p.kind === "seal" ? 2400 : 2000;
+        const span = p.kind === "seal" ? 3200 : 2800;
         const u = ((now - p.t0) / span) % 1;
         const s = u * u * (3 - 2 * u);
         const x = p.ax + (p.bx - p.ax) * s;
         const y = p.ay + (p.by - p.ay) * s;
         p.beacon.setAttribute("transform", `translate(${x} ${y})`);
-        const amp = p.kind === "seal" ? 0.8 : p.kind === "yin" ? 0.62 : 0.78;
-        p.beacon.style.opacity = String(0.12 + Math.sin(u * Math.PI) * amp);
+        p.beacon.style.opacity = p.kind === "seal" ? "0.62" : "0.58";
       }
     }
     flowRaf = requestAnimationFrame(tick);
@@ -2361,8 +2383,9 @@ async function playDebut() {
       const u = Math.min(1, (now - t0) / dur);
       const e = 1 - Math.pow(1 - u, 3);
       revealR = targetRevealR = from + (to - from) * e;
-      render({ relayout: false, skipSlip: true, keepCam: true, fitReveal: true });
-      if (u < 1) requestAnimationFrame(tick);
+      const done = u >= 1;
+      render({ relayout: false, skipSlip: true, keepCam: true, fitReveal: done });
+      if (!done) requestAnimationFrame(tick);
       else resolve();
     };
     requestAnimationFrame(tick);
