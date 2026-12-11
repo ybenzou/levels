@@ -485,6 +485,10 @@ const GANG_VOLUMES = {
   after: ["history", "ends"],
 };
 
+function polar(ang, r) {
+  return { x: Math.cos(ang - Math.PI / 2) * r, y: Math.sin(ang - Math.PI / 2) * r };
+}
+
 function polarFromXY(x, y) {
   return { r: Math.hypot(x, y), ang: Math.atan2(x, -y) };
 }
