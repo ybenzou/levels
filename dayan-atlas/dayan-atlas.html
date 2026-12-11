@@ -60,21 +60,23 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
 .brand h1{margin:0;font:600 clamp(22px,3vw,34px)/1.1 var(--serif);letter-spacing:.12em}
 .brand span{color:var(--muted);font:16px var(--serif)}
-.headtools{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.headtools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .headtools button,.headtools select{
-  border:1px solid var(--line);border-radius:999px;
-  padding:5px 12px;background:rgba(18,31,28,.78);
-  font-size:13px;color:var(--ink);
+  border:1px solid rgba(232,224,200,.22);border-radius:8px;
+  padding:7px 12px;background:rgba(18,31,28,.88);
+  font:500 13px/1.2 var(--sans);color:var(--ink);
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 16px rgba(0,0,0,.22);
 }
 .headtools select{max-width:42vw}
+.headtools button:hover,.headtools select:hover{border-color:rgba(226,192,122,.45)}
 .headtools button[aria-pressed=true]{
-  background:rgba(226,192,122,.22);border-color:var(--gold);color:var(--gold)
+  background:rgba(226,192,122,.18);border-color:var(--gold);color:#f0e2b8
 }
 
 .hint{
   position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
-  z-index:7;padding:7px 14px;border-radius:999px;
-  background:rgba(11,20,18,.8);border:1px solid var(--line);
+  z-index:7;padding:8px 14px;border-radius:8px;
+  background:rgba(11,20,18,.82);border:1px solid var(--line);
   color:var(--muted);font:12px/1.4 var(--sans);
   pointer-events:none;transition:opacity .5s;
 }
@@ -142,68 +144,112 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .node .badgeTxt{fill:#fff3d8;font:8px/1 var(--sans);pointer-events:none}
 .flow{fill:var(--gold);opacity:0;pointer-events:none}
 
-#slip{
-  position:fixed;z-index:9;width:min(380px,92vw);max-height:min(72vh,640px);
-  overflow:auto;padding:18px 18px 16px;
-  color:var(--slip-ink);background:var(--slip);
-  border:1px solid #d5c9b0;border-top:4px solid var(--red);
-  border-radius:2px 10px 10px 2px;
-  box-shadow:0 18px 50px rgba(0,0,0,.35);
-  scrollbar-color:#c4b79a transparent;
+/* 2.5D 古籍笺：斑驳纸面 + 多层阴影；树图节点造型不变，只统一介绍卡片 */
+.paper-card{
+  position:relative;
+  --paper-base:#f3e6cf;
+  --paper-ink:#2a3129;
+  color:var(--paper-ink);
+  background:
+    radial-gradient(ellipse 120px 80px at 12% 18%,rgba(140,96,54,.11),transparent 70%),
+    radial-gradient(ellipse 160px 110px at 86% 78%,rgba(110,78,42,.1),transparent 72%),
+    radial-gradient(ellipse 90px 70px at 70% 22%,rgba(150,70,50,.06),transparent 65%),
+    radial-gradient(ellipse 70px 50px at 30% 88%,rgba(70,90,60,.07),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(90,70,40,.025) 0 1px,transparent 1px 3px),
+    linear-gradient(135deg,#f7edd8 0%,#efe0c4 42%,#e8d5b3 78%,#f2e6cf 100%);
+  border:1px solid rgba(120,95,60,.35);
+  border-radius:4px 14px 10px 4px;
+  box-shadow:
+    0 1px 0 rgba(255,248,230,.65) inset,
+    0 -1px 0 rgba(90,70,40,.08) inset,
+    8px 14px 0 -6px rgba(40,28,16,.12),
+    16px 28px 40px rgba(0,0,0,.38),
+    2px 4px 10px rgba(0,0,0,.22);
+  transform:perspective(900px) rotateY(-2.5deg) rotateX(1.2deg);
+  transform-origin:left center;
+  scrollbar-color:#c4b089 transparent;
 }
-#slip .crumb{color:#7a7160;font:12px/1.7 var(--sans);margin-bottom:8px}
-#slip .crumb button{color:var(--red);padding:0}
-#slip h2{margin:0 0 12px;font:600 clamp(26px,3vw,34px)/1.2 var(--serif);letter-spacing:.08em}
-#slip .verse{font:500 18px/1.65 var(--serif);margin:0 0 10px}
-#slip .marginal{margin:0 0 12px;padding-left:12px;border-left:2px solid #c4a574;font:16px/1.7 var(--serif);color:#4a5348}
-#slip .folioProse{font:16px/1.75 var(--serif);margin:0 0 10px}
-#slip .attr{color:#7a7160;font:12px/1.6 var(--sans);margin:6px 0 10px}
-#slip .sect{margin-top:14px;padding-top:10px;border-top:1px solid #ddd2bc}
-#slip .sect h3{margin:0 0 8px;font:600 13px var(--sans);color:#635d4d}
-#slip .chips{display:flex;flex-wrap:wrap;gap:6px}
-#slip .chips button,#slip .readingLink{
-  border:1px solid #d2c6ae;background:#f1e9d7;border-radius:2px;
-  padding:5px 8px;font:13px var(--serif);color:var(--slip-ink);
+.paper-card::before{
+  content:"";position:absolute;inset:10px 12px;pointer-events:none;border-radius:2px;
+  border:1px solid rgba(120,95,60,.12);
+  box-shadow:0 0 0 1px rgba(255,248,230,.25) inset;
 }
-#slip .closeSlip{
-  position:sticky;top:0;float:right;margin:-4px -4px 0 8px;
-  border:1px solid #d2c6ae;border-radius:3px;padding:3px 8px;
-  background:#efe6d4;font-size:12px;
+.paper-card::after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:10px;pointer-events:none;
+  border-radius:4px 0 0 4px;
+  background:linear-gradient(90deg,rgba(120,70,40,.18),rgba(120,70,40,.04) 55%,transparent);
+  box-shadow:2px 0 0 rgba(255,248,230,.2);
 }
 
-dialog{
-  color:var(--slip-ink);background:var(--slip);
-  border:1px solid #d5c9b0;border-top:4px solid var(--red);
-  border-radius:4px;width:min(660px,94vw);max-height:84vh;
-  padding:18px clamp(14px,3vw,32px);
+#slip{
+  position:fixed;z-index:9;width:min(400px,92vw);max-height:min(72vh,640px);
+  overflow:auto;padding:22px 22px 18px 26px;
+}
+#slip .crumb{position:relative;z-index:1;color:#6f6554;font:12px/1.7 var(--sans);margin-bottom:8px}
+#slip .crumb button{color:#8a3f32;padding:0;font:12px var(--sans);text-decoration:underline;text-underline-offset:2px}
+#slip h2{position:relative;z-index:1;margin:0 0 12px;font:600 clamp(26px,3vw,34px)/1.2 var(--serif);letter-spacing:.08em;color:#231c14}
+#slip .verse{position:relative;z-index:1;font:500 18px/1.65 var(--serif);margin:0 0 10px}
+#slip .marginal{position:relative;z-index:1;margin:0 0 12px;padding-left:12px;border-left:2px solid #b08958;font:16px/1.7 var(--serif);color:#4a5348}
+#slip .folioProse{position:relative;z-index:1;font:16px/1.75 var(--serif);margin:0 0 10px}
+#slip .attr{position:relative;z-index:1;color:#6f6554;font:12px/1.6 var(--sans);margin:6px 0 10px}
+#slip .sect{position:relative;z-index:1;margin-top:14px;padding-top:10px;border-top:1px solid rgba(120,95,60,.22)}
+#slip .sect h3{margin:0 0 8px;font:600 13px var(--sans);color:#5c5344}
+#slip .chips{display:flex;flex-wrap:wrap;gap:6px}
+#slip .chips button,#slip .readingLink{
+  border:1px solid rgba(120,95,60,.28);background:rgba(255,248,230,.55);
+  border-radius:6px;padding:6px 9px;font:13px var(--sans);color:var(--paper-ink);
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 2px 6px rgba(60,40,20,.08);
+}
+#slip .closeSlip{
+  position:sticky;top:0;float:right;z-index:2;margin:-4px -4px 0 8px;
+  border:1px solid rgba(120,95,60,.28);border-radius:6px;padding:5px 10px;
+  background:rgba(255,248,230,.7);font:12px var(--sans);
+  box-shadow:0 2px 6px rgba(60,40,20,.1);
+}
+
+dialog.paper-card{
+  position:fixed;width:min(680px,94vw);max-height:84vh;
+  padding:22px clamp(16px,3vw,34px) 20px 28px;
+  overflow:auto;
 }
 dialog::backdrop{background:rgba(8,16,14,.78)}
 .modalHead{
-  position:sticky;top:-18px;background:var(--slip);
+  position:sticky;top:-22px;z-index:2;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:8px 0;border-bottom:1px solid #ddd2bc;z-index:1;
+  padding:8px 0 10px;margin:0 0 8px;
+  border-bottom:1px solid rgba(120,95,60,.22);
+  background:linear-gradient(to bottom,rgba(243,230,207,.96),rgba(243,230,207,.88));
 }
-.modalHead h2{margin:0;font:600 22px var(--serif)}
-.btn{border:1px solid #d2c6ae;padding:5px 10px;border-radius:3px;background:#efe6d4}
-.query{margin:14px 0 6px;padding:10px;width:100%;border:1px solid #d2c6ae;background:#fffdf7}
-.res{display:block;width:100%;text-align:left;border-bottom:1px solid #ddd2bc;padding:9px 2px;color:var(--slip-ink)}
-.res small,.searchExcerpt{display:block;color:#7a7160}
+.modalHead h2{margin:0;font:600 22px var(--serif);color:#231c14}
+.btn{
+  border:1px solid rgba(120,95,60,.28);padding:6px 11px;border-radius:6px;
+  background:rgba(255,248,230,.7);font:13px var(--sans);
+  box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 2px 6px rgba(60,40,20,.08);
+}
+.query{
+  margin:14px 0 6px;padding:10px;width:100%;
+  border:1px solid rgba(120,95,60,.28);border-radius:6px;
+  background:rgba(255,250,240,.8);font:14px var(--sans);
+}
+.res{display:block;width:100%;text-align:left;border-bottom:1px solid rgba(120,95,60,.18);padding:9px 2px;color:var(--paper-ink);font:14px var(--sans)}
+.res small,.searchExcerpt{display:block;color:#6f6554}
 .pap h3{font:600 26px var(--serif);margin:16px 0 8px}
 .pap h4{font:600 18px var(--serif);margin:12px 0 4px}
 .pap p{font:16px/1.7 var(--serif);margin:6px 0}
-.pap small{color:#7a7160}
-.paperEntry{border-top:1px solid #ddd2bc;margin-top:12px;padding-top:8px}
-.classicTheme{margin:12px 0;padding:8px 0;border-top:1px solid #ddd2bc}
+.pap small{color:#6f6554}
+.paperEntry{border-top:1px solid rgba(120,95,60,.2);margin-top:12px;padding-top:8px}
+.classicTheme{margin:12px 0;padding:8px 0;border-top:1px solid rgba(120,95,60,.2)}
 .classicTheme summary{font:600 18px var(--serif);cursor:pointer}
 .correspondences{overflow:auto;margin:8px 0}
 .correspondences table{border-collapse:collapse;width:100%;font-size:13px}
-.correspondences th,.correspondences td{border:1px solid #ddd2bc;padding:5px 7px;text-align:left}
-.catalogLead{color:#7a7160}
+.correspondences th,.correspondences td{border:1px solid rgba(120,95,60,.22);padding:5px 7px;text-align:left}
+.catalogLead{color:#6f6554;font:14px/1.6 var(--sans)}
 .print{display:none}
 @media(max-width:720px){
   .brand span{display:none}
   .hint{font-size:11px;bottom:12px;max-width:92vw;text-align:center}
-  #slip{max-height:58vh}
+  #slip{max-height:58vh;transform:none}
+  dialog.paper-card{transform:none}
 }
 @media print{
   .chrome,#stage,#slip,.hint,dialog{display:none!important}
@@ -219,21 +265,21 @@ dialog::backdrop{background:rgba(8,16,14,.78)}
   <div class="seal" aria-hidden="true">遺<br>一</div>
   <div class="brand"><h1>大衍遗一</h1><span>世界志</span></div>
   <div class="headtools">
-    <button type="button" id="weaveToggle" aria-pressed="true">互见</button>
-    <select id="guideSelect" aria-label="循迹读史"></select>
-    <button type="button" id="folioOpen">展卷</button>
-    <button type="button" id="searchOpen">检索</button>
-    <button type="button" id="sourcesOpen">典籍</button>
-    <button type="button" id="motion"></button>
+    <button type="button" id="weaveToggle" aria-pressed="true" title="显示或隐藏条目之间的关联线">关联线</button>
+    <select id="guideSelect" aria-label="按故事线阅读"></select>
+    <button type="button" id="folioOpen" title="按卷通读正文">通读一卷</button>
+    <button type="button" id="searchOpen" title="按关键词搜索">搜索</button>
+    <button type="button" id="sourcesOpen" title="对照传世文献与志内写法">文献对照</button>
+    <button type="button" id="motion" title="开启动画或关闭动画"></button>
   </div>
 </header>
 
 <div id="stage" aria-label="世界谱系径向树"></div>
-<aside id="slip" hidden aria-live="polite"></aside>
-<p class="hint" id="hint">滚动解环 · 拖移观枝 · 密处藏字，近观自显</p>
+<aside id="slip" class="paper-card" hidden aria-live="polite"></aside>
+<p class="hint" id="hint">滚轮展开外圈 · 拖动平移 · 点节点阅读 · 密处放大后才显示文字</p>
 
-<dialog id="dialog">
-  <div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="close" class="btn">合卷</button></div>
+<dialog id="dialog" class="paper-card">
+  <div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="close" class="btn">关闭</button></div>
   <div id="modalBody"></div>
 </dialog>
 <div class="print" id="print"></div>
@@ -362,7 +408,7 @@ const pref = matchMedia("(prefers-reduced-motion: reduce)");
 let motion = storageRead() === null ? !pref.matches : storageRead() === "on";
 const motionBtn = $("motion");
 const syncMotion = () => {
-  motionBtn.textContent = motion ? "动效开" : "动效关";
+  motionBtn.textContent = motion ? "动画开" : "动画关";
   motionBtn.setAttribute("aria-pressed", String(motion));
 };
 syncMotion();
@@ -702,9 +748,9 @@ function comparisonNote(n) {
   const note = comparison.notes?.[n.id];
   if (!note) return null;
   const box = dom("section", "sect");
-  box.append(dom("h3", "", "校读"), dom("p", "marginal", note.note), sourceLinks(note.sources));
+  box.append(dom("h3", "", "编辑说明"), dom("p", "marginal", note.note), sourceLinks(note.sources));
   for (const t of comparison.themes.filter((t) => t.nodes.includes(n.id) || t.examples.includes(n.id))) {
-    box.append(btn("典籍主题 · " + t.n, () => showSources(t.id), "readingLink"));
+    box.append(btn("相关主题 · " + t.n, () => showSources(t.id), "readingLink"));
   }
   return box;
 }
@@ -712,7 +758,7 @@ function comparisonNote(n) {
 function fillSlip(id) {
   const n = by.get(id);
   slip.replaceChildren();
-  slip.append(btn("收起", () => closeSlip(), "closeSlip"));
+  slip.append(btn("关闭", () => closeSlip(), "closeSlip"));
   const crumb = dom("div", "crumb");
   chain(id).slice(0, -1).forEach((a) => {
     crumb.append(btn(a.n, () => selectNode(a.id)));
@@ -730,13 +776,13 @@ function fillSlip(id) {
     slip.append(dom("p", "attr", `全志 ${book.counts.total.toLocaleString("zh-CN")} 字 · 八卷各据八卦 · ${writings.length} 则遗文`));
   }
   if (bagua) slip.append(dom("p", "attr", `方位：${bagua.gua} ${bagua.mark}`));
-  if (n.v) slip.append(dom("div", "attr", `《${n.v}》 · 志内拟文`));
+  if (n.v) slip.append(dom("div", "attr", `出处：《${n.v}》 · 本志拟文`));
   const note = comparisonNote(n);
   if (note) slip.append(note);
   const kids = sub(id);
   if (kids.length) {
     const part = dom("section", "sect");
-    part.append(dom("h3", "", kids[0].text ? `条下遗文 · ${kids.length}则` : "分支"));
+    part.append(dom("h3", "", kids[0].text ? `下属遗文 · ${kids.length}则` : "下级条目"));
     const out = dom("div", "chips");
     for (const a of kids.slice(0, 24)) {
       out.append(btn(a.n, () => {
@@ -750,7 +796,7 @@ function fillSlip(id) {
   const parallels = routes(id).filter((e) => by.get(e.a) && by.get(e.b));
   if (parallels.length) {
     const part = dom("section", "sect");
-    part.append(dom("h3", "", "互见"));
+    part.append(dom("h3", "", "相关条目"));
     const out = dom("div", "chips");
     for (const e of parallels.slice(0, 12)) {
       const other = e.a === id ? e.b : e.a;
@@ -764,9 +810,9 @@ function fillSlip(id) {
   if (pinned && (pinned.a === id || pinned.b === id)) {
     const other = pinned.a === id ? pinned.b : pinned.a;
     const part = dom("section", "sect");
-    part.append(dom("h3", "", "合读 · " + pinned.l));
-    part.append(btn("对端 · " + by.get(other).n, () => selectNode(other), "readingLink"));
-    part.append(btn("解除合读", () => { pinned = null; save(); render(); }, "readingLink"));
+    part.append(dom("h3", "", "对照阅读 · " + pinned.l));
+    part.append(btn("另一端 · " + by.get(other).n, () => selectNode(other), "readingLink"));
+    part.append(btn("取消对照", () => { pinned = null; save(); render(); }, "readingLink"));
     slip.append(part);
   }
 }
@@ -801,11 +847,11 @@ function showDialog(title) {
   return body;
 }
 function showSearch() {
-  const wrap = showDialog("检索全志");
+  const wrap = showDialog("搜索全志");
   const input = dom("input", "query");
   const out = dom("div");
   input.type = "search";
-  input.placeholder = "篇名、物名或一字经辞";
+  input.placeholder = "输入篇名、人名、器物或原文关键词";
   wrap.append(input, out);
   const find = () => {
     out.replaceChildren();
@@ -818,18 +864,18 @@ function showSearch() {
       b.append(dom("strong", "", n.n), dom("small", "", chain(n.id).map((x) => x.n).join(" › ")));
       out.append(b);
     }
-    if (!found.length) out.append(dom("p", "", "志中未见此辞。"));
+    if (!found.length) out.append(dom("p", "", "没有找到相关内容。"));
   };
   input.oninput = find; find(); input.focus();
 }
 function showSources(themeId) {
-  const w = showDialog("典籍对读");
+  const w = showDialog("文献对照");
   const jump = (id) => { $("dialog").close(); revealDepth = Math.max(revealDepth, depthOf(id)); selectNode(id); };
-  w.append(dom("p", "catalogLead", "从一部典籍的本义，读到它在这部世界志里怎样变成一件事。"));
+  w.append(dom("p", "catalogLead", "对照传世文献的原义，看它在本世界志里如何被改写成故事。"));
   for (const t of comparison.themes) {
     const section = dom("details", "classicTheme");
     section.open = t.id === themeId;
-    section.append(dom("summary", "", t.n), dom("h4", "", "典籍所载"), dom("p", "", t.from));
+    section.append(dom("summary", "", t.n), dom("h4", "", "文献原义"), dom("p", "", t.from));
     if (t.table) {
       const clip = dom("div", "correspondences");
       const table = dom("table");
@@ -843,14 +889,14 @@ function showSources(themeId) {
       }
       clip.append(table); section.append(clip);
     }
-    section.append(sourceLinks(t.sources), dom("h4", "", "志内取义"), dom("p", "", t.into));
+    section.append(sourceLinks(t.sources), dom("h4", "", "世界志中的写法"), dom("p", "", t.into));
     for (const id of t.examples) section.append(btn(witnessName(id), () => jump(id), "readingLink"));
     w.append(section);
   }
 }
 function showFolio(id = volume(selected) || "law") {
   const n = by.get(id);
-  const w = showDialog("展卷");
+  const w = showDialog("通读一卷");
   w.className = "pap";
   const sel = dom("select");
   for (const bid of book.books) {
@@ -863,7 +909,7 @@ function showFolio(id = volume(selected) || "law") {
     sel,
     dom("h3", "", book.fol[id][0]),
     dom("p", "", book.fol[id][1]),
-    dom("small", "", `${bagua ? bagua.gua + bagua.mark + " · " : ""}卷首拟文 · ${n.n} ｜ 遗文 ${stats.entries} 则`)
+    dom("small", "", `${bagua ? bagua.gua + bagua.mark + " · " : ""}${n.n} ｜ 本卷遗文 ${stats.entries} 则`)
   );
   for (const c of sub(id)) {
     const group = dom("section", "paperEntry");
@@ -875,7 +921,7 @@ function showFolio(id = volume(selected) || "law") {
         const section = dom("details");
         section.append(dom("summary", "", m.n));
         for (const paragraph of m.text) section.append(dom("p", "", paragraph));
-        section.append(btn("循文入树", () => { $("dialog").close(); revealDepth = Math.max(revealDepth, depthOf(m.id)); selectNode(m.id); }, "readingLink"));
+        section.append(btn("在树上查看", () => { $("dialog").close(); revealDepth = Math.max(revealDepth, depthOf(m.id)); selectNode(m.id); }, "readingLink"));
         a.append(section);
       }
       group.append(a);
@@ -1174,7 +1220,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 const guideSelect = $("guideSelect");
-guideSelect.append(new Option("循迹读史", ""));
+guideSelect.append(new Option("选择故事线", ""));
 for (const g of book.guides || []) guideSelect.append(new Option(g.n, g.id));
 guideSelect.onchange = () => {
   guideId = guideSelect.value;
