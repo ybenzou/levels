@@ -123,7 +123,8 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .link.steady{stroke:#c9a05a;stroke-width:1.55}
 .link.choice{stroke:#6eae98;stroke-width:1.4;stroke-dasharray:1.5 5.5}
 .link.active{opacity:1;stroke-width:2.2}
-.link.growing{opacity:.12}
+.link.grow{opacity:.55}
+.node.grow{opacity:.72}
 .link.weave{stroke:#9c3b2f;stroke-width:1.2;stroke-dasharray:3 5 1 5;opacity:.45}
 .link.weave:hover,.link.weave.on{opacity:.95;stroke-width:1.75}
 .flow.yang{fill:#e2c07a}
@@ -299,7 +300,7 @@ dialog::backdrop{background:rgba(8,16,14,.78)}
 
 <div id="stage" aria-label="世界谱系径向树"></div>
 <aside id="slip" class="paper-card" hidden aria-live="polite"></aside>
-<p class="hint" id="hint">内层按八卦落位 · 外围按相性远近 · 滚轮展开 · 点节点阅读</p>
+<p class="hint" id="hint">内层按八卦落位 · 外围按相性远近 · 滚轮外拓波前 · 点节点阅读</p>
 
 <dialog id="dialog" class="paper-card">
   <div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="close" class="btn">关闭</button></div>
@@ -442,7 +443,7 @@ motionBtn.onclick = () => {
 };
 
 let selected = "root";
-let revealDepth = 3;
+let revealDepth = 6; /* 兼容旧调用：始终按满深度布点，可见性由 revealR 决定 */
 let pinned = null;
 let weaving = true;
 let thread = "all";
@@ -451,10 +452,12 @@ let camera = { x: 0, y: 0, k: 1 };
 let targetCam = { x: 0, y: 0, k: 1 };
 let positions = new Map();
 let prevPositions = new Map();
+let targets = new Map();
 let debut = true;
 let drag = null;
 let camRaf = 0;
 let flowRaf = 0;
+let revealRaf = 0;
 let animRaf = 0;
 let pipes = [];
 let nodeEls = new Map();
@@ -463,8 +466,13 @@ let weaveEls = new Map();
 let worldG = null;
 let svgRoot = null;
 let resizeRaf = 0;
+let revealR = 40;
+let targetRevealR = 40;
+let layoutDirty = true;
 
 const MAX_DEPTH = 6;
+const REVEAL_MIN = 36;
+let REVEAL_MAX = 1600;
 
 /* 内层符号骨架半径；外围按相性拉开，不再挤在同一环 */
 const R_YI = 120;
@@ -487,29 +495,21 @@ function polarFromXY(x, y) {
 }
 
 function layoutTree() {
-  prevPositions = positions;
-  positions = new Map();
   const focusPath = new Set(chain(selected).map((n) => n.id));
+  const staged = new Map();
 
   function isShown(id) {
-    if (!by.has(id)) return false;
-    const d = depthOf(id);
-    if (d <= revealDepth) return true;
-    if (focusPath.has(id)) return true;
-    const p = by.get(id).p;
-    if (p === selected) return true;
-    if (focusPath.has(p) && d <= depthOf(selected) + 1) return true;
-    return false;
+    return by.has(id);
   }
 
   function visibleKids(id) {
-    return sub(id).filter((k) => isShown(k.id));
+    return sub(id);
   }
 
   function setPos(id, ang, r, extra = {}) {
     const n = by.get(id);
     const pt = polar(ang, r);
-    positions.set(id, {
+    staged.set(id, {
       id,
       ang,
       r,
@@ -518,7 +518,7 @@ function layoutTree() {
       a0: ang,
       a1: ang,
       span: 0.12,
-      hidden: Math.max(0, sub(id).length - visibleKids(id).length),
+      hidden: 0,
       sect: sect(id),
       kind: n.k,
       bagua: baguaById.get(id) || null,
@@ -600,15 +600,14 @@ function layoutTree() {
   }
 
   // —— 2. 外围：用相性定角、用距离公式定半径（同深度不必同圆） ——
-  const pending = nodeList.filter((n) => isShown(n.id) && !positions.has(n.id));
-  // parents before children when possible
+  const pending = nodeList.filter((n) => isShown(n.id) && !staged.has(n.id));
   pending.sort((a, b) => depthOf(a.id) - depthOf(b.id));
 
   for (const n of pending) {
     const aff = affinityScores(n.id);
     let ang;
     if (aff.empty) {
-      const pp = positions.get(n.p);
+      const pp = staged.get(n.p);
       ang = pp ? pp.ang : 0;
     } else {
       ang = angleFromAffinity(aff.scores);
@@ -618,8 +617,7 @@ function layoutTree() {
     if (idx >= 0 && siblings.length > 1) {
       ang += (idx - (siblings.length - 1) / 2) * Math.min(0.28, 1.35 / siblings.length);
     }
-    // soft pull toward parent so branches remain readable
-    const parentPos = positions.get(n.p);
+    const parentPos = staged.get(n.p);
     if (parentPos && parentPos.r >= R_VOL - 1) {
       const blend = 0.16;
       const ptA = polar(ang, 1);
@@ -635,7 +633,7 @@ function layoutTree() {
   }
 
   // —— 3. 网格邻域斥力（O(n)），拉开外围叠点 ——
-  const outer = [...positions.values()].filter((p) => depthOf(p.id) > 3);
+  const outer = [...staged.values()].filter((p) => depthOf(p.id) > 3);
   const cell = 48;
   for (let iter = 0; iter < 4; iter++) {
     const grid = new Map();
@@ -673,7 +671,7 @@ function layoutTree() {
 
   // 密字：网格邻域密度
   {
-    const all = [...positions.values()];
+    const all = [...staged.values()];
     const cellD = 40;
     const grid = new Map();
     for (const p of all) {
@@ -700,6 +698,96 @@ function layoutTree() {
       p.span = Math.max(0.04, 0.2 - near * 0.03);
     }
   }
+
+  targets = staged;
+  let maxR = R_VOL;
+  for (const t of targets.values()) if (t.r > maxR) maxR = t.r;
+  REVEAL_MAX = maxR + 80;
+  layoutDirty = false;
+}
+
+/** 按 revealR 把目标位投影为可见位：波前之外的节点沿射线停在波前，连线随之外拓 */
+function materializePositions() {
+  prevPositions = positions;
+  positions = new Map();
+  const focusPath = new Set(chain(selected).map((n) => n.id));
+  for (const [id, t] of targets) {
+    const parentId = by.get(id)?.p;
+    const parentT = parentId ? targets.get(parentId) : null;
+    const parentR = parentT ? parentT.r : 0;
+    const forced = focusPath.has(id);
+    if (!forced && id !== "root" && revealR <= parentR + 0.5) continue;
+    const r = forced ? t.r : Math.min(t.r, revealR);
+    const xy = polar(t.ang, r);
+    positions.set(id, {
+      ...t,
+      r,
+      x: xy.x,
+      y: xy.y,
+      growing: !forced && r < t.r - 1,
+    });
+  }
+  for (const [id, p] of positions) {
+    const kids = sub(id);
+    p.hidden = kids.filter((k) => {
+      const c = positions.get(k.id);
+      return !c || c.growing;
+    }).length;
+  }
+}
+
+function ensureRevealCovers(id) {
+  const t = targets.get(id);
+  if (t) targetRevealR = Math.max(targetRevealR, Math.min(REVEAL_MAX, t.r + 24));
+}
+
+function fitCameraToReveal(instant) {
+  const rect = stage.getBoundingClientRect();
+  const half = Math.min(rect.width, rect.height) * 0.46;
+  const k = Math.min(1.55, Math.max(0.32, half / Math.max(revealR, R_YI)));
+  targetCam.k = k;
+  // 展开时以太极居中，便于看清波前外拓
+  if (!selected || selected === "root" || depthOf(selected) <= 2) {
+    targetCam.x = 0;
+    targetCam.y = 0;
+  }
+  if (instant || !motion) {
+    camera.k = targetCam.k;
+    if (!selected || selected === "root" || depthOf(selected) <= 2) {
+      camera.x = targetCam.x;
+      camera.y = targetCam.y;
+    }
+    applyCamera();
+  } else tickCamera();
+}
+
+function setRevealRadius(next, opts = {}) {
+  targetRevealR = Math.max(REVEAL_MIN, Math.min(REVEAL_MAX, next));
+  const paint = () => render({
+    relayout: false,
+    skipSlip: true,
+    keepCam: true,
+    fitReveal: opts.fitReveal !== false,
+  });
+  if (opts.immediate || !motion) {
+    cancelAnimationFrame(revealRaf);
+    revealR = targetRevealR;
+    paint();
+    return;
+  }
+  cancelAnimationFrame(revealRaf);
+  const step = () => {
+    const d = targetRevealR - revealR;
+    if (Math.abs(d) < 0.8) {
+      revealR = targetRevealR;
+      paint();
+      return;
+    }
+    revealR += d * 0.22;
+    paint();
+    revealRaf = requestAnimationFrame(step);
+  };
+  revealRaf = requestAnimationFrame(step);
 }
 
 function worldToScreen(x, y) {
@@ -1033,7 +1121,7 @@ function fillSlip(id) {
     const out = dom("div", "chips");
     for (const a of kids.slice(0, 24)) {
       out.append(btn(a.n, () => {
-        if (depthOf(a.id) > revealDepth) revealDepth = depthOf(a.id);
+        ensureRevealCovers(a.id);
         selectNode(a.id);
       }, ""));
     }
@@ -1110,7 +1198,7 @@ function showSearch() {
       ? nodeList.filter((n) => [n.n, n.q, n.b, n.v, ...(n.text || [])].some((x) => x?.includes(q)))
       : book.books.map((id) => by.get(id));
     for (const n of found.slice(0, 80)) {
-      const b = btn("", () => { $("dialog").close(); revealDepth = Math.max(revealDepth, depthOf(n.id)); selectNode(n.id); }, "res");
+      const b = btn("", () => { $("dialog").close(); selectNode(n.id); }, "res");
       b.append(dom("strong", "", n.n), dom("small", "", chain(n.id).map((x) => x.n).join(" › ")));
       out.append(b);
     }
@@ -1120,7 +1208,7 @@ function showSearch() {
 }
 function showSources(themeId) {
   const w = showDialog("文献对照");
-  const jump = (id) => { $("dialog").close(); revealDepth = Math.max(revealDepth, depthOf(id)); selectNode(id); };
+  const jump = (id) => { $("dialog").close(); selectNode(id); };
   w.append(dom("p", "catalogLead", "对照传世文献的原义，看它在本世界志里如何被改写成故事。"));
   for (const t of comparison.themes) {
     const section = dom("details", "classicTheme");
@@ -1171,7 +1259,7 @@ function showFolio(id = volume(selected) || "law") {
         const section = dom("details");
         section.append(dom("summary", "", m.n));
         for (const paragraph of m.text) section.append(dom("p", "", paragraph));
-        section.append(btn("在树上查看", () => { $("dialog").close(); revealDepth = Math.max(revealDepth, depthOf(m.id)); selectNode(m.id); }, "readingLink"));
+        section.append(btn("在树上查看", () => { $("dialog").close(); selectNode(m.id); }, "readingLink"));
         a.append(section);
       }
       group.append(a);
@@ -1189,28 +1277,30 @@ function save() {
 function selectNode(id, opts = {}) {
   if (!by.has(id)) return;
   selected = id;
-  if (depthOf(id) > revealDepth) revealDepth = depthOf(id);
+  layoutDirty = true;
   if (!opts.keepPinned) {
     /* pinned kept only when opening from a relation line */
   }
   save();
-  render({ animate: true });
+  render({ animate: false, skipSlip: true });
+  ensureRevealCovers(id);
+  if (targetRevealR > revealR + 1) setRevealRadius(targetRevealR, { immediate: true, fitReveal: false });
   focusCamera(id, false);
   openSlip(id);
-  // 防止 render 过程或动画把浮笺状态打乱
-  requestAnimationFrame(() => openSlip(id));
 }
 
 function openRelation(e) {
   pinned = e;
   const prefer = selected === e.a ? e.b : e.a;
   const target = by.has(prefer) ? prefer : e.a;
-  if (depthOf(target) > revealDepth) revealDepth = depthOf(target);
-  // ensure both ends can appear when possible
-  revealDepth = Math.max(revealDepth, depthOf(e.a), depthOf(e.b));
   selected = target;
+  layoutDirty = true;
   save();
-  render({ animate: true });
+  render({ animate: false, skipSlip: true });
+  ensureRevealCovers(e.a);
+  ensureRevealCovers(e.b);
+  ensureRevealCovers(target);
+  if (targetRevealR > revealR + 1) setRevealRadius(targetRevealR, { immediate: true, fitReveal: false });
   focusCamera(target, false);
   openSlip(target);
   // 在浮笺顶部强调这条关联
@@ -1261,14 +1351,18 @@ function pathBetween(a, b) {
 
 function drawScaffold(guides) {
   guides.replaceChildren();
-  if (revealDepth >= 1) {
+  if (revealR >= R_YI * 0.45) {
     guides.append(svg("circle", { class: "ring-guide", r: R_YI, cx: 0, cy: 0 }));
     const yiA = polar(-Math.PI * 0.28, R_YI);
     const yiB = polar(Math.PI * 0.72, R_YI);
     guides.append(svg("line", { class: "scaffold-yi", x1: yiA.x, y1: yiA.y, x2: yiB.x, y2: yiB.y }));
   }
-  if (revealDepth >= 2) guides.append(svg("circle", { class: "ring-guide", r: R_GANG, cx: 0, cy: 0 }));
-  if (revealDepth < 3) return;
+  if (revealR >= R_GANG * 0.55) guides.append(svg("circle", { class: "ring-guide", r: R_GANG, cx: 0, cy: 0 }));
+  // 波前环：滚动控制的 distance
+  guides.append(svg("circle", {
+    class: "ring-bagua", r: Math.max(24, revealR), cx: 0, cy: 0, opacity: ".55",
+  }));
+  if (revealR < R_VOL * 0.72) return;
 
   guides.append(svg("circle", { class: "ring-bagua", r: R_VOL, cx: 0, cy: 0 }));
 
@@ -1311,7 +1405,8 @@ function drawScaffold(guides) {
 function render(opts = {}) {
   const animate = opts.animate !== false && motion && !debut;
   const focusSet = new Set(chain(selected).map((n) => n.id));
-  layoutTree();
+  if (opts.relayout !== false || layoutDirty || !targets.size) layoutTree();
+  materializePositions();
   ensureSvg();
   const guides = worldG.querySelector("#guides");
   const links = worldG.querySelector("#links");
@@ -1344,7 +1439,8 @@ function render(opts = {}) {
   for (const [key, L] of nextLinks) {
     let el = linkEls.get(key);
     const on = focusSet.has(L.id);
-    const cls = `link ${L.to.sect === "choice" ? "choice" : "steady"}${on ? " active" : ""}`;
+    const growing = L.to.growing || L.from.growing;
+    const cls = `link ${L.to.sect === "choice" ? "choice" : "steady"}${on ? " active" : ""}${growing ? " grow" : ""}`;
     const d = pathBetween(L.from, L.to);
     if (!el) {
       const hit = svg("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14, "data-to": L.id, class: "link-hit" });
@@ -1455,7 +1551,14 @@ function render(opts = {}) {
         ev.stopPropagation();
         const id = g.getAttribute("data-node");
         const pos = positions.get(id);
-        if (pos && pos.hidden > 0) revealDepth = Math.min(MAX_DEPTH, Math.max(revealDepth, depthOf(id) + 1));
+        if (pos && pos.hidden > 0) {
+          let maxR = targetRevealR;
+          for (const k of sub(id)) {
+            const t = targets.get(k.id);
+            if (t) maxR = Math.max(maxR, t.r + 20);
+          }
+          targetRevealR = Math.min(REVEAL_MAX, maxR);
+        }
         selectNode(id);
       };
       g.addEventListener("click", activate);
@@ -1463,13 +1566,14 @@ function render(opts = {}) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(ev); }
       });
     }
-    g.className.baseVal = `node kind-${p.kind} sect-${p.sect}${p.id === selected ? " on" : ""}${p.dense ? " dense" : ""}`;
+    g.className.baseVal = `node kind-${p.kind} sect-${p.sect}${p.id === selected ? " on" : ""}${p.dense ? " dense" : ""}${p.growing ? " grow" : ""}`;
     drawNodeShape(g, p, n);
     g.setAttribute("transform", `translate(${p.x} ${p.y})`);
   }
 
   updateLabelDensity();
-  if (!opts.keepCam) focusCamera(selected, debut || !motion);
+  if (opts.fitReveal) fitCameraToReveal(true);
+  else if (!opts.keepCam) focusCamera(selected, debut || !motion);
   else applyCamera();
   if (selected && opts.openSlip !== false && !opts.skipSlip) openSlip(selected);
   if (motion && pipes.length) startFlow();
@@ -1500,20 +1604,33 @@ function startFlow() {
 
 async function playDebut() {
   ensureSvg();
-  if (!motion || pref.matches) {
-    revealDepth = 3; debut = false; render({ animate: false, keepCam: true });
-    camera = { x: 0, y: 0, k: 0.95 }; targetCam = { ...camera }; applyCamera();
-    openSlip("root"); return;
-  }
   selected = "root";
-  for (const depth of [0, 1, 2, 3]) {
-    revealDepth = depth;
-    render({ animate: depth > 0, keepCam: true });
-    camera = { x: 0, y: 0, k: 0.88 + depth * 0.04 };
-    targetCam = { ...camera };
-    applyCamera();
-    await new Promise((r) => setTimeout(r, depth === 0 ? 280 : 520));
+  revealR = REVEAL_MIN;
+  targetRevealR = REVEAL_MIN;
+  layoutDirty = true;
+  if (!motion || pref.matches) {
+    revealR = targetRevealR = R_VOL;
+    debut = false;
+    render({ animate: false, keepCam: true, skipSlip: true, fitReveal: true });
+    openSlip("root");
+    return;
   }
+  render({ animate: false, keepCam: true, skipSlip: true, fitReveal: true });
+  // 开场：波前从太极缓缓扩到八卦环
+  await new Promise((resolve) => {
+    const from = REVEAL_MIN, to = R_VOL;
+    const t0 = performance.now();
+    const dur = 1600;
+    const tick = (now) => {
+      const u = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - u, 3);
+      revealR = targetRevealR = from + (to - from) * e;
+      render({ relayout: false, skipSlip: true, keepCam: true, fitReveal: true });
+      if (u < 1) requestAnimationFrame(tick);
+      else resolve();
+    };
+    requestAnimationFrame(tick);
+  });
   debut = false;
   openSlip("root");
   setTimeout(() => hint.classList.add("fade"), 5600);
@@ -1521,25 +1638,10 @@ async function playDebut() {
 
 function onWheel(ev) {
   ev.preventDefault();
-  const rect = stage.getBoundingClientRect();
-  const cx = rect.width / 2, cy = rect.height / 2 + 18;
-  const dist = Math.hypot(ev.clientX - rect.left - cx, ev.clientY - rect.top - cy);
-  const nearCenter = dist < Math.min(rect.width, rect.height) * 0.28;
-  if (ev.deltaY > 0 && revealDepth < MAX_DEPTH && (nearCenter || camera.k < 1.25)) {
-    revealDepth += 1;
-    render({ animate: true, keepCam: true });
-    return;
-  }
-  if (ev.deltaY < 0 && revealDepth > 3 && nearCenter && depthOf(selected) <= revealDepth - 1) {
-    revealDepth -= 1;
-    if (depthOf(selected) > revealDepth) selected = chain(selected).filter((n) => depthOf(n.id) <= revealDepth).at(-1).id;
-    render({ animate: true, keepCam: true });
-    openSlip(selected);
-    return;
-  }
-  targetCam.k = Math.min(2.7, Math.max(0.45, targetCam.k * (ev.deltaY > 0 ? 0.92 : 1.08)));
-  camera.k = targetCam.k;
-  applyCamera();
+  // 滚动只推进 distance（波前半径），不切层、不弹笺、不抢缩放
+  const step = Math.max(18, Math.min(90, Math.abs(ev.deltaY) * 0.55));
+  const next = targetRevealR + (ev.deltaY > 0 ? step : -step);
+  setRevealRadius(next);
 }
 
 stage.addEventListener("wheel", onWheel, { passive: false });
@@ -1588,7 +1690,6 @@ guideSelect.onchange = () => {
   if (guideId && threadMap.has(guideId)) {
     const first = threadMap.get(guideId).links[0];
     if (first) {
-      revealDepth = Math.max(revealDepth, depthOf(first.a), depthOf(first.b));
       weaving = true; $("weaveToggle").setAttribute("aria-pressed", "true");
       selectNode(first.a); return;
     }
@@ -1616,9 +1717,12 @@ function loadHash() {
   selected = by.has(id) ? id : "root";
   if (threadMap.has(maybeGuide)) { guideId = maybeGuide; thread = maybeGuide; guideSelect.value = maybeGuide; }
   if (edgeKey) pinned = relationByPair.get(edgeKey) || null;
-  revealDepth = Math.max(3, depthOf(selected));
   debut = false;
-  render({ animate: false });
+  layoutDirty = true;
+  render({ animate: false, skipSlip: true });
+  ensureRevealCovers(selected);
+  revealR = targetRevealR = Math.max(R_VOL, targetRevealR);
+  render({ relayout: false, animate: false, skipSlip: true, fitReveal: true });
   openSlip(selected);
 }
 
