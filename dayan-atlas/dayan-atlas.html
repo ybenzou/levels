@@ -105,11 +105,14 @@ a{color:#9ec4b3;text-underline-offset:3px}
 #stage svg{display:block;width:100%;height:100%}
 
 .ring-guide{fill:none;stroke:#2a3d37;stroke-width:1;opacity:.45}
-.ring-bagua{fill:none;stroke:rgba(226,192,122,.28);stroke-width:1.4;stroke-dasharray:3 9}
-.bagua-mark{fill:rgba(226,192,122,.72);font:12px var(--serif);pointer-events:none}
-.scaffold-spoke{fill:none;stroke:rgba(226,192,122,.32);stroke-width:1.15}
-.scaffold-octagon{fill:none;stroke:rgba(226,192,122,.42);stroke-width:1.55;stroke-linejoin:round}
-.scaffold-chord{fill:none;stroke:rgba(226,192,122,.2);stroke-width:1;stroke-dasharray:5 7}
+.ring-bagua{fill:none;stroke:rgba(226,192,122,.38);stroke-width:1.5}
+.ring-bagua-inner{fill:none;stroke:rgba(226,192,122,.22);stroke-width:1}
+.ring-frontier{fill:none;stroke:rgba(226,192,122,.2);stroke-width:1.1;stroke-dasharray:3 9}
+.bagua-yao{fill:none;stroke:rgba(232,205,140,.92);stroke-width:2.15;stroke-linecap:square}
+.bagua-axis{fill:none;stroke:rgba(226,192,122,.28);stroke-width:1}
+.bagua-flow{fill:none;stroke:rgba(201,169,106,.45);stroke-width:1.2;stroke-dasharray:2 8;marker-end:url(#flowArrow)}
+.bagua-mark{fill:rgba(236,214,160,.88);font:12px var(--serif);pointer-events:none}
+.bagua-dir{fill:rgba(168,186,170,.75);font:10px var(--serif);pointer-events:none}
 .scaffold-yi{fill:none;stroke:rgba(201,169,106,.35);stroke-width:1.2;stroke-dasharray:2 7}
 .taiji-yin{fill:#1a2421;stroke:var(--gold);stroke-width:1.2}
 .taiji-yang{fill:#d8c89a;stroke:var(--gold);stroke-width:1.2}
@@ -197,8 +200,6 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .node.dense .lbl,.node.dense .sub,.node.dense .trigram{opacity:0}
 .node:hover .lbl,.node.on .lbl,.node:focus-visible .lbl{opacity:1}
 .node:hover .trigram,.node.on .trigram{opacity:1}
-.node .badge{fill:var(--cinnabar);stroke:#f6e6c9;stroke-width:.7}
-.node .badgeTxt{fill:#fff3d8;font:8px/1 var(--sans);pointer-events:none}
 
 /* 2.5D 古籍笺：斑驳纸面 + 多层阴影；树图节点造型不变，只统一介绍卡片 */
 .paper-card{
@@ -370,16 +371,16 @@ const sect = (id) => chain(id)[1]?.id || "steady";
 const volume = (id) => chain(id).find((n) => n.k === "卷")?.id;
 const branchTypes = ["卷首", "纲", "分衍", "卷", "篇", "条", "志"];
 
-/* 后天八卦方位：从正上（北坎）顺时针。八卷各据一卦。 */
+/* 文王后天八卦（流行）：坎北、离南、震东、兑西；顺时针帝出乎震。 */
 const BAGUA = [
-  { id: "history", gua: "坎", mark: "☵", name: "劫书", angle: 0 },
-  { id: "gods", gua: "艮", mark: "☶", name: "常主", angle: Math.PI / 4 },
-  { id: "rites", gua: "震", mark: "☳", name: "仪典", angle: Math.PI / 2 },
-  { id: "ends", gua: "巽", mark: "☴", name: "成真", angle: (3 * Math.PI) / 4 },
-  { id: "folk", gua: "离", mark: "☲", name: "人世", angle: Math.PI },
-  { id: "nature", gua: "坤", mark: "☷", name: "性本", angle: (5 * Math.PI) / 4 },
-  { id: "law", gua: "兑", mark: "☱", name: "天经", angle: (3 * Math.PI) / 2 },
-  { id: "world", gua: "乾", mark: "☰", name: "两间", angle: (7 * Math.PI) / 4 },
+  { id: "history", gua: "坎", mark: "☵", name: "劫书", dir: "北", luoshu: 1, angle: 0 },
+  { id: "gods", gua: "艮", mark: "☶", name: "常主", dir: "东北", luoshu: 8, angle: Math.PI / 4 },
+  { id: "rites", gua: "震", mark: "☳", name: "仪典", dir: "东", luoshu: 3, angle: Math.PI / 2 },
+  { id: "ends", gua: "巽", mark: "☴", name: "成真", dir: "东南", luoshu: 4, angle: (3 * Math.PI) / 4 },
+  { id: "folk", gua: "离", mark: "☲", name: "人世", dir: "南", luoshu: 9, angle: Math.PI },
+  { id: "nature", gua: "坤", mark: "☷", name: "性本", dir: "西南", luoshu: 2, angle: (5 * Math.PI) / 4 },
+  { id: "law", gua: "兑", mark: "☱", name: "天经", dir: "西", luoshu: 7, angle: (3 * Math.PI) / 2 },
+  { id: "world", gua: "乾", mark: "☰", name: "两间", dir: "西北", luoshu: 6, angle: (7 * Math.PI) / 4 },
 ];
 const baguaById = new Map(BAGUA.map((b) => [b.id, b]));
 
@@ -970,7 +971,12 @@ function ensureSvg() {
   const grad = svg("radialGradient", { id: "rootFill", cx: "35%", cy: "30%", r: "75%" });
   grad.append(svg("stop", { offset: "0%", "stop-color": "#3a4a40" }));
   grad.append(svg("stop", { offset: "100%", "stop-color": "#1a2823" }));
-  defs.append(grad);
+  const arrow = svg("marker", {
+    id: "flowArrow", viewBox: "0 0 8 8", refX: "7", refY: "4",
+    markerWidth: "5", markerHeight: "5", orient: "auto",
+  });
+  arrow.append(svg("path", { d: "M0,0 L8,4 L0,8 Z", fill: "rgba(201,169,106,.7)" }));
+  defs.append(grad, arrow);
   worldG = svg("g", { id: "world" });
   worldG.append(
     svg("g", { id: "guides", "aria-hidden": "true" }),
@@ -1072,16 +1078,11 @@ function drawNodeShape(g, p, n) {
     glyph.append(radialLabel(p, 28, labelText(n.n, p.kind)));
     glyph.append(radialLabel(p, 42, sx.name, "sub"));
   } else if (p.kind === "卷") {
-    // 八卦：三爻卦象（无圆底）
-    const gua = p.bagua?.gua;
-    const lines = TRIGRAM_YAO[gua] || [true, false, true];
-    [-8, 0, 8].forEach((yy, i) => appendYao(glyph, yy, 13, lines[i], "sym"));
-    if (p.bagua) {
-      glyph.append(svg("text", {
-        class: "trigram", x: 0, y: -20, "text-anchor": "middle",
-      }, `${p.bagua.mark}${p.bagua.gua}`));
-    }
-    glyph.append(radialLabel(p, 30, labelText(n.n, p.kind)));
+    // 卷位点在卦盘上：爻象由后天圆图承担，节点只点出卷名
+    glyph.append(svg("circle", {
+      class: "fu-dot", cx: 0, cy: 0, r: 3.2, fill: "rgba(226,192,122,.85)",
+    }));
+    glyph.append(radialLabel(p, 18, labelText(n.n, p.kind)));
   } else if (p.kind === "篇") {
     // 洛书九宫星点（篇为宫）
     const h = Math.abs(hash(p.id));
@@ -1138,15 +1139,6 @@ function drawNodeShape(g, p, n) {
     glyph.append(radialLabel(p, 20, labelText(n.n, p.kind)));
   }
 
-  if (p.hidden > 0) {
-    // 余数以星点提示，不用方徽
-    glyph.append(svg("path", {
-      class: "badge",
-      d: "M14,4 L15.5,9.5 L21,10 L16.8,13.5 L18.2,19 L14,15.8 L9.8,19 L11.2,13.5 L7,10 L12.5,9.5 Z",
-      fill: "var(--cinnabar)", stroke: "#f6e6c9", "stroke-width": 0.7,
-    }));
-    glyph.append(svg("text", { class: "badgeTxt", x: 14, y: 14, "text-anchor": "middle" }, p.hidden > 99 ? "99+" : String(p.hidden)));
-  }
   g.append(glyph);
 }
 
@@ -1547,6 +1539,35 @@ function upsertFlow(key, ax, ay, bx, by, kind, flowsG, phase = 0) {
   return slot;
 }
 
+/** 在圆周上画一卦三爻：初爻靠外，上爻靠内，爻画切于半径（文王后天圆图） */
+function drawBaguaTrigram(guides, ang, rOuter, lines) {
+  const half = 13;
+  const gap = 5.2;
+  const tx = Math.cos(ang) * half;
+  const ty = Math.sin(ang) * half;
+  for (let i = 0; i < 3; i++) {
+    const rr = rOuter - 6 - i * gap;
+    const c = polar(ang, rr);
+    if (lines[i]) {
+      guides.append(svg("line", {
+        class: "bagua-yao",
+        x1: c.x - tx, y1: c.y - ty, x2: c.x + tx, y2: c.y + ty,
+      }));
+    } else {
+      const gx = Math.cos(ang) * 2.6;
+      const gy = Math.sin(ang) * 2.6;
+      guides.append(svg("line", {
+        class: "bagua-yao",
+        x1: c.x - tx, y1: c.y - ty, x2: c.x - gx, y2: c.y - gy,
+      }));
+      guides.append(svg("line", {
+        class: "bagua-yao",
+        x1: c.x + gx, y1: c.y + gy, x2: c.x + tx, y2: c.y + ty,
+      }));
+    }
+  }
+}
+
 function drawScaffold(guides) {
   guides.replaceChildren();
   if (revealR >= R_YI * 0.45) {
@@ -1556,47 +1577,45 @@ function drawScaffold(guides) {
     guides.append(svg("line", { class: "scaffold-yi", x1: yiA.x, y1: yiA.y, x2: yiB.x, y2: yiB.y }));
   }
   if (revealR >= R_GANG * 0.55) guides.append(svg("circle", { class: "ring-guide", r: R_GANG, cx: 0, cy: 0 }));
-  // 波前环：滚动控制的 distance
+  // 波前虚环（滚动距离），勿与卦盘混淆
   guides.append(svg("circle", {
-    class: "ring-bagua", r: Math.max(24, revealR), cx: 0, cy: 0, opacity: ".55",
+    class: "ring-frontier", r: Math.max(24, revealR), cx: 0, cy: 0,
   }));
   if (revealR < R_VOL * 0.72) return;
 
-  guides.append(svg("circle", { class: "ring-bagua", r: R_VOL, cx: 0, cy: 0 }));
+  const R_OUT = R_VOL;
+  const R_IN = R_VOL - 34;
+  // 后天八卦圆盘：外圆 + 内圆，中宫留给太极
+  guides.append(svg("circle", { class: "ring-bagua", r: R_OUT, cx: 0, cy: 0 }));
+  guides.append(svg("circle", { class: "ring-bagua-inner", r: R_IN, cx: 0, cy: 0 }));
 
-  // 八卦方位辐射线：太极 → 八卷
-  const pts = BAGUA.map((b) => ({ b, ...polar(b.angle, R_VOL) }));
-  for (const p of pts) {
-    guides.append(svg("line", { class: "scaffold-spoke", x1: 0, y1: 0, x2: p.x, y2: p.y }));
-  }
+  // 四正轴：坎北—离南、震东—兑西（后天用）
+  const n = polar(0, R_IN - 8), s = polar(Math.PI, R_IN - 8);
+  const e = polar(Math.PI / 2, R_IN - 8), w = polar((3 * Math.PI) / 2, R_IN - 8);
+  guides.append(svg("line", { class: "bagua-axis", x1: n.x, y1: n.y, x2: s.x, y2: s.y }));
+  guides.append(svg("line", { class: "bagua-axis", x1: e.x, y1: e.y, x2: w.x, y2: w.y }));
+  guides.append(svg("text", {
+    class: "bagua-dir", x: 0, y: 4, "text-anchor": "middle",
+  }, "五"));
 
-  // 后天八卦外接八边形：把符号骨架连成可读图形
-  let oct = "";
-  for (let i = 0; i < pts.length; i++) {
-    const p = pts[i];
-    oct += (i ? "L" : "M") + p.x + " " + p.y + " ";
-  }
-  oct += "Z";
-  guides.append(svg("path", { class: "scaffold-octagon", d: oct }));
+  // 顺时针流行弧：帝出乎震 → … → 成言乎艮
+  const flowR = (R_OUT + R_IN) / 2;
+  guides.append(svg("path", {
+    class: "bagua-flow",
+    d: `M${polar(Math.PI / 2, flowR).x} ${polar(Math.PI / 2, flowR).y} A${flowR} ${flowR} 0 1 1 ${polar(Math.PI / 4, flowR).x} ${polar(Math.PI / 4, flowR).y}`,
+  }));
 
-  // 四纲到所属两卷的弦，强调「象」的分组
-  for (const [gang, vols] of Object.entries(GANG_VOLUMES)) {
-    const gp = positions.get(gang);
-    if (!gp) continue;
-    for (const vid of vols) {
-      const vp = positions.get(vid);
-      if (!vp) continue;
-      guides.append(svg("line", {
-        class: "scaffold-chord", x1: gp.x, y1: gp.y, x2: vp.x, y2: vp.y,
-      }));
-    }
-  }
-
-  for (const p of pts) {
-    const label = polar(p.b.angle, R_VOL + 42);
+  for (const b of BAGUA) {
+    const lines = TRIGRAM_YAO[b.gua] || [true, false, true];
+    drawBaguaTrigram(guides, b.angle, R_OUT, lines);
+    const label = polar(b.angle, R_OUT + 28);
+    const dir = polar(b.angle, R_OUT + 44);
     guides.append(svg("text", {
       class: "bagua-mark", x: label.x, y: label.y + 4, "text-anchor": "middle",
-    }, `${p.b.mark}${p.b.gua}`));
+    }, b.gua));
+    guides.append(svg("text", {
+      class: "bagua-dir", x: dir.x, y: dir.y + 3, "text-anchor": "middle",
+    }, b.dir));
   }
 }
 
