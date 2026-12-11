@@ -276,7 +276,7 @@ dialog::backdrop{background:rgba(8,16,14,.78)}
 
 <div id="stage" aria-label="世界谱系径向树"></div>
 <aside id="slip" class="paper-card" hidden aria-live="polite"></aside>
-<p class="hint" id="hint">滚轮展开外圈 · 拖动平移 · 点节点阅读 · 密处放大后才显示文字</p>
+<p class="hint" id="hint">内层按八卦落位 · 外围按相性远近 · 滚轮展开 · 点节点阅读</p>
 
 <dialog id="dialog" class="paper-card">
   <div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="close" class="btn">关闭</button></div>
@@ -440,10 +440,21 @@ let worldG = null;
 let svgRoot = null;
 
 const MAX_DEPTH = 6;
-const ringR = (d) => (d === 0 ? 0 : 78 + d * 98);
 
-function polar(ang, r) {
-  return { x: Math.cos(ang - Math.PI / 2) * r, y: Math.sin(ang - Math.PI / 2) * r };
+/* 内层符号骨架半径；外围不再按深度画同心圆 */
+const R_YI = 108;
+const R_GANG = 198;
+const R_VOL = 305;
+
+const GANG_VOLUMES = {
+  pattern: ["law", "nature"],
+  border: ["world", "folk"],
+  respond: ["rites", "gods"],
+  after: ["history", "ends"],
+};
+
+function polarFromXY(x, y) {
+  return { r: Math.hypot(x, y), ang: Math.atan2(x, -y) };
 }
 
 function layoutTree() {
@@ -451,119 +462,188 @@ function layoutTree() {
   positions = new Map();
   const focusPath = new Set(chain(selected).map((n) => n.id));
 
-  function kidsOf(id) {
-    return sub(id).filter((k) => {
-      const kd = depthOf(k.id);
-      if (kd <= revealDepth) return true;
-      if (focusPath.has(k.id)) return true;
-      if (id === selected) return true;
-      if (focusPath.has(id) && kd <= depthOf(selected) + 1) return true;
-      return false;
-    });
-  }
-
-  function weight(id) {
-    const kids = kidsOf(id);
-    if (!kids.length) {
-      return sub(id).length ? Math.sqrt(leafWeight.get(id) || 1) : 1;
-    }
-    return kids.reduce((s, k) => s + weight(k.id), 0);
-  }
-
-  function place(id, a0, a1) {
-    const n = by.get(id);
+  function isShown(id) {
+    if (!by.has(id)) return false;
     const d = depthOf(id);
-    let ang = (a0 + a1) / 2;
-    const bagua = baguaById.get(id);
-    if (bagua && d === 3) {
-      // snap volumes toward bagua bearings while staying in parent wedge
-      const target = bagua.angle;
-      const mid = (a0 + a1) / 2;
-      const span = a1 - a0;
-      let delta = ((target - mid + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-      ang = mid + Math.max(-span * 0.35, Math.min(span * 0.35, delta * 0.85));
-    }
-    const r = ringR(d);
+    if (d <= revealDepth) return true;
+    if (focusPath.has(id)) return true;
+    const p = by.get(id).p;
+    if (p === selected) return true;
+    if (focusPath.has(p) && d <= depthOf(selected) + 1) return true;
+    return false;
+  }
+
+  function visibleKids(id) {
+    return sub(id).filter((k) => isShown(k.id));
+  }
+
+  function setPos(id, ang, r, extra = {}) {
+    const n = by.get(id);
     const pt = polar(ang, r);
-    const kids = kidsOf(id);
-    const hidden = sub(id).length - kids.length;
-    const span = a1 - a0;
     positions.set(id, {
-      id, ang, r, x: pt.x, y: pt.y, a0, a1, span, hidden,
-      sect: sect(id), kind: n.k, bagua,
+      id,
+      ang,
+      r,
+      x: pt.x,
+      y: pt.y,
+      a0: ang,
+      a1: ang,
+      span: 0.12,
+      hidden: Math.max(0, sub(id).length - visibleKids(id).length),
+      sect: sect(id),
+      kind: n.k,
+      bagua: baguaById.get(id) || null,
+      ...extra,
     });
+  }
 
-    if (!kids.length) return;
-
-    // If placing children that include volumes, allocate wedges biased to bagua order
-    const volKids = kids.filter((k) => baguaById.has(k.id));
-    if (volKids.length && volKids.length === kids.length) {
-      const sorted = [...kids].sort((a, b) => baguaById.get(a.id).angle - baguaById.get(b.id).angle);
-      const weights = sorted.map((k) => weight(k.id));
-      const total = weights.reduce((s, w) => s + w, 0) || 1;
-      let a = a0;
-      sorted.forEach((k, i) => {
-        const wspan = (a1 - a0) * (weights[i] / total);
-        place(k.id, a, a + wspan);
-        a += wspan;
-      });
-      return;
+  /** 相性：对本卦的归属 + 互见牵连到其他卦的分量 */
+  function affinityScores(id) {
+    const scores = new Map(BAGUA.map((b) => [b.id, 0]));
+    const vol = volume(id);
+    if (vol && scores.has(vol)) scores.set(vol, scores.get(vol) + 4);
+    for (const e of routes(id)) {
+      const other = e.a === id ? e.b : e.a;
+      const ov = volume(other);
+      if (ov && scores.has(ov)) scores.set(ov, scores.get(ov) + 1.6);
     }
-
-    const weights = kids.map((k) => weight(k.id));
-    const total = weights.reduce((s, w) => s + w, 0) || 1;
-    let a = a0;
-    kids.forEach((k, i) => {
-      const wspan = (a1 - a0) * (weights[i] / total);
-      place(k.id, a, a + wspan);
-      a += wspan;
-    });
+    const parentId = by.get(id)?.p;
+    const pv = parentId ? volume(parentId) : null;
+    if (pv && scores.has(pv)) scores.set(pv, scores.get(pv) + 1.1);
+    let sum = 0;
+    for (const v of scores.values()) sum += v;
+    if (sum <= 0) {
+      if (vol && scores.has(vol)) {
+        scores.set(vol, 1);
+        sum = 1;
+      } else return { scores, max: 0, dispersion: 1, empty: true };
+    }
+    let max = 0;
+    for (const [k, v] of scores) {
+      const w = v / sum;
+      scores.set(k, w);
+      if (w > max) max = w;
+    }
+    return { scores, max, dispersion: 1 - max, empty: false };
   }
 
-  // 太极居中；阴阳两仪各据半圆
-  const rootNode = by.get("root");
-  positions.set("root", {
-    id: "root", ang: 0, r: 0, x: 0, y: 0, a0: 0, a1: Math.PI * 2, span: Math.PI * 2,
-    hidden: 0, sect: "steady", kind: rootNode.k, bagua: null,
-  });
-  const rootKids = kidsOf("root");
-  const steady = rootKids.find((k) => k.id === "steady") || rootKids[0];
-  const choice = rootKids.find((k) => k.id === "choice") || rootKids[1];
-  if (steady) place(steady.id, -Math.PI * 0.02, Math.PI * 0.98);
-  if (choice && choice !== steady) place(choice.id, Math.PI * 0.98, Math.PI * 1.98);
-  else if (!choice && rootKids.length) {
-    const weights = rootKids.map((k) => weight(k.id));
-    const total = weights.reduce((s, w) => s + w, 0) || 1;
-    let a = 0;
-    rootKids.forEach((k, i) => {
-      const span = Math.PI * 2 * (weights[i] / total);
-      place(k.id, a, a + span);
-      a += span;
-    });
+  function angleFromAffinity(scores) {
+    let sx = 0, sy = 0;
+    for (const b of BAGUA) {
+      const w = scores.get(b.id) || 0;
+      if (!w) continue;
+      const pt = polar(b.angle, 1);
+      sx += w * pt.x;
+      sy += w * pt.y;
+    }
+    if (Math.abs(sx) < 1e-9 && Math.abs(sy) < 1e-9) return 0;
+    return Math.atan2(sx, -sy);
   }
 
-  // density flags per ring
-  const byDepth = new Map();
+  /**
+   * 外围距离：不是「第几层就多远」，而是
+   * - 越专属某一卦（相性高）→ 越靠近该卦卷位
+   * - 越被多卦互见牵走（分散度高）→ 越推向外围
+   * - 谱系深度只作轻量修正
+   */
+  function distanceFromAffinity(id, aff) {
+    const depthExtra = Math.max(0, depthOf(id) - 3);
+    return 36 + depthExtra * 48 + aff.dispersion * 155 + (1 - aff.max) * 85;
+  }
+
+  // —— 1. 内层符号骨架：太极 → 两仪 → 四纲 → 八卦八卷 ——
+  setPos("root", 0, 0);
+  if (isShown("steady")) setPos("steady", -Math.PI * 0.28, R_YI);
+  if (isShown("choice")) setPos("choice", Math.PI * 0.72, R_YI);
+
+  for (const [gang, vols] of Object.entries(GANG_VOLUMES)) {
+    if (!isShown(gang)) continue;
+    const scores = new Map(BAGUA.map((b) => [b.id, vols.includes(b.id) ? 1 : 0]));
+    const sum = [...scores.values()].reduce((a, b) => a + b, 0) || 1;
+    for (const [k, v] of scores) scores.set(k, v / sum);
+    setPos(gang, angleFromAffinity(scores), R_GANG);
+  }
+
+  for (const b of BAGUA) {
+    if (!isShown(b.id)) continue;
+    setPos(b.id, b.angle, R_VOL, { affinity: 1, dispersion: 0 });
+  }
+
+  // —— 2. 外围：用相性定角、用距离公式定半径（同深度不必同圆） ——
+  const pending = nodeList.filter((n) => isShown(n.id) && !positions.has(n.id));
+  // parents before children when possible
+  pending.sort((a, b) => depthOf(a.id) - depthOf(b.id));
+
+  for (const n of pending) {
+    const aff = affinityScores(n.id);
+    let ang;
+    if (aff.empty) {
+      const pp = positions.get(n.p);
+      ang = pp ? pp.ang : 0;
+    } else {
+      ang = angleFromAffinity(aff.scores);
+    }
+    const siblings = (n.p ? visibleKids(n.p) : []).filter((k) => !baguaById.has(k.id) && !["steady", "choice", "pattern", "border", "respond", "after"].includes(k.id));
+    const idx = siblings.findIndex((k) => k.id === n.id);
+    if (idx >= 0 && siblings.length > 1) {
+      ang += (idx - (siblings.length - 1) / 2) * Math.min(0.1, 0.55 / siblings.length);
+    }
+    // soft pull toward parent so branches remain readable
+    const parentPos = positions.get(n.p);
+    if (parentPos && parentPos.r >= R_VOL - 1) {
+      const blend = 0.22;
+      const ptA = polar(ang, 1);
+      const ptB = polar(parentPos.ang, 1);
+      const sx = ptA.x * (1 - blend) + ptB.x * blend;
+      const sy = ptA.y * (1 - blend) + ptB.y * blend;
+      ang = Math.atan2(sx, -sy);
+    }
+    const dist = aff.empty && parentPos
+      ? Math.max(40, parentPos.r - R_VOL + 56)
+      : distanceFromAffinity(n.id, aff);
+    setPos(n.id, ang, R_VOL + dist, { affinity: aff.max, dispersion: aff.dispersion });
+  }
+
+  // —— 3. 轻度斥力，避免外围叠成一团，但仍保持相性距离量级 ——
+  for (let iter = 0; iter < 10; iter++) {
+    const outer = [...positions.values()].filter((p) => depthOf(p.id) > 3);
+    for (let i = 0; i < outer.length; i++) {
+      for (let j = i + 1; j < outer.length; j++) {
+        const a = outer[i], b = outer[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 0.01;
+        const minD = a.kind === "志" || b.kind === "志" ? 15 : 24;
+        if (d >= minD) continue;
+        const push = (minD - d) * 0.32;
+        const ux = dx / d, uy = dy / d;
+        a.x -= ux * push; a.y -= uy * push;
+        b.x += ux * push; b.y += uy * push;
+      }
+    }
+    for (const p of outer) {
+      const pol = polarFromXY(p.x, p.y);
+      // keep outside volume ring
+      p.r = Math.max(R_VOL + 24, pol.r);
+      p.ang = pol.ang;
+      const pt = polar(p.ang, p.r);
+      p.x = pt.x; p.y = pt.y;
+    }
+  }
+
+  // 密字：按局部邻域密度，而非「在同一圆环上」
   for (const p of positions.values()) {
-    if (!byDepth.has(p.kind === "志" ? 6 : depthOf(p.id))) {
-      byDepth.set(depthOf(p.id), []);
+    if (p.kind === "卷首" || p.kind === "纲" || p.kind === "卷") {
+      p.dense = false;
+      continue;
     }
-    byDepth.get(depthOf(p.id)).push(p);
-  }
-  for (const [, ring] of byDepth) {
-    const n = ring.length || 1;
-    const avgSpan = (Math.PI * 2) / n;
-    for (const p of ring) {
-      const local = p.span || avgSpan;
-      p.dense =
-        p.kind === "志" ||
-        (depthOf(p.id) >= 4 && local < 0.14) ||
-        (depthOf(p.id) >= 5 && local < 0.22) ||
-        (depthOf(p.id) >= 3 && n > 14 && local < 0.18);
-      // zoom can override later in paint
+    let near = 0;
+    for (const q of positions.values()) {
+      if (q.id === p.id) continue;
+      if (Math.hypot(q.x - p.x, q.y - p.y) < 36) near++;
     }
+    p.dense = p.kind === "志" || near >= 3 || (p.dispersion || 0) > 0.55;
+    p.span = Math.max(0.04, 0.2 - near * 0.03);
   }
-  return kidsOf;
 }
 
 function worldToScreen(x, y) {
@@ -977,13 +1057,13 @@ function render(opts = {}) {
   const nodes = worldG.querySelector("#nodes");
 
   guides.replaceChildren();
-  for (let d = 1; d <= Math.min(revealDepth, 5); d++) {
-    guides.append(svg("circle", { class: d === 3 ? "ring-bagua" : "ring-guide", r: ringR(d), cx: 0, cy: 0 }));
-  }
-  // bagua compass labels on volume ring
+  // 只画内层符号骨架参考，不把外围锁死在同心圆上
+  if (revealDepth >= 1) guides.append(svg("circle", { class: "ring-guide", r: R_YI, cx: 0, cy: 0 }));
+  if (revealDepth >= 2) guides.append(svg("circle", { class: "ring-guide", r: R_GANG, cx: 0, cy: 0 }));
   if (revealDepth >= 3) {
+    guides.append(svg("circle", { class: "ring-bagua", r: R_VOL, cx: 0, cy: 0 }));
     for (const b of BAGUA) {
-      const pt = polar(b.angle, ringR(3) + 28);
+      const pt = polar(b.angle, R_VOL + 30);
       guides.append(svg("text", {
         class: "bagua-mark", x: pt.x, y: pt.y + 4, "text-anchor": "middle",
       }, `${b.mark}${b.gua}`));
