@@ -118,15 +118,30 @@ a{color:#9ec4b3;text-underline-offset:3px}
 
 .link{
   fill:none;stroke-linecap:round;stroke-linejoin:round;
-  opacity:.5;cursor:pointer;
+  opacity:.42;cursor:pointer;
 }
-.link.steady{stroke:#c9a05a;stroke-width:1.55}
-.link.choice{stroke:#6eae98;stroke-width:1.4;stroke-dasharray:1.5 5.5}
-.link.active{opacity:1;stroke-width:2.2}
-.link.grow{opacity:.55}
+.link.steady{stroke:#c9a05a;stroke-width:1.45}
+.link.choice{stroke:#6eae98;stroke-width:1.3;stroke-dasharray:1.5 5.5}
+.link.trunk,.link.pipe{
+  opacity:.78;stroke-width:2.05;
+  stroke-dasharray:6 11;
+  animation:pipe-flow 2.6s linear infinite;
+}
+.link.choice.trunk,.link.choice.pipe{stroke-dasharray:3 9}
+.link.stub{opacity:.26;stroke-width:1.05}
+.link.active{opacity:1;stroke-width:2.35}
+.link.grow{opacity:.5}
 .node.grow{opacity:.72}
-.link.weave{stroke:#9c3b2f;stroke-width:1.2;stroke-dasharray:3 5 1 5;opacity:.45}
-.link.weave:hover,.link.weave.on{opacity:.95;stroke-width:1.75}
+.link.weave{
+  stroke:#9c3b2f;stroke-width:1.45;stroke-dasharray:5 8 2 8;opacity:.4;
+  animation:pipe-flow 3.4s linear infinite;
+}
+.link.weave:hover,.link.weave.on{opacity:.95;stroke-width:1.9}
+@keyframes pipe-flow{to{stroke-dashoffset:-17}}
+@media (prefers-reduced-motion:reduce){
+  .link.trunk,.link.pipe,.link.weave{animation:none}
+}
+.flow{pointer-events:none}
 .flow.yang{fill:#e2c07a}
 .flow.yin{fill:#8fd0b8}
 .flow.seal{fill:#d97868}
@@ -166,7 +181,6 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .node:hover .trigram,.node.on .trigram{opacity:1}
 .node .badge{fill:var(--cinnabar);stroke:#f6e6c9;stroke-width:.7}
 .node .badgeTxt{fill:#fff3d8;font:8px/1 var(--sans);pointer-events:none}
-.flow{opacity:0;pointer-events:none}
 
 /* 2.5D 古籍笺：斑驳纸面 + 多层阴影；树图节点造型不变，只统一介绍卡片 */
 .paper-card{
@@ -440,6 +454,12 @@ motionBtn.onclick = () => {
   motion = !motion;
   try { localStorage.setItem("dayan-tree-motion-v3", motion ? "on" : "off"); } catch {}
   syncMotion();
+  flowRunning = false;
+  cancelAnimationFrame(flowRaf);
+  if (!motion) {
+    for (const [, slot] of flowEls) slot.beacon.style.opacity = "0";
+  }
+  render({ relayout: false, skipSlip: true, keepCam: true });
 };
 
 let selected = "root";
@@ -460,9 +480,11 @@ let flowRaf = 0;
 let revealRaf = 0;
 let animRaf = 0;
 let pipes = [];
+let flowRunning = false;
 let nodeEls = new Map();
 let linkEls = new Map();
 let weaveEls = new Map();
+let flowEls = new Map();
 let worldG = null;
 let svgRoot = null;
 let resizeRaf = 0;
@@ -1331,22 +1353,132 @@ function weaveEdges() {
       .map((l) => relationByPair.get(l.a + "~" + l.b) || { a: l.a, b: l.b, l: l.l || "循迹" })
       .filter((e) => visible.has(e.a) && visible.has(e.b));
   }
-  // 默认只画与当前选中谱系相交的互见，避免上百条红线拖垮绘制
-  if (!guideId && thread === "all" && selected && selected !== "root") {
-    const focus = new Set(chain(selected).map((n) => n.id));
-    const near = edges.filter((e) => focus.has(e.a) || focus.has(e.b));
-    if (near.length) edges = near;
-    else edges = edges.slice(0, 24);
-  } else if (!guideId && thread === "all") {
-    edges = edges.slice(0, 36);
+
+  const focus = new Set(chain(selected).map((n) => n.id));
+  // 按「卷↔卷」合并互见，同卷内部只保留与当前谱系相交的少量线
+  const bundles = new Map();
+  const locals = [];
+  for (const e of edges) {
+    const va = volume(e.a) || e.a;
+    const vb = volume(e.b) || e.b;
+    if (va === vb) {
+      if (focus.has(e.a) || focus.has(e.b) || selected === "root") {
+        if (focus.has(e.a) || focus.has(e.b)) locals.push(e);
+      }
+      continue;
+    }
+    const key = va < vb ? va + "~" + vb : vb + "~" + va;
+    if (!bundles.has(key)) bundles.set(key, { a: va, b: vb, l: e.l || "互见", members: [], sample: e });
+    const b = bundles.get(key);
+    b.members.push(e);
+    if (focus.has(e.a) || focus.has(e.b)) b.sample = e;
   }
-  return edges;
+
+  let merged = [...bundles.values()].map((b) => ({
+    a: b.a,
+    b: b.b,
+    l: (b.l || "互见") + (b.members.length > 1 ? ` ·${b.members.length}` : ""),
+    count: b.members.length,
+    sample: b.sample,
+  }));
+
+  // 根视图只保留跨卷主干；深入时叠加与谱系相关的局部线
+  if (!guideId && thread === "all") {
+    if (selected === "root" || depthOf(selected) <= 2) {
+      merged = merged.filter((b) => b.count >= 2 || baguaById.has(b.a)).slice(0, 16);
+      return merged;
+    }
+    const nearVol = new Set(chain(selected).map((n) => volume(n.id)).filter(Boolean));
+    merged = merged.filter((b) => nearVol.has(b.a) || nearVol.has(b.b) || b.count >= 3);
+    return [...merged, ...locals.slice(0, 8)];
+  }
+  return [...merged, ...locals.slice(0, 12)];
 }
 
 function pathBetween(a, b) {
   const mx = (a.x + b.x) / 2;
   const my = (a.y + b.y) / 2;
   return `M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
+}
+
+/** 兄弟边合并：多子节点先汇成一条主管道，再分出短支 */
+function buildLinkPlan(focusSet) {
+  const byParent = new Map();
+  for (const [id, p] of positions) {
+    if (id === "root") continue;
+    const par = by.get(id)?.p;
+    if (!par || !positions.has(par)) continue;
+    if (!byParent.has(par)) byParent.set(par, []);
+    byParent.get(par).push(p);
+  }
+  const plan = [];
+  for (const [par, kids] of byParent) {
+    const pp = positions.get(par);
+    const pd = depthOf(par);
+    const structural = pd < 3;
+    if (structural || kids.length <= 2) {
+      for (const k of kids) {
+        plan.push({
+          key: par + ">" + k.id,
+          from: pp,
+          to: k,
+          id: k.id,
+          mode: structural ? "trunk" : (focusSet.has(k.id) ? "branch" : "stub"),
+          sect: k.sect,
+          pipe: structural || focusSet.has(k.id),
+        });
+      }
+      continue;
+    }
+    let sx = 0, sy = 0, sumR = 0;
+    for (const k of kids) {
+      const pt = polar(k.ang, 1);
+      sx += pt.x; sy += pt.y; sumR += k.r;
+    }
+    const hubAng = Math.atan2(sx, -sy);
+    const hubR = (pp.r + sumR / kids.length) * 0.55 + pp.r * 0.15;
+    const hubXY = polar(hubAng, hubR);
+    const hub = { x: hubXY.x, y: hubXY.y, r: hubR, ang: hubAng, growing: kids.some((k) => k.growing) };
+    const sect = kids[0].sect;
+    const hubFocus = kids.some((k) => focusSet.has(k.id));
+    plan.push({
+      key: par + ">@hub",
+      from: pp,
+      to: hub,
+      id: par,
+      mode: "pipe",
+      sect,
+      pipe: true,
+      hub: true,
+    });
+    for (const k of kids) {
+      plan.push({
+        key: par + ">" + k.id,
+        from: hub,
+        to: k,
+        id: k.id,
+        mode: focusSet.has(k.id) || (hubFocus && depthOf(k.id) === depthOf(selected)) ? "branch" : "stub",
+        sect: k.sect,
+        pipe: focusSet.has(k.id),
+      });
+    }
+  }
+  return plan;
+}
+
+function upsertFlow(key, ax, ay, bx, by, kind, flowsG, phase = 0) {
+  let slot = flowEls.get(key);
+  if (!slot) {
+    const beacon = svg("circle", { class: `flow ${kind}`, r: kind === "yin" ? 1.9 : kind === "seal" ? 2.0 : 2.3 });
+    flowsG.append(beacon);
+    slot = { beacon, kind, t0: performance.now() - phase };
+    flowEls.set(key, slot);
+  } else {
+    slot.beacon.setAttribute("class", `flow ${kind}`);
+    slot.kind = kind;
+  }
+  slot.ax = ax; slot.ay = ay; slot.bx = bx; slot.by = by;
+  return slot;
 }
 
 function drawScaffold(guides) {
@@ -1416,18 +1548,10 @@ function render(opts = {}) {
 
   drawScaffold(guides);
 
-  // links
-  const nextLinks = new Map();
-  pipes = [];
-  flows.replaceChildren();
-  for (const [id, p] of positions) {
-    if (id === "root") continue;
-    const par = by.get(id).p;
-    const pp = positions.get(par);
-    if (!pp) continue;
-    const key = par + ">" + id;
-    nextLinks.set(key, { from: pp, to: p, id, par });
-  }
+  // links：结构干管 + 兄弟合并管道 + 短支
+  const linkPlan = buildLinkPlan(focusSet);
+  const nextLinks = new Map(linkPlan.map((L) => [L.key, L]));
+  const liveFlow = new Set();
   for (const [key, el] of [...linkEls]) {
     if (!nextLinks.has(key)) {
       const hit = el.previousSibling;
@@ -1436,60 +1560,74 @@ function render(opts = {}) {
       linkEls.delete(key);
     }
   }
-  for (const [key, L] of nextLinks) {
-    let el = linkEls.get(key);
-    const on = focusSet.has(L.id);
+  for (const L of linkPlan) {
+    let el = linkEls.get(L.key);
+    const on = focusSet.has(L.id) || (L.hub && [...focusSet].some((id) => by.get(id)?.p === L.id));
     const growing = L.to.growing || L.from.growing;
-    const cls = `link ${L.to.sect === "choice" ? "choice" : "steady"}${on ? " active" : ""}${growing ? " grow" : ""}`;
+    const sect = L.sect === "choice" ? "choice" : "steady";
+    const cls = `link ${sect} ${L.mode}${on ? " active" : ""}${growing ? " grow" : ""}`;
     const d = pathBetween(L.from, L.to);
+    const clickId = L.hub ? null : L.id;
     if (!el) {
-      const hit = svg("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14, "data-to": L.id, class: "link-hit" });
+      const hit = svg("path", {
+        d, fill: "none", stroke: "transparent", "stroke-width": L.mode === "stub" ? 10 : 14,
+        "data-to": clickId || "", class: "link-hit",
+      });
       hit.style.pointerEvents = "stroke";
       hit.addEventListener("click", (ev) => {
         ev.stopPropagation();
         const to = hit.getAttribute("data-to");
         if (to) selectNode(to);
       });
-      el = svg("path", { class: cls, d, "data-to": L.id });
+      el = svg("path", { class: cls, d, "data-to": clickId || "" });
       el.style.pointerEvents = "none";
       links.append(hit, el);
-      linkEls.set(key, el);
+      linkEls.set(L.key, el);
     } else {
       el.setAttribute("class", cls);
       el.setAttribute("d", d);
-      el.setAttribute("data-to", L.id);
+      el.setAttribute("data-to", clickId || "");
       const hit = el.previousSibling;
       if (hit && hit.classList && hit.classList.contains("link-hit")) {
         hit.setAttribute("d", d);
-        hit.setAttribute("data-to", L.id);
+        hit.setAttribute("data-to", clickId || "");
       }
     }
-    // 粒子只挂在当前谱系（最多数条），避免几百次 getPointAtLength
-    if (motion && on && depthOf(L.id) <= depthOf(selected) + 1) {
-      const kind = L.to.sect === "choice" ? "yin" : "yang";
-      const beacon = svg("circle", { class: `flow ${kind}`, r: kind === "yin" ? 2.0 : 2.4 });
-      flows.append(beacon);
-      pipes.push({
-        ax: L.from.x, ay: L.from.y, bx: L.to.x, by: L.to.y,
-        beacon, t0: performance.now() + depthOf(L.id) * 80, kind,
-      });
+    // 静态干管/合并管也常驻粒子；谱系支路加第二颗错相粒子
+    if (motion && (L.pipe || on) && L.mode !== "stub") {
+      const kind = sect === "choice" ? "yin" : "yang";
+      const phase = Math.abs(hash(L.key)) % 1800;
+      const slot = upsertFlow("f:" + L.key, L.from.x, L.from.y, L.to.x, L.to.y, kind, flows, phase);
+      liveFlow.add("f:" + L.key);
+      if (on) {
+        const slot2 = upsertFlow("f2:" + L.key, L.from.x, L.from.y, L.to.x, L.to.y, kind, flows, phase + 900);
+        liveFlow.add("f2:" + L.key);
+        void slot2;
+      }
+      void slot;
     }
   }
 
-  // weaves（复用节点，避免每次整表重建）
+  // weaves：卷级合并弧
   const nextWeaves = new Map();
   for (const e of weaveEdges()) {
     const a = positions.get(e.a), b = positions.get(e.b);
     if (!a || !b) continue;
     const key = e.a < e.b ? e.a + "~" + e.b : e.b + "~" + e.a;
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    const lift = 36 + Math.hypot(a.x - b.x, a.y - b.y) * 0.12;
+    const lift = 28 + Math.hypot(a.x - b.x, a.y - b.y) * 0.1;
     const hyp = Math.hypot(b.x - a.x, b.y - a.y) || 1;
     const nx = -((b.y - a.y) / hyp) * lift;
     const ny = ((b.x - a.x) / hyp) * lift;
     const d = `M${a.x} ${a.y} Q${mx + nx} ${my + ny} ${b.x} ${b.y}`;
-    const on = pinned && ((pinned.a === e.a && pinned.b === e.b) || (pinned.a === e.b && pinned.b === e.a));
-    nextWeaves.set(key, { e, d, on, a, b });
+    const sample = e.sample || e;
+    const on = pinned && (
+      (pinned.a === sample.a && pinned.b === sample.b) ||
+      (pinned.a === sample.b && pinned.b === sample.a) ||
+      (volume(pinned.a) === e.a && volume(pinned.b) === e.b) ||
+      (volume(pinned.a) === e.b && volume(pinned.b) === e.a)
+    );
+    nextWeaves.set(key, { e, sample, d, on, a, b });
   }
   for (const [key, el] of [...weaveEls]) {
     if (!nextWeaves.has(key)) {
@@ -1515,17 +1653,22 @@ function render(opts = {}) {
       const hit = el.previousSibling;
       if (hit && hit.classList && hit.classList.contains("link-hit")) hit.setAttribute("d", W.d);
     }
-    el.__edge = W.e;
+    el.__edge = W.sample;
     el.setAttribute("aria-label", W.e.l || "关联");
-    if (motion && W.on) {
-      const beacon = svg("circle", { class: "flow seal", r: 2.1 });
-      flows.append(beacon);
-      pipes.push({
-        ax: W.a.x, ay: W.a.y, bx: W.b.x, by: W.b.y,
-        beacon, t0: performance.now(), kind: "seal", quad: true,
-      });
+    if (motion) {
+      const phase = Math.abs(hash(key)) % 2000;
+      upsertFlow("w:" + key, W.a.x, W.a.y, W.b.x, W.b.y, "seal", flows, phase);
+      liveFlow.add("w:" + key);
     }
   }
+
+  for (const [key, slot] of [...flowEls]) {
+    if (!liveFlow.has(key)) {
+      slot.beacon.remove();
+      flowEls.delete(key);
+    }
+  }
+  pipes = [...flowEls.values()];
 
   // nodes：默认不做 WAAPI；只在展开/收束时轻量位移
   const nextIds = new Set(positions.keys());
@@ -1577,24 +1720,33 @@ function render(opts = {}) {
   else applyCamera();
   if (selected && opts.openSlip !== false && !opts.skipSlip) openSlip(selected);
   if (motion && pipes.length) startFlow();
-  else cancelAnimationFrame(flowRaf);
+  else {
+    flowRunning = false;
+    cancelAnimationFrame(flowRaf);
+  }
 }
 
 function startFlow() {
+  if (flowRunning) return;
+  flowRunning = true;
   cancelAnimationFrame(flowRaf);
   let frame = 0;
   const tick = (now) => {
+    if (!motion || !pipes.length) {
+      flowRunning = false;
+      return;
+    }
     frame++;
-    // 降到约 30fps 的粒子更新；位置用线性插值，不再查 SVG 几何
     if (frame % 2 === 0) {
       for (const p of pipes) {
-        const u = ((now - p.t0) / 1900) % 1;
+        const span = p.kind === "seal" ? 2400 : 2000;
+        const u = ((now - p.t0) / span) % 1;
         const s = u * u * (3 - 2 * u);
         const x = p.ax + (p.bx - p.ax) * s;
         const y = p.ay + (p.by - p.ay) * s;
         p.beacon.setAttribute("transform", `translate(${x} ${y})`);
-        const amp = p.kind === "seal" ? 0.85 : p.kind === "yin" ? 0.65 : 0.75;
-        p.beacon.setAttribute("opacity", String(0.1 + Math.sin(u * Math.PI) * amp));
+        const amp = p.kind === "seal" ? 0.8 : p.kind === "yin" ? 0.62 : 0.78;
+        p.beacon.style.opacity = String(0.12 + Math.sin(u * Math.PI) * amp);
       }
     }
     flowRaf = requestAnimationFrame(tick);
