@@ -118,20 +118,34 @@ a{color:#9ec4b3;text-underline-offset:3px}
 
 .link{
   fill:none;stroke-linecap:round;stroke-linejoin:round;
-  opacity:.42;cursor:pointer;
+  opacity:.5;cursor:pointer;
 }
-.link.steady{stroke:#c9a05a;stroke-width:1.45}
-.link.choice{stroke:#6eae98;stroke-width:1.3;stroke-dasharray:1.5 5.5}
-.link.trunk,.link.pipe{
-  opacity:.78;stroke-width:2.05;
+.link.steady{stroke:#d4b06a;stroke-width:1.5}
+.link.choice{stroke:#7ec4ae;stroke-width:1.35;stroke-dasharray:1.5 5.5}
+.link.trunk{
+  opacity:.96;stroke-width:2.55;
+  stroke-dasharray:7 10;
+  animation:pipe-flow 2.6s linear infinite;
+}
+.link.pipe{
+  opacity:.88;stroke-width:2.15;
   stroke-dasharray:6 11;
   animation:pipe-flow 2.6s linear infinite;
 }
 .link.choice.trunk,.link.choice.pipe{stroke-dasharray:3 9}
-.link.stub{opacity:.26;stroke-width:1.05}
-.link.active{opacity:1;stroke-width:2.35}
-.link.grow{opacity:.5}
-.node.grow{opacity:.72}
+.link.stub{opacity:.3;stroke-width:1.1}
+.link.sprout{
+  opacity:.9;stroke-width:1.85;
+  stroke-dasharray:4 7;
+  animation:pipe-flow 1.6s linear infinite;
+}
+.link.active{opacity:1;stroke-width:2.55}
+.link.grow{opacity:.55}
+.node.arrive .glyph{animation:node-in .45s ease-out both}
+@keyframes node-in{
+  from{opacity:0;transform:scale(.55)}
+  to{opacity:1;transform:scale(1)}
+}
 .link.weave{
   stroke:#9c3b2f;stroke-width:1.45;stroke-dasharray:5 8 2 8;opacity:.4;
   animation:pipe-flow 3.4s linear infinite;
@@ -150,19 +164,23 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .node .halo{fill:rgba(226,192,122,.12);stroke:none;pointer-events:none}
 .node .glyph{pointer-events:none}
 .node .lbl{
-  fill:var(--ink);font:600 12px var(--serif);
-  paint-order:stroke;stroke:rgba(11,20,18,.9);stroke-width:3.5px;
+  fill:#f3e6c8;font:600 13px/1.15 var(--serif);
+  paint-order:stroke;stroke:rgba(8,14,12,.92);stroke-width:4px;
   pointer-events:none;user-select:none;
   transition:opacity .28s ease;
 }
+.node.kind-卷首 .lbl,.node.kind-纲 .lbl{font-size:14px;fill:#f7ecd4}
+.node.kind-卷 .lbl{font-size:13px;fill:#f0d9a4}
+.node.kind-篇 .lbl{font-size:12px}
+.node.kind-条 .lbl,.node.kind-志 .lbl{font-size:11px;fill:#e8dcc0}
 .node .sub{
-  fill:var(--muted);font:9px var(--sans);
-  paint-order:stroke;stroke:rgba(11,20,18,.85);stroke-width:2.5px;
+  fill:#b7c4b6;font:10px/1 var(--serif);
+  paint-order:stroke;stroke:rgba(8,14,12,.88);stroke-width:3px;
   pointer-events:none;
 }
 .node .trigram{
-  fill:var(--gold);font:13px/1 var(--serif);
-  paint-order:stroke;stroke:rgba(11,20,18,.85);stroke-width:3px;
+  fill:var(--gold);font:14px/1 var(--serif);
+  paint-order:stroke;stroke:rgba(8,14,12,.9);stroke-width:3.5px;
   pointer-events:none;
 }
 .node .sym{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -491,6 +509,8 @@ let resizeRaf = 0;
 let revealR = 40;
 let targetRevealR = 40;
 let layoutDirty = true;
+let growTips = [];
+let arrivedOnce = new Set();
 
 const MAX_DEPTH = 6;
 const REVEAL_MIN = 36;
@@ -716,7 +736,7 @@ function layoutTree() {
           if (Math.hypot(q.x - p.x, q.y - p.y) < 42) near++;
         }
       }
-      p.dense = p.kind === "志" || near >= 3 || (p.dispersion || 0) > 0.55;
+      p.dense = near >= (p.kind === "志" ? 2 : 3) || ((p.dispersion || 0) > 0.65 && near >= 1);
       p.span = Math.max(0.04, 0.2 - near * 0.03);
     }
   }
@@ -728,33 +748,59 @@ function layoutTree() {
   layoutDirty = false;
 }
 
-/** 按 revealR 把目标位投影为可见位：波前之外的节点沿射线停在波前，连线随之外拓 */
+/**
+ * 由内向外：父节点到位后，连线沿射线生长；
+ * 波前抵达子节点目标半径时，节点才出现。
+ */
 function materializePositions() {
   prevPositions = positions;
   positions = new Map();
+  growTips = [];
   const focusPath = new Set(chain(selected).map((n) => n.id));
-  for (const [id, t] of targets) {
+  const ordered = [...targets.values()].sort((a, b) => depthOf(a.id) - depthOf(b.id));
+
+  for (const t of ordered) {
+    const id = t.id;
     const parentId = by.get(id)?.p;
     const parentT = parentId ? targets.get(parentId) : null;
-    const parentR = parentT ? parentT.r : 0;
+    const parentR = parentT ? parentT.r : -1;
     const forced = focusPath.has(id);
-    if (!forced && id !== "root" && revealR <= parentR + 0.5) continue;
-    const r = forced ? t.r : Math.min(t.r, revealR);
-    const xy = polar(t.ang, r);
-    positions.set(id, {
-      ...t,
-      r,
-      x: xy.x,
-      y: xy.y,
-      growing: !forced && r < t.r - 1,
-    });
+
+    if (id === "root") {
+      positions.set(id, { ...t, growing: false, arrived: true });
+      continue;
+    }
+    if (forced) {
+      positions.set(id, { ...t, growing: false, arrived: true });
+      continue;
+    }
+    // 父层尚未显现，子层不发芽
+    if (parentId && !positions.has(parentId)) continue;
+    if (revealR <= parentR + 0.5) continue;
+
+    if (revealR >= t.r - 0.8) {
+      const first = !arrivedOnce.has(id);
+      if (first) arrivedOnce.add(id);
+      positions.set(id, { ...t, growing: false, arrived: true, justArrived: first });
+    } else {
+      // 只长线，不出节点
+      const tip = polar(t.ang, revealR);
+      growTips.push({
+        childId: id,
+        parentId,
+        sect: t.sect,
+        ang: t.ang,
+        r: revealR,
+        x: tip.x,
+        y: tip.y,
+        targetR: t.r,
+      });
+    }
   }
+
   for (const [id, p] of positions) {
     const kids = sub(id);
-    p.hidden = kids.filter((k) => {
-      const c = positions.get(k.id);
-      return !c || c.growing;
-    }).length;
+    p.hidden = kids.filter((k) => !positions.has(k.id)).length;
   }
 }
 
@@ -864,18 +910,47 @@ function updateLabelDensity() {
   for (const [id, el] of nodeEls) {
     const p = positions.get(id);
     if (!p || !el) continue;
-    const focused = onPath.has(id);
-    const show =
-      focused ||
-      id === selected ||
-      (!p.dense && zoom >= 0.85) ||
-      (p.dense && zoom >= (p.kind === "志" ? 1.55 : 1.25)) ||
-      (p.kind === "卷" && zoom >= 0.7) ||
-      p.kind === "卷首" ||
-      (p.kind === "纲" && depthOf(id) <= 2);
+    const focused = onPath.has(id) || id === selected;
+    let show = focused;
+    if (!show) {
+      if (p.kind === "卷首" || p.kind === "纲" || p.kind === "卷") show = true;
+      else if (p.kind === "篇") show = zoom >= 0.72 || !p.dense;
+      else if (p.kind === "条") show = zoom >= 1.05 && !p.dense;
+      else if (p.kind === "志") show = zoom >= 1.35 && !p.dense;
+    }
     el.classList.toggle("dense", !show);
-    el.classList.toggle("dim", p.dense && !focused && id !== selected);
+    el.classList.toggle("dim", !focused && p.dense && (p.kind === "条" || p.kind === "志"));
   }
+}
+
+/** 标签沿径向放在符号外侧，减少互相压盖 */
+function radialLabel(p, dist, text, cls = "lbl") {
+  const len = Math.hypot(p.x, p.y);
+  let x = 0, y = -dist;
+  let anchor = "middle";
+  let baseline = "alphabetic";
+  if (len > 4) {
+    const ux = p.x / len, uy = p.y / len;
+    x = ux * dist;
+    y = uy * dist + (uy >= 0 ? 3 : -1);
+    if (ux > 0.4) anchor = "start";
+    else if (ux < -0.4) anchor = "end";
+    else anchor = "middle";
+    if (uy > 0.45) baseline = "hanging";
+    else if (uy < -0.45) baseline = "auto";
+    else baseline = "middle";
+  }
+  return svg("text", {
+    class: cls, x, y, "text-anchor": anchor, "dominant-baseline": baseline,
+  }, text);
+}
+
+function labelText(name, kind) {
+  if (!name) return "";
+  if (kind === "志") return name.length > 6 ? name.slice(0, 6) : name;
+  if (kind === "条") return name.length > 8 ? name.slice(0, 7) + "…" : name;
+  if (kind === "篇") return name.length > 10 ? name.slice(0, 9) + "…" : name;
+  return name;
 }
 
 function ensureSvg() {
@@ -909,7 +984,7 @@ function ensureSvg() {
 }
 
 function nodeShapeSig(p, n) {
-  return [p.kind, p.id === selected ? 1 : 0, p.hidden | 0, p.bagua?.gua || "", n.n, p.sect, p.id].join("|");
+  return [p.kind, p.id === selected ? 1 : 0, p.hidden | 0, p.bagua?.gua || "", n.n, p.sect, p.id, p.justArrived ? 1 : 0, Math.round(p.ang * 20)].join("|");
 }
 
 /** 爻：yang=true 为连爻，false 为断爻 */
@@ -964,7 +1039,7 @@ function drawNodeShape(g, p, n) {
     }));
     glyph.append(svg("circle", { class: "taiji-eye-yin", cx: 0, cy: -R / 2, r: 4 }));
     glyph.append(svg("circle", { class: "taiji-eye-yang", cx: 0, cy: R / 2, r: 4 }));
-    glyph.append(svg("text", { class: "lbl", x: 0, y: R + 16, "text-anchor": "middle" }, n.n));
+    glyph.append(svg("text", { class: "lbl", x: 0, y: R + 18, "text-anchor": "middle" }, n.n));
   } else if (p.kind === "纲" && (p.id === "steady" || p.id === "choice")) {
     // 两仪：阳仪一长画 · 阴仪一断画，外绕仪弧
     const yang = p.id === "steady";
@@ -981,8 +1056,8 @@ function drawNodeShape(g, p, n) {
       glyph.append(svg("circle", { class: "fu-dot", cx: 0, cy: -9, r: 2.2, fill: "#c9a96a" }));
       glyph.append(svg("circle", { class: "fu-dot", cx: 0, cy: 9, r: 2.2, fill: "#c9a96a" }));
     }
-    glyph.append(svg("text", { class: "lbl", x: 0, y: -24, "text-anchor": "middle" }, n.n));
-    glyph.append(svg("text", { class: "sub", x: 0, y: 26, "text-anchor": "middle" }, yang ? "阳仪" : "阴仪"));
+    glyph.append(radialLabel(p, 28, labelText(n.n, p.kind)));
+    glyph.append(radialLabel(p, 42, yang ? "阳仪" : "阴仪", "sub"));
   } else if (p.kind === "纲") {
     // 四象：两爻叠象（太阳/少阴/少阳/太阴）
     const sx = SIXiang[p.id] || { name: "四象", lines: [true, false] };
@@ -994,20 +1069,19 @@ function drawNodeShape(g, p, n) {
       "stroke-dasharray": "2 3",
       opacity: ".7",
     }));
-    glyph.append(svg("text", { class: "lbl", x: 0, y: -26, "text-anchor": "middle" }, n.n));
-    glyph.append(svg("text", { class: "sub", x: 0, y: 28, "text-anchor": "middle" }, sx.name));
+    glyph.append(radialLabel(p, 28, labelText(n.n, p.kind)));
+    glyph.append(radialLabel(p, 42, sx.name, "sub"));
   } else if (p.kind === "卷") {
     // 八卦：三爻卦象（无圆底）
     const gua = p.bagua?.gua;
     const lines = TRIGRAM_YAO[gua] || [true, false, true];
-    // 自下而上绘制
     [-8, 0, 8].forEach((yy, i) => appendYao(glyph, yy, 13, lines[i], "sym"));
-    glyph.append(svg("text", {
-      class: "trigram", x: 0, y: -18, "text-anchor": "middle",
-    }, p.bagua ? `${p.bagua.mark}${p.bagua.gua}` : n.n.slice(0, 1)));
-    glyph.append(svg("text", {
-      class: "lbl", x: 0, y: 24, "text-anchor": "middle",
-    }, n.n));
+    if (p.bagua) {
+      glyph.append(svg("text", {
+        class: "trigram", x: 0, y: -20, "text-anchor": "middle",
+      }, `${p.bagua.mark}${p.bagua.gua}`));
+    }
+    glyph.append(radialLabel(p, 30, labelText(n.n, p.kind)));
   } else if (p.kind === "篇") {
     // 洛书九宫星点（篇为宫）
     const h = Math.abs(hash(p.id));
@@ -1016,7 +1090,6 @@ function drawNodeShape(g, p, n) {
       [-10, 0], [0, 0], [10, 0],
       [-10, 10], [0, 10], [10, 10],
     ];
-    // 洛书数序权重：取 4~6 个点，中宫常亮
     const pick = new Set([4]);
     for (let i = 0; i < 5; i++) pick.add((h + i * 3) % 9);
     for (const i of pick) {
@@ -1024,37 +1097,32 @@ function drawNodeShape(g, p, n) {
       const r = i === 4 ? 2.6 : 2.0;
       glyph.append(svg("circle", { class: "fu-dot", cx: x, cy: y, r, fill: "#9db5a6" }));
     }
-    // 宫络细线
     glyph.append(svg("path", {
       class: "sym",
       d: "M-12,-12 H12 V12 H-12 Z M0,-12 V12 M-12,0 H12",
       opacity: ".45",
     }));
-    glyph.append(svg("text", {
-      class: "lbl", x: 0, y: -22, "text-anchor": "middle",
-    }, n.n.length > 6 ? n.n.slice(0, 6) + "…" : n.n));
+    glyph.append(radialLabel(p, 26, labelText(n.n, p.kind)));
   } else if (p.kind === "条") {
     // 单爻变象：依条目取老阳/老阴/少阳/少阴
     const t = Math.abs(hash(p.id)) % 4;
-    if (t === 0) { // 老阳 ×
+    if (t === 0) {
       appendYao(glyph, 0, 12, true, "yao");
       glyph.append(svg("line", { class: "yao", x1: -4, y1: -4, x2: 4, y2: 4 }));
       glyph.append(svg("line", { class: "yao", x1: 4, y1: -4, x2: -4, y2: 4 }));
-    } else if (t === 1) { // 老阴 ○
+    } else if (t === 1) {
       appendYao(glyph, 0, 12, false, "yao");
       glyph.append(svg("circle", { class: "sym", cx: 0, cy: 0, r: 4.5 }));
-    } else if (t === 2) { // 少阳
+    } else if (t === 2) {
       appendYao(glyph, -4, 11, false, "yao");
       appendYao(glyph, 4, 11, true, "yao");
-    } else { // 少阴
+    } else {
       appendYao(glyph, -4, 11, true, "yao");
       appendYao(glyph, 4, 11, false, "yao");
     }
-    glyph.append(svg("text", {
-      class: "lbl", x: 0, y: -16, "text-anchor": "middle",
-    }, n.n.length > 5 ? n.n.slice(0, 5) + "…" : n.n));
+    glyph.append(radialLabel(p, 22, labelText(n.n, p.kind)));
   } else {
-    // 志：朱砂符箓（非方印）— 三道符笔 + 点窍
+    // 志：朱砂符箓
     const h = Math.abs(hash(p.id));
     const rot = (h % 17) - 8;
     const fu = svg("g", { transform: `rotate(${rot})` });
@@ -1067,9 +1135,7 @@ function drawNodeShape(g, p, n) {
     fu.append(svg("path", { class: "fu", d: variants[h % variants.length] }));
     fu.append(svg("circle", { class: "fu-dot", cx: 0, cy: -1, r: 1.6 }));
     glyph.append(fu);
-    glyph.append(svg("text", {
-      class: "lbl", x: 0, y: -18, "text-anchor": "middle",
-    }, n.n.length > 4 ? n.n.slice(0, 4) : n.n));
+    glyph.append(radialLabel(p, 20, labelText(n.n, p.kind)));
   }
 
   if (p.hidden > 0) {
@@ -1553,6 +1619,7 @@ function render(opts = {}) {
   const nextLinks = new Map(linkPlan.map((L) => [L.key, L]));
   const liveFlow = new Set();
   for (const [key, el] of [...linkEls]) {
+    if (key.startsWith("sprout:")) continue;
     if (!nextLinks.has(key)) {
       const hit = el.previousSibling;
       if (hit && hit.classList && hit.classList.contains("link-hit")) hit.remove();
@@ -1605,6 +1672,40 @@ function render(opts = {}) {
         void slot2;
       }
       void slot;
+    }
+  }
+
+  // 生长中的射线：有线无节点，抵达后才落点
+  const nextSprouts = new Set();
+  for (const tip of growTips) {
+    const from = positions.get(tip.parentId);
+    if (!from) continue;
+    const key = "sprout:" + tip.childId;
+    nextSprouts.add(key);
+    const to = { x: tip.x, y: tip.y };
+    const sect = tip.sect === "choice" ? "choice" : "steady";
+    const cls = `link ${sect} sprout`;
+    const d = pathBetween(from, to);
+    let el = linkEls.get(key);
+    if (!el) {
+      el = svg("path", { class: cls, d });
+      el.style.pointerEvents = "none";
+      links.append(el);
+      linkEls.set(key, el);
+    } else {
+      el.setAttribute("class", cls);
+      el.setAttribute("d", d);
+    }
+    if (motion) {
+      const phase = Math.abs(hash(tip.childId)) % 1200;
+      upsertFlow("f:" + key, from.x, from.y, to.x, to.y, sect === "choice" ? "yin" : "yang", flows, phase);
+      liveFlow.add("f:" + key);
+    }
+  }
+  for (const [key, el] of [...linkEls]) {
+    if (key.startsWith("sprout:") && !nextSprouts.has(key)) {
+      el.remove();
+      linkEls.delete(key);
     }
   }
 
@@ -1709,9 +1810,10 @@ function render(opts = {}) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(ev); }
       });
     }
-    g.className.baseVal = `node kind-${p.kind} sect-${p.sect}${p.id === selected ? " on" : ""}${p.dense ? " dense" : ""}${p.growing ? " grow" : ""}`;
+    g.className.baseVal = `node kind-${p.kind} sect-${p.sect}${p.id === selected ? " on" : ""}${p.dense ? " dense" : ""}${p.justArrived ? " arrive" : ""}`;
     drawNodeShape(g, p, n);
     g.setAttribute("transform", `translate(${p.x} ${p.y})`);
+    if (p.justArrived) p.justArrived = false;
   }
 
   updateLabelDensity();
