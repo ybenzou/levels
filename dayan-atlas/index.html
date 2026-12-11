@@ -117,7 +117,7 @@ a{color:#9ec4b3;text-underline-offset:3px}
   opacity:.78;cursor:pointer;
 }
 .link.steady{stroke:#e2c07a;stroke-width:2.05}
-.link.choice{stroke:#8fd0b8;stroke-width:1.85;stroke-dasharray:2 6}
+.link.choice{stroke:#8fd0b8;stroke-width:1.85;stroke-dasharray:5 9}
 .link.trunk{
   opacity:.98;stroke-width:3.15;
   stroke-dasharray:8 11;
@@ -198,27 +198,28 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .node:hover .trigram,.node.on .trigram{opacity:1}
 /* 放大后：线更粗、符更亮、标签更早可见 */
 #stage.svg-zoomed .link.steady{stroke-width:2.55}
-#stage.svg-zoomed .link.choice{stroke-width:2.35}
+#stage.svg-zoomed .link.choice{stroke-width:2.55;stroke-dasharray:7 11}
 #stage.svg-zoomed .link.trunk{stroke-width:3.9}
 #stage.svg-zoomed .link.pipe{stroke-width:3.3}
 #stage.svg-zoomed .link.active{stroke-width:4.2}
-#stage.svg-zoomed .link.sprout{stroke-width:2.9}
-#stage.svg-zoomed .link.weave{stroke-width:2.35;opacity:.72}
+#stage.svg-zoomed .link.sprout{stroke-width:2.9;stroke-dasharray:6 10}
+#stage.svg-zoomed .link.weave{stroke-width:2.35;opacity:.72;stroke-dasharray:8 11 3 11}
+#stage.svg-zoomed .node .glyph{transform:scale(1.18);transform-box:fill-box;transform-origin:center}
 #stage.svg-zoomed .node .sym,
 #stage.svg-zoomed .node .yao,
 #stage.svg-zoomed .node .hex,
 #stage.svg-zoomed .node .fu,
 #stage.svg-zoomed .si-ling,
 #stage.svg-zoomed .sym-fo,
-#stage.svg-zoomed .sym-folk{stroke-width:2.35}
+#stage.svg-zoomed .sym-folk{stroke-width:2.55}
 #stage.svg-zoomed .node.kind-卷 .sym{stroke-width:3.1}
-#stage.svg-zoomed .node .lbl{font-size:14px}
-#stage.svg-zoomed .node .sub{font-size:11px;fill:#d5e0d2}
+#stage.svg-zoomed .node .lbl{font-size:15px}
+#stage.svg-zoomed .node .sub{font-size:12px;fill:#d5e0d2}
 #stage.svg-zoomed .flow{opacity:.7}
-#stage.svg-close .link{opacity:.9}
-#stage.svg-close .node .glyph{filter:none}
-#stage.svg-close .node.kind-条 .sym,#stage.svg-close .node.kind-条 .yao{stroke-width:3.1}
-#stage.svg-close .node.kind-篇 .sym{stroke-width:2.6}
+#stage.svg-close .link{opacity:.95}
+#stage.svg-close .node .glyph{transform:scale(1.32);transform-box:fill-box;transform-origin:center}
+#stage.svg-close .node.kind-条 .sym,#stage.svg-close .node.kind-条 .yao{stroke-width:3.35}
+#stage.svg-close .node.kind-篇 .sym{stroke-width:2.9}
 
 /* 2.5D 古籍笺：斑驳纸面 + 多层阴影；树图节点造型不变，只统一介绍卡片 */
 .paper-card{
