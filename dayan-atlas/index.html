@@ -7,14 +7,16 @@
 <title>大衍遗一 · 世界谱系</title>
 <style>
 :root{
-  --void:#0e1a18;
-  --deep:#152623;
-  --ink:#e8e0cc;
-  --muted:#8f9788;
+  --void:#0b1412;
+  --deep:#121f1c;
+  --ink:#ebe3cf;
+  --muted:#8a9284;
   --line:#3a4d44;
   --red:#b45645;
+  --cinnabar:#9c3b2f;
   --gold:#e2c07a;
   --jade:#7eb9a3;
+  --ink-blue:#6d8f9e;
   --slip:#f7f1e4;
   --slip-ink:#24332c;
   --serif:"STSong","Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
@@ -24,7 +26,9 @@
 html,body{height:100%;margin:0}
 body{
   background:
-    radial-gradient(ellipse 80% 60% at 50% 45%,#1a2f2a 0%,var(--void) 70%),
+    radial-gradient(ellipse 70% 55% at 50% 48%,#1a2a26 0%,transparent 62%),
+    radial-gradient(circle at 20% 18%,rgba(180,86,69,.08),transparent 28%),
+    radial-gradient(circle at 78% 72%,rgba(126,185,163,.07),transparent 30%),
     var(--void);
   color:var(--ink);
   font:15px/1.55 var(--sans);
@@ -43,82 +47,99 @@ a{color:#9ec4b3;text-underline-offset:3px}
   position:fixed;inset:0 0 auto 0;z-index:8;
   display:flex;align-items:center;gap:14px;
   padding:14px clamp(14px,3vw,28px) 10px;
-  background:linear-gradient(to bottom,rgba(14,26,24,.92),rgba(14,26,24,.55) 70%,transparent);
+  background:linear-gradient(to bottom,rgba(11,20,18,.94),rgba(11,20,18,.5) 70%,transparent);
   pointer-events:none;
 }
 .chrome>*{pointer-events:auto}
 .seal{
-  color:#fff0cf;background:var(--red);
-  border:2px double #f6e6c9;outline:1px solid var(--red);
+  color:#fff0cf;background:var(--cinnabar);
+  border:2px double #f6e6c9;outline:1px solid var(--cinnabar);
   padding:2px 5px;font:600 14px/1.05 var(--serif);
   transform:rotate(-3deg);flex:none;
 }
 .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
-.brand h1{
-  margin:0;font:600 clamp(22px,3vw,34px)/1.1 var(--serif);
-  letter-spacing:.12em;
-}
+.brand h1{margin:0;font:600 clamp(22px,3vw,34px)/1.1 var(--serif);letter-spacing:.12em}
 .brand span{color:var(--muted);font:16px var(--serif)}
 .headtools{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.headtools button,.headtools select,.chipbtn{
+.headtools button,.headtools select{
   border:1px solid var(--line);border-radius:999px;
-  padding:5px 12px;background:rgba(21,38,35,.72);
+  padding:5px 12px;background:rgba(18,31,28,.78);
   font-size:13px;color:var(--ink);
 }
 .headtools select{max-width:42vw}
-.headtools button[aria-pressed=true],.chipbtn[aria-pressed=true]{
+.headtools button[aria-pressed=true]{
   background:rgba(226,192,122,.22);border-color:var(--gold);color:var(--gold)
 }
 
 .hint{
   position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
   z-index:7;padding:7px 14px;border-radius:999px;
-  background:rgba(14,26,24,.78);border:1px solid var(--line);
+  background:rgba(11,20,18,.8);border:1px solid var(--line);
   color:var(--muted);font:12px/1.4 var(--sans);
-  pointer-events:none;transition:opacity .4s;
+  pointer-events:none;transition:opacity .5s;
 }
 .hint.fade{opacity:0}
 
-#stage{
-  position:fixed;inset:0;touch-action:none;cursor:grab;
-}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
 #stage.dragging{cursor:grabbing}
 #stage svg{display:block;width:100%;height:100%}
-.ring-guide{fill:none;stroke:#2d413a;stroke-width:1;stroke-dasharray:2 8;opacity:.55}
+
+.ring-guide{fill:none;stroke:#2a3d37;stroke-width:1;opacity:.45}
+.ring-bagua{fill:none;stroke:rgba(226,192,122,.18);stroke-width:1.2;stroke-dasharray:2 10}
+.bagua-mark{fill:rgba(226,192,122,.55);font:11px var(--serif);pointer-events:none}
+.taiji-yin{fill:#1a2421;stroke:var(--gold);stroke-width:1.2}
+.taiji-yang{fill:#d8c89a;stroke:var(--gold);stroke-width:1.2}
+.taiji-eye-yin{fill:#d8c89a}
+.taiji-eye-yang{fill:#1a2421}
+
 .link{
   fill:none;stroke-linecap:round;stroke-linejoin:round;
-  stroke:#6a826f;stroke-width:1.4;opacity:.55;
+  stroke:#5f7468;stroke-width:1.25;opacity:.4;
+  transition:opacity .35s ease;
 }
-.link.steady{stroke:var(--gold);opacity:.42}
-.link.choice{stroke:var(--jade);opacity:.42}
-.link.active{opacity:.95;stroke-width:2.1}
+.link.steady{stroke:var(--gold)}
+.link.choice{stroke:var(--jade)}
+.link.active{opacity:.92;stroke-width:2}
+.link.growing{opacity:.15}
 .link.weave{
-  stroke:var(--red);stroke-width:1.3;stroke-dasharray:5 7;opacity:.55;cursor:pointer
+  stroke:var(--red);stroke-width:1.25;stroke-dasharray:5 7;opacity:.45;cursor:pointer
 }
 .link.weave:hover,.link.weave.on{opacity:.95;stroke-width:1.8}
+
 .node{cursor:pointer}
-.node .halo{fill:rgba(226,192,122,.08);stroke:none}
-.node .disc{
-  fill:#1d322d;stroke:#5f7a6c;stroke-width:1.2;
-}
-.node.steady .disc{stroke:#c9a96a}
-.node.choice .disc{stroke:#6fa992}
-.node.on .disc{fill:#31443a;stroke:var(--gold);stroke-width:2}
+.node .halo{fill:rgba(226,192,122,.1);stroke:none}
+.node .glyph{pointer-events:none}
 .node .lbl{
-  fill:var(--ink);font:600 13px var(--serif);
-  paint-order:stroke;stroke:rgba(14,26,24,.85);stroke-width:4px;
+  fill:var(--ink);font:600 12px var(--serif);
+  paint-order:stroke;stroke:rgba(11,20,18,.9);stroke-width:3.5px;
   pointer-events:none;user-select:none;
+  transition:opacity .28s ease;
 }
 .node .sub{
-  fill:var(--muted);font:10px var(--sans);
-  paint-order:stroke;stroke:rgba(14,26,24,.8);stroke-width:3px;
+  fill:var(--muted);font:9px var(--sans);
+  paint-order:stroke;stroke:rgba(11,20,18,.85);stroke-width:2.5px;
   pointer-events:none;
 }
-.node .badge{
-  fill:var(--red);stroke:#f6e6c9;stroke-width:.8;
+.node .trigram{
+  fill:var(--gold);font:13px/1 var(--serif);
+  paint-order:stroke;stroke:rgba(11,20,18,.85);stroke-width:3px;
+  pointer-events:none;
 }
-.node .badgeTxt{fill:#fff3d8;font:9px/1 var(--sans);pointer-events:none}
-.node.enter{opacity:0}
+.node.kind-root .disc{fill:url(#rootFill);stroke:var(--gold);stroke-width:1.6}
+.node.kind-纲 .plate{fill:#1c302b;stroke:#c9a96a;stroke-width:1.3}
+.node.kind-卷 .plate{fill:#243832;stroke:var(--gold);stroke-width:1.5}
+.node.kind-篇 .tablet{fill:#2a3530;stroke:#9db5a6;stroke-width:1.2}
+.node.kind-条 .lozenge{fill:#1e2c28;stroke:#6d8f9e;stroke-width:1.1}
+.node.kind-志 .seal{fill:var(--cinnabar);stroke:#f0d7b0;stroke-width:.7;opacity:.88}
+.node.sect-choice.kind-纲 .plate{stroke:var(--jade)}
+.node.on .plate,.node.on .tablet,.node.on .lozenge{stroke:var(--gold);stroke-width:2}
+.node.on .seal{opacity:1;stroke:var(--gold)}
+.node.dim .lbl{opacity:0}
+.node.dense .lbl,.node.dense .sub,.node.dense .trigram{opacity:0}
+.node:hover .lbl,.node.on .lbl,.node:focus-visible .lbl{opacity:1}
+.node:hover .trigram,.node.on .trigram{opacity:1}
+.node .badge{fill:var(--cinnabar);stroke:#f6e6c9;stroke-width:.7}
+.node .badgeTxt{fill:#fff3d8;font:8px/1 var(--sans);pointer-events:none}
 .flow{fill:var(--gold);opacity:0;pointer-events:none}
 
 #slip{
@@ -132,15 +153,9 @@ a{color:#9ec4b3;text-underline-offset:3px}
 }
 #slip .crumb{color:#7a7160;font:12px/1.7 var(--sans);margin-bottom:8px}
 #slip .crumb button{color:var(--red);padding:0}
-#slip h2{
-  margin:0 0 12px;font:600 clamp(26px,3vw,34px)/1.2 var(--serif);
-  letter-spacing:.08em;
-}
+#slip h2{margin:0 0 12px;font:600 clamp(26px,3vw,34px)/1.2 var(--serif);letter-spacing:.08em}
 #slip .verse{font:500 18px/1.65 var(--serif);margin:0 0 10px}
-#slip .marginal{
-  margin:0 0 12px;padding-left:12px;border-left:2px solid #c4a574;
-  font:16px/1.7 var(--serif);color:#4a5348;
-}
+#slip .marginal{margin:0 0 12px;padding-left:12px;border-left:2px solid #c4a574;font:16px/1.7 var(--serif);color:#4a5348}
 #slip .folioProse{font:16px/1.75 var(--serif);margin:0 0 10px}
 #slip .attr{color:#7a7160;font:12px/1.6 var(--sans);margin:6px 0 10px}
 #slip .sect{margin-top:14px;padding-top:10px;border-top:1px solid #ddd2bc}
@@ -195,7 +210,7 @@ dialog::backdrop{background:rgba(8,16,14,.78)}
   .print{display:block;color:#000;padding:24px}
 }
 @media(prefers-reduced-motion:reduce){
-  .hint{transition:none}
+  .hint,.link,.node .lbl{transition:none}
 }
 </style>
 </head>
@@ -215,7 +230,7 @@ dialog::backdrop{background:rgba(8,16,14,.78)}
 
 <div id="stage" aria-label="世界谱系径向树"></div>
 <aside id="slip" hidden aria-live="polite"></aside>
-<p class="hint" id="hint">滚动解环 · 拖移观枝 · 点开浮笺</p>
+<p class="hint" id="hint">滚动解环 · 拖移观枝 · 密处藏字，近观自显</p>
 
 <dialog id="dialog">
   <div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="close" class="btn">合卷</button></div>
@@ -252,12 +267,19 @@ const chain = (id) => lineage.get(id);
 const sect = (id) => chain(id)[1]?.id || "steady";
 const volume = (id) => chain(id).find((n) => n.k === "卷")?.id;
 const branchTypes = ["卷首", "纲", "分衍", "卷", "篇", "条", "志"];
-const colors = {
-  steady: { stroke: "#c9a96a", link: "steady" },
-  choice: { stroke: "#6fa992", link: "choice" },
-};
-const comparison = book.comparison;
-const referenceWorks = { ...book.sources, ...comparison.sources };
+
+/* 后天八卦方位：从正上（北坎）顺时针。八卷各据一卦。 */
+const BAGUA = [
+  { id: "history", gua: "坎", mark: "☵", name: "劫书", angle: 0 },
+  { id: "gods", gua: "艮", mark: "☶", name: "常主", angle: Math.PI / 4 },
+  { id: "rites", gua: "震", mark: "☳", name: "仪典", angle: Math.PI / 2 },
+  { id: "ends", gua: "巽", mark: "☴", name: "成真", angle: (3 * Math.PI) / 4 },
+  { id: "folk", gua: "离", mark: "☲", name: "人世", angle: Math.PI },
+  { id: "nature", gua: "坤", mark: "☷", name: "性本", angle: (5 * Math.PI) / 4 },
+  { id: "law", gua: "兑", mark: "☱", name: "天经", angle: (3 * Math.PI) / 2 },
+  { id: "world", gua: "乾", mark: "☰", name: "两间", angle: (7 * Math.PI) / 4 },
+];
+const baguaById = new Map(BAGUA.map((b) => [b.id, b]));
 
 const leafWeight = new Map();
 (function weigh(id) {
@@ -267,7 +289,6 @@ const leafWeight = new Map();
   return w;
 })("root");
 
-const citations = new Map();
 const neighbors = new Map();
 const indexItem = (map, id, value) => {
   if (!map.has(id)) map.set(id, []);
@@ -282,7 +303,6 @@ for (const m of writings) {
     const e = { a: m.id, b: ref, l: "互见" };
     indexItem(neighbors, m.id, e);
     indexItem(neighbors, ref, e);
-    indexItem(citations, ref, m);
   }
 }
 const routes = (id) => neighbors.get(id) || [];
@@ -290,19 +310,13 @@ const mainRelations = [...(book.concordance || []), ...book.edges];
 const relationByPair = new Map();
 const pairKey = (e) => e.a + "~" + e.b;
 for (const e of mainRelations) relationByPair.set(pairKey(e), e);
-for (const m of writings) {
-  for (const e of routes(m.id)) {
-    if (!relationByPair.has(pairKey(e)) && !relationByPair.has(e.b + "~" + e.a)) {
-      relationByPair.set(pairKey(e), e);
-    }
-  }
-}
 const threadMap = new Map((book.guides || []).map((g) => [g.id, g]));
-const belongs = (id, ancestor) => chain(id).some((n) => n.id === ancestor);
 const witnessName = (id) => {
   const v = volume(id);
   return (v ? by.get(v).n + "卷 · " : "") + by.get(id).n;
 };
+const comparison = book.comparison;
+const referenceWorks = { ...book.sources, ...comparison.sources };
 
 const $ = (id) => document.getElementById(id);
 const ns = "http://www.w3.org/2000/svg";
@@ -317,7 +331,7 @@ const dom = (tag, cls, text) => {
 };
 const svg = (tag, attrs = {}, text) => {
   const x = document.createElementNS(ns, tag);
-  for (const [k, v] of Object.entries(attrs)) x.setAttribute(k, String(v));
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null) x.setAttribute(k, String(v));
   if (text !== undefined) x.textContent = text;
   return x;
 };
@@ -334,13 +348,15 @@ const external = (txt, url) => {
   a.rel = "noopener noreferrer";
   return a;
 };
+const lerp = (a, b, t) => a + (b - a) * t;
+const lerpAngle = (a, b, t) => {
+  let d = ((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  return a + d * t;
+};
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
 function storageRead() {
-  try {
-    return localStorage.getItem("dayan-tree-motion-v2");
-  } catch {
-    return null;
-  }
+  try { return localStorage.getItem("dayan-tree-motion-v3"); } catch { return null; }
 }
 const pref = matchMedia("(prefers-reduced-motion: reduce)");
 let motion = storageRead() === null ? !pref.matches : storageRead() === "on";
@@ -352,11 +368,8 @@ const syncMotion = () => {
 syncMotion();
 motionBtn.onclick = () => {
   motion = !motion;
-  try {
-    localStorage.setItem("dayan-tree-motion-v2", motion ? "on" : "off");
-  } catch {}
+  try { localStorage.setItem("dayan-tree-motion-v3", motion ? "on" : "off"); } catch {}
   syncMotion();
-  render(true);
 };
 
 let selected = "root";
@@ -368,55 +381,27 @@ let guideId = "";
 let camera = { x: 0, y: 0, k: 1 };
 let targetCam = { x: 0, y: 0, k: 1 };
 let positions = new Map();
-let entering = new Set();
+let prevPositions = new Map();
 let debut = true;
 let drag = null;
 let camRaf = 0;
 let flowRaf = 0;
+let animRaf = 0;
 let pipes = [];
-let hintTimer = 0;
+let nodeEls = new Map();
+let linkEls = new Map();
+let worldG = null;
+let svgRoot = null;
 
 const MAX_DEPTH = 6;
-const ringR = (d) => (d === 0 ? 0 : 70 + d * 92);
+const ringR = (d) => (d === 0 ? 0 : 78 + d * 98);
 
-function visibleKids(id) {
-  const d = depthOf(id);
-  if (d >= revealDepth && selected !== id && !chain(selected).some((n) => n.id === id && depthOf(selected) > d)) {
-    // keep expanding along focus path one level beyond reveal
-  }
-  const focusPath = new Set(chain(selected).map((n) => n.id));
-  const allow = d < revealDepth || focusPath.has(id);
-  if (!allow) return [];
-  if (d + 1 > revealDepth && !focusPath.has(id)) return [];
-  if (d + 1 > revealDepth && focusPath.has(id)) {
-    // show children only if this node is ancestor of selected or is selected
-    if (!(id === selected || chain(selected).some((n) => n.p === id || n.id === id))) {
-      if (id !== selected && !chain(selected).slice(0, -1).some((n) => n.id === id)) return [];
-    }
-  }
-  return sub(id).filter((k) => {
-    const kd = depthOf(k.id);
-    if (kd <= revealDepth) return true;
-    return focusPath.has(k.id) || k.id === selected || chain(selected).some((n) => n.p === k.id);
-  });
-}
-
-function visibleKidsFixed(id) {
-  const focusPath = new Set(chain(selected).map((n) => n.id));
-  return sub(id).filter((k) => {
-    const kd = depthOf(k.id);
-    if (kd <= revealDepth) return true;
-    // beyond reveal: only the focused lineage and its siblings under the deepest focused ancestor within reveal+1
-    if (focusPath.has(k.id)) return true;
-    const p = k.p;
-    if (focusPath.has(p) && (p === selected || chain(selected).some((n) => n.id === p))) {
-      return kd <= revealDepth + 1 || depthOf(selected) >= kd;
-    }
-    return false;
-  });
+function polar(ang, r) {
+  return { x: Math.cos(ang - Math.PI / 2) * r, y: Math.sin(ang - Math.PI / 2) * r };
 }
 
 function layoutTree() {
+  prevPositions = positions;
   positions = new Map();
   const focusPath = new Set(chain(selected).map((n) => n.id));
 
@@ -434,41 +419,104 @@ function layoutTree() {
   function weight(id) {
     const kids = kidsOf(id);
     if (!kids.length) {
-      const hidden = sub(id).length;
-      return hidden ? Math.sqrt(leafWeight.get(id) || 1) : 1;
+      return sub(id).length ? Math.sqrt(leafWeight.get(id) || 1) : 1;
     }
     return kids.reduce((s, k) => s + weight(k.id), 0);
   }
 
   function place(id, a0, a1) {
+    const n = by.get(id);
     const d = depthOf(id);
-    const ang = (a0 + a1) / 2;
+    let ang = (a0 + a1) / 2;
+    const bagua = baguaById.get(id);
+    if (bagua && d === 3) {
+      // snap volumes toward bagua bearings while staying in parent wedge
+      const target = bagua.angle;
+      const mid = (a0 + a1) / 2;
+      const span = a1 - a0;
+      let delta = ((target - mid + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      ang = mid + Math.max(-span * 0.35, Math.min(span * 0.35, delta * 0.85));
+    }
     const r = ringR(d);
-    const hidden = sub(id).length - kidsOf(id).length;
-    positions.set(id, {
-      id,
-      ang,
-      r,
-      x: Math.cos(ang - Math.PI / 2) * r,
-      y: Math.sin(ang - Math.PI / 2) * r,
-      a0,
-      a1,
-      hidden,
-      sect: sect(id),
-    });
+    const pt = polar(ang, r);
     const kids = kidsOf(id);
+    const hidden = sub(id).length - kids.length;
+    const span = a1 - a0;
+    positions.set(id, {
+      id, ang, r, x: pt.x, y: pt.y, a0, a1, span, hidden,
+      sect: sect(id), kind: n.k, bagua,
+    });
+
     if (!kids.length) return;
+
+    // If placing children that include volumes, allocate wedges biased to bagua order
+    const volKids = kids.filter((k) => baguaById.has(k.id));
+    if (volKids.length && volKids.length === kids.length) {
+      const sorted = [...kids].sort((a, b) => baguaById.get(a.id).angle - baguaById.get(b.id).angle);
+      const weights = sorted.map((k) => weight(k.id));
+      const total = weights.reduce((s, w) => s + w, 0) || 1;
+      let a = a0;
+      sorted.forEach((k, i) => {
+        const wspan = (a1 - a0) * (weights[i] / total);
+        place(k.id, a, a + wspan);
+        a += wspan;
+      });
+      return;
+    }
+
     const weights = kids.map((k) => weight(k.id));
     const total = weights.reduce((s, w) => s + w, 0) || 1;
     let a = a0;
     kids.forEach((k, i) => {
-      const span = (a1 - a0) * (weights[i] / total);
+      const wspan = (a1 - a0) * (weights[i] / total);
+      place(k.id, a, a + wspan);
+      a += wspan;
+    });
+  }
+
+  // 太极居中；阴阳两仪各据半圆
+  const rootNode = by.get("root");
+  positions.set("root", {
+    id: "root", ang: 0, r: 0, x: 0, y: 0, a0: 0, a1: Math.PI * 2, span: Math.PI * 2,
+    hidden: 0, sect: "steady", kind: rootNode.k, bagua: null,
+  });
+  const rootKids = kidsOf("root");
+  const steady = rootKids.find((k) => k.id === "steady") || rootKids[0];
+  const choice = rootKids.find((k) => k.id === "choice") || rootKids[1];
+  if (steady) place(steady.id, -Math.PI * 0.02, Math.PI * 0.98);
+  if (choice && choice !== steady) place(choice.id, Math.PI * 0.98, Math.PI * 1.98);
+  else if (!choice && rootKids.length) {
+    const weights = rootKids.map((k) => weight(k.id));
+    const total = weights.reduce((s, w) => s + w, 0) || 1;
+    let a = 0;
+    rootKids.forEach((k, i) => {
+      const span = Math.PI * 2 * (weights[i] / total);
       place(k.id, a, a + span);
       a += span;
     });
   }
 
-  place("root", 0, Math.PI * 2);
+  // density flags per ring
+  const byDepth = new Map();
+  for (const p of positions.values()) {
+    if (!byDepth.has(p.kind === "志" ? 6 : depthOf(p.id))) {
+      byDepth.set(depthOf(p.id), []);
+    }
+    byDepth.get(depthOf(p.id)).push(p);
+  }
+  for (const [, ring] of byDepth) {
+    const n = ring.length || 1;
+    const avgSpan = (Math.PI * 2) / n;
+    for (const p of ring) {
+      const local = p.span || avgSpan;
+      p.dense =
+        p.kind === "志" ||
+        (depthOf(p.id) >= 4 && local < 0.14) ||
+        (depthOf(p.id) >= 5 && local < 0.22) ||
+        (depthOf(p.id) >= 3 && n > 14 && local < 0.18);
+      // zoom can override later in paint
+    }
+  }
   return kidsOf;
 }
 
@@ -476,10 +524,7 @@ function worldToScreen(x, y) {
   const rect = stage.getBoundingClientRect();
   const cx = rect.width / 2;
   const cy = rect.height / 2 + 18;
-  return {
-    x: cx + (x + camera.x) * camera.k,
-    y: cy + (y + camera.y) * camera.k,
-  };
+  return { x: cx + (x + camera.x) * camera.k, y: cy + (y + camera.y) * camera.k };
 }
 
 function focusCamera(id, instant) {
@@ -487,54 +532,161 @@ function focusCamera(id, instant) {
   if (!p) return;
   const rect = stage.getBoundingClientRect();
   const pocketX = rect.width < 720 ? 0 : -Math.min(180, rect.width * 0.18);
-  const desiredK = Math.min(1.85, Math.max(0.75, id === "root" ? 0.95 : 1.15 + depthOf(id) * 0.06));
-  targetCam = {
-    x: -p.x - pocketX / desiredK,
-    y: -p.y,
-    k: desiredK,
-  };
+  const desiredK = Math.min(2.1, Math.max(0.7, id === "root" ? 0.92 : 1.05 + depthOf(id) * 0.08));
+  targetCam = { x: -p.x - pocketX / desiredK, y: -p.y, k: desiredK };
   if (instant || !motion) {
     camera = { ...targetCam };
     applyCamera();
-  } else {
-    tickCamera();
-  }
+  } else tickCamera();
 }
 
 function applyCamera() {
-  const world = stage.querySelector("#world");
-  if (!world) return;
+  if (!worldG) return;
   const rect = stage.getBoundingClientRect();
   const cx = rect.width / 2;
   const cy = rect.height / 2 + 18;
-  world.setAttribute(
-    "transform",
-    `translate(${cx} ${cy}) scale(${camera.k}) translate(${camera.x} ${camera.y})`
-  );
+  worldG.setAttribute("transform", `translate(${cx} ${cy}) scale(${camera.k}) translate(${camera.x} ${camera.y})`);
+  updateLabelDensity();
   placeSlip();
 }
 
 function tickCamera() {
   cancelAnimationFrame(camRaf);
   const step = () => {
-    camera.x += (targetCam.x - camera.x) * 0.14;
-    camera.y += (targetCam.y - camera.y) * 0.14;
-    camera.k += (targetCam.k - camera.k) * 0.14;
+    camera.x += (targetCam.x - camera.x) * 0.13;
+    camera.y += (targetCam.y - camera.y) * 0.13;
+    camera.k += (targetCam.k - camera.k) * 0.13;
     applyCamera();
     if (
-      Math.abs(targetCam.x - camera.x) > 0.2 ||
-      Math.abs(targetCam.y - camera.y) > 0.2 ||
-      Math.abs(targetCam.k - camera.k) > 0.002
-    ) {
-      camRaf = requestAnimationFrame(step);
-    }
+      Math.abs(targetCam.x - camera.x) > 0.25 ||
+      Math.abs(targetCam.y - camera.y) > 0.25 ||
+      Math.abs(targetCam.k - camera.k) > 0.003
+    ) camRaf = requestAnimationFrame(step);
   };
   camRaf = requestAnimationFrame(step);
 }
 
-function sourceList(n) {
-  return Object.keys(book.sources || {}).filter((s) => n.s === s || (n.sources || []).includes?.(s));
+function updateLabelDensity() {
+  const zoom = camera.k;
+  for (const [id, el] of nodeEls) {
+    const p = positions.get(id);
+    if (!p || !el) continue;
+    const onPath = chain(selected).some((n) => n.id === id);
+    const show =
+      onPath ||
+      id === selected ||
+      (!p.dense && zoom >= 0.85) ||
+      (p.dense && zoom >= (p.kind === "志" ? 1.55 : 1.25)) ||
+      (p.kind === "卷" && zoom >= 0.7) ||
+      p.kind === "卷首" ||
+      (p.kind === "纲" && depthOf(id) <= 2);
+    el.classList.toggle("dense", !show);
+    el.classList.toggle("dim", p.dense && !onPath && id !== selected);
+  }
 }
+
+function ensureSvg() {
+  const rect = stage.getBoundingClientRect();
+  if (svgRoot) {
+    svgRoot.setAttribute("width", rect.width);
+    svgRoot.setAttribute("height", rect.height);
+    svgRoot.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+    return;
+  }
+  svgRoot = svg("svg", {
+    width: rect.width, height: rect.height,
+    viewBox: `0 0 ${rect.width} ${rect.height}`,
+    role: "img", "aria-label": "八卦方位铺陈的径向世界树",
+  });
+  const defs = svg("defs");
+  const grad = svg("radialGradient", { id: "rootFill", cx: "35%", cy: "30%", r: "75%" });
+  grad.append(svg("stop", { offset: "0%", "stop-color": "#3a4a40" }));
+  grad.append(svg("stop", { offset: "100%", "stop-color": "#1a2823" }));
+  defs.append(grad);
+  worldG = svg("g", { id: "world" });
+  worldG.append(
+    svg("g", { id: "guides", "aria-hidden": "true" }),
+    svg("g", { id: "links" }),
+    svg("g", { id: "weaves" }),
+    svg("g", { id: "flows", "pointer-events": "none" }),
+    svg("g", { id: "nodes" })
+  );
+  svgRoot.append(defs, worldG);
+  stage.replaceChildren(svgRoot);
+}
+
+function drawNodeShape(g, p, n) {
+  g.replaceChildren();
+  if (p.id === selected) g.append(svg("circle", { class: "halo", r: (p.kind === "志" ? 10 : 22) }));
+  const glyph = svg("g", { class: "glyph" });
+
+  if (p.kind === "卷首" || p.id === "root") {
+    // 太极
+    const R = 30;
+    glyph.append(svg("circle", { class: "taiji-yin", r: R }));
+    glyph.append(svg("path", {
+      class: "taiji-yang",
+      d: `M0,${-R} A${R},${R} 0 0 1 0,${R} A${R / 2},${R / 2} 0 0 1 0,0 A${R / 2},${R / 2} 0 0 0 0,${-R}`,
+    }));
+    glyph.append(svg("circle", { class: "taiji-eye-yin", cx: 0, cy: -R / 2, r: 4 }));
+    glyph.append(svg("circle", { class: "taiji-eye-yang", cx: 0, cy: R / 2, r: 4 }));
+    glyph.append(svg("text", { class: "lbl", x: 0, y: R + 16, "text-anchor": "middle" }, n.n));
+  } else if (p.kind === "纲") {
+    const s = depthOf(p.id) === 1 ? 20 : 16;
+    glyph.append(svg("polygon", {
+      class: "plate",
+      points: `0,${-s} ${s},0 0,${s} ${-s},0`,
+    }));
+    glyph.append(svg("text", { class: "lbl", x: 0, y: -s - 8, "text-anchor": "middle" }, n.n));
+    glyph.append(svg("text", {
+      class: "sub", x: 0, y: 4, "text-anchor": "middle",
+    }, p.sect === "steady" ? "阳仪" : "阴仪"));
+  } else if (p.kind === "卷") {
+    const R = 18;
+    glyph.append(svg("circle", { class: "plate", r: R }));
+    if (p.bagua) {
+      glyph.append(svg("text", { class: "trigram", x: 0, y: 5, "text-anchor": "middle" }, p.bagua.mark));
+      glyph.append(svg("text", { class: "lbl", x: 0, y: -R - 8, "text-anchor": "middle" }, `${p.bagua.gua}·${n.n}`));
+    } else {
+      glyph.append(svg("text", { class: "lbl", x: 0, y: 4, "text-anchor": "middle" }, n.n.slice(0, 2)));
+    }
+  } else if (p.kind === "篇") {
+    const w = 34, h = 16;
+    glyph.append(svg("rect", { class: "tablet", x: -w / 2, y: -h / 2, width: w, height: h, rx: 2 }));
+    glyph.append(svg("text", { class: "lbl", x: 0, y: -h / 2 - 8, "text-anchor": "middle" }, n.n.length > 6 ? n.n.slice(0, 6) + "…" : n.n));
+  } else if (p.kind === "条") {
+    const s = 11;
+    glyph.append(svg("polygon", {
+      class: "lozenge",
+      points: `0,${-s} ${s * 0.7},0 0,${s} ${-s * 0.7},0`,
+    }));
+    glyph.append(svg("text", { class: "lbl", x: 0, y: -s - 7, "text-anchor": "middle" }, n.n.length > 5 ? n.n.slice(0, 5) + "…" : n.n));
+  } else {
+    // 志：朱印小玺，无默认文字
+    const marks = ["印", "契", "录", "疏", "笺", "证"];
+    const mark = marks[Math.abs(hash(p.id)) % marks.length];
+    glyph.append(svg("rect", { class: "seal", x: -6, y: -6, width: 12, height: 12, rx: 1, transform: `rotate(${(hash(p.id) % 13) - 6})` }));
+    glyph.append(svg("text", {
+      class: "lbl", x: 0, y: -11, "text-anchor": "middle", "font-size": "9px",
+    }, n.n.length > 4 ? n.n.slice(0, 4) : n.n));
+    glyph.append(svg("text", {
+      class: "sub", x: 0, y: 3, "text-anchor": "middle", fill: "#fff3d8", style: "stroke:none;font-size:8px",
+    }, mark));
+  }
+
+  if (p.hidden > 0) {
+    glyph.append(svg("circle", { class: "badge", cx: 14, cy: 12, r: 7 }));
+    glyph.append(svg("text", { class: "badgeTxt", x: 14, y: 15, "text-anchor": "middle" }, p.hidden > 99 ? "99+" : String(p.hidden)));
+  }
+  g.append(glyph);
+}
+
+function hash(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return h;
+}
+
 function sourceLinks(ids) {
   const wrap = dom("div");
   for (const s of ids) {
@@ -550,11 +702,8 @@ function comparisonNote(n) {
   const note = comparison.notes?.[n.id];
   if (!note) return null;
   const box = dom("section", "sect");
-  box.append(dom("h3", "", "校读"));
-  box.append(dom("p", "marginal", note.note));
-  box.append(sourceLinks(note.sources));
-  const themes = comparison.themes.filter((t) => t.nodes.includes(n.id) || t.examples.includes(n.id));
-  for (const t of themes) {
+  box.append(dom("h3", "", "校读"), dom("p", "marginal", note.note), sourceLinks(note.sources));
+  for (const t of comparison.themes.filter((t) => t.nodes.includes(n.id) || t.examples.includes(n.id))) {
     box.append(btn("典籍主题 · " + t.n, () => showSources(t.id), "readingLink"));
   }
   return box;
@@ -569,49 +718,34 @@ function fillSlip(id) {
     crumb.append(btn(a.n, () => selectNode(a.id)));
     crumb.append(document.createTextNode(" › "));
   });
-  crumb.append(document.createTextNode(branchTypes[depthOf(id)] || n.k));
+  const bagua = baguaById.get(id);
+  crumb.append(document.createTextNode(bagua ? `${bagua.gua}卦 · ${branchTypes[depthOf(id)]}` : (branchTypes[depthOf(id)] || n.k)));
   slip.append(crumb, dom("h2", "", n.n));
-  if (n.text) {
-    for (const paragraph of n.text) slip.append(dom("p", "folioProse", paragraph));
-  } else {
+  if (n.text) for (const paragraph of n.text) slip.append(dom("p", "folioProse", paragraph));
+  else {
     slip.append(dom("p", "verse", n.q));
     if (n.b) slip.append(dom("p", "marginal", n.b));
   }
   if (n.id === "root" && book.counts) {
-    slip.append(
-      dom(
-        "p",
-        "attr",
-        `全志 ${book.counts.total.toLocaleString("zh-CN")} 字 · 八卷 · ${writings.length} 则遗文`
-      )
-    );
+    slip.append(dom("p", "attr", `全志 ${book.counts.total.toLocaleString("zh-CN")} 字 · 八卷各据八卦 · ${writings.length} 则遗文`));
   }
+  if (bagua) slip.append(dom("p", "attr", `方位：${bagua.gua} ${bagua.mark}`));
   if (n.v) slip.append(dom("div", "attr", `《${n.v}》 · 志内拟文`));
   const note = comparisonNote(n);
   if (note) slip.append(note);
-  for (const s of Object.keys(book.sources || {})) {
-    if (n.s === s) {
-      const c = dom("p", "attr");
-      c.append(external("典源　" + book.sources[s][0], book.sources[s][2]));
-      slip.append(c);
-    }
-  }
   const kids = sub(id);
   if (kids.length) {
     const part = dom("section", "sect");
     part.append(dom("h3", "", kids[0].text ? `条下遗文 · ${kids.length}则` : "分支"));
     const out = dom("div", "chips");
     for (const a of kids.slice(0, 24)) {
-      out.append(
-        btn(a.n, () => {
-          if (depthOf(a.id) > revealDepth) revealDepth = depthOf(a.id);
-          selectNode(a.id);
-        }, "")
-      );
+      out.append(btn(a.n, () => {
+        if (depthOf(a.id) > revealDepth) revealDepth = depthOf(a.id);
+        selectNode(a.id);
+      }, ""));
     }
     if (kids.length > 24) out.append(dom("span", "attr", `另有 ${kids.length - 24} 枝…`));
-    part.append(out);
-    slip.append(part);
+    part.append(out); slip.append(part);
   }
   const parallels = routes(id).filter((e) => by.get(e.a) && by.get(e.b));
   if (parallels.length) {
@@ -620,15 +754,12 @@ function fillSlip(id) {
     const out = dom("div", "chips");
     for (const e of parallels.slice(0, 12)) {
       const other = e.a === id ? e.b : e.a;
-      out.append(
-        btn(`${by.get(other).n} · ${e.l}`, () => {
-          pinned = relationByPair.get(pairKey(e)) || relationByPair.get(e.b + "~" + e.a) || e;
-          selectNode(other);
-        }, "")
-      );
+      out.append(btn(`${by.get(other).n} · ${e.l}`, () => {
+        pinned = relationByPair.get(pairKey(e)) || relationByPair.get(e.b + "~" + e.a) || e;
+        selectNode(other);
+      }, ""));
     }
-    part.append(out);
-    slip.append(part);
+    part.append(out); slip.append(part);
   }
   if (pinned && (pinned.a === id || pinned.b === id)) {
     const other = pinned.a === id ? pinned.b : pinned.a;
@@ -639,7 +770,6 @@ function fillSlip(id) {
     slip.append(part);
   }
 }
-
 function placeSlip() {
   if (slip.hidden) return;
   const p = positions.get(selected);
@@ -657,18 +787,9 @@ function placeSlip() {
   slip.style.left = `${left}px`;
   slip.style.top = `${top}px`;
 }
-
-function openSlip(id) {
-  fillSlip(id);
-  slip.hidden = false;
-  placeSlip();
-}
+function openSlip(id) { fillSlip(id); slip.hidden = false; placeSlip(); }
 function closeSlip() {
-  if (selected === "root") {
-    fillSlip("root");
-    placeSlip();
-    return;
-  }
+  if (selected === "root") { fillSlip("root"); placeSlip(); return; }
   slip.hidden = true;
 }
 
@@ -679,46 +800,31 @@ function showDialog(title) {
   $("dialog").showModal();
   return body;
 }
-
 function showSearch() {
   const wrap = showDialog("检索全志");
   const input = dom("input", "query");
   const out = dom("div");
   input.type = "search";
   input.placeholder = "篇名、物名或一字经辞";
-  input.setAttribute("aria-label", "检索全志");
   wrap.append(input, out);
   const find = () => {
     out.replaceChildren();
     const q = input.value.trim();
     const found = q
-      ? nodeList
-          .filter((n) => [n.n, n.q, n.b, n.v, ...(n.text || [])].some((x) => x?.includes(q)))
-          .sort((a, b) => Number(b.n.includes(q)) - Number(a.n.includes(q)))
+      ? nodeList.filter((n) => [n.n, n.q, n.b, n.v, ...(n.text || [])].some((x) => x?.includes(q)))
       : book.books.map((id) => by.get(id));
     for (const n of found.slice(0, 80)) {
-      const b = btn("", () => {
-        $("dialog").close();
-        revealDepth = Math.max(revealDepth, depthOf(n.id));
-        selectNode(n.id);
-      }, "res");
+      const b = btn("", () => { $("dialog").close(); revealDepth = Math.max(revealDepth, depthOf(n.id)); selectNode(n.id); }, "res");
       b.append(dom("strong", "", n.n), dom("small", "", chain(n.id).map((x) => x.n).join(" › ")));
       out.append(b);
     }
     if (!found.length) out.append(dom("p", "", "志中未见此辞。"));
   };
-  input.oninput = find;
-  find();
-  input.focus();
+  input.oninput = find; find(); input.focus();
 }
-
 function showSources(themeId) {
   const w = showDialog("典籍对读");
-  const jump = (id) => {
-    $("dialog").close();
-    revealDepth = Math.max(revealDepth, depthOf(id));
-    selectNode(id);
-  };
+  const jump = (id) => { $("dialog").close(); revealDepth = Math.max(revealDepth, depthOf(id)); selectNode(id); };
   w.append(dom("p", "catalogLead", "从一部典籍的本义，读到它在这部世界志里怎样变成一件事。"));
   for (const t of comparison.themes) {
     const section = dom("details", "classicTheme");
@@ -728,65 +834,48 @@ function showSources(themeId) {
       const clip = dom("div", "correspondences");
       const table = dom("table");
       const head = table.createTHead().insertRow();
-      for (const label of t.table.heads) {
-        const th = dom("th", "", label);
-        th.scope = "col";
-        head.append(th);
-      }
+      for (const label of t.table.heads) { const th = dom("th", "", label); th.scope = "col"; head.append(th); }
       const body = table.createTBody();
       for (const row of t.table.rows) {
         const tr = body.insertRow();
-        const th = dom("th", "", row[0]);
-        th.scope = "row";
-        tr.append(th);
+        const th = dom("th", "", row[0]); th.scope = "row"; tr.append(th);
         for (const cell of row.slice(1)) tr.append(dom("td", "", cell));
       }
-      clip.append(table);
-      section.append(clip);
+      clip.append(table); section.append(clip);
     }
     section.append(sourceLinks(t.sources), dom("h4", "", "志内取义"), dom("p", "", t.into));
     for (const id of t.examples) section.append(btn(witnessName(id), () => jump(id), "readingLink"));
     w.append(section);
   }
 }
-
 function showFolio(id = volume(selected) || "law") {
   const n = by.get(id);
   const w = showDialog("展卷");
   w.className = "pap";
   const sel = dom("select");
-  sel.setAttribute("aria-label", "选卷");
   for (const bid of book.books) {
-    const o = dom("option", "", by.get(bid).n);
-    o.value = bid;
-    sel.append(o);
+    const o = dom("option", "", by.get(bid).n); o.value = bid; sel.append(o);
   }
-  sel.value = id;
-  sel.onchange = () => showFolio(sel.value);
+  sel.value = id; sel.onchange = () => showFolio(sel.value);
   const stats = book.counts[id];
+  const bagua = baguaById.get(id);
   w.append(
     sel,
     dom("h3", "", book.fol[id][0]),
     dom("p", "", book.fol[id][1]),
-    dom("small", "", `卷首拟文 · ${n.n} ｜ 卷内遗文 ${stats.entries} 则，${stats.han.toLocaleString("zh-CN")} 字`)
+    dom("small", "", `${bagua ? bagua.gua + bagua.mark + " · " : ""}卷首拟文 · ${n.n} ｜ 遗文 ${stats.entries} 则`)
   );
   for (const c of sub(id)) {
     const group = dom("section", "paperEntry");
     group.append(dom("h3", "", c.n), dom("p", "", c.q));
     for (const entry of sub(c.id)) {
       const a = dom("article", "paperEntry");
-      a.append(dom("h4", "", entry.n), dom("p", "", entry.q), dom("p", "", entry.b), dom("small", "", `《${entry.v}》`));
+      a.append(dom("h4", "", entry.n), dom("p", "", entry.q), dom("p", "", entry.b));
       for (const m of sub(entry.id)) {
         const section = dom("details");
         section.append(dom("summary", "", m.n));
         for (const paragraph of m.text) section.append(dom("p", "", paragraph));
-        section.append(
-          btn("循文入树", () => {
-            $("dialog").close();
-            revealDepth = Math.max(revealDepth, depthOf(m.id));
-            selectNode(m.id);
-          }, "readingLink")
-        );
+        section.append(btn("循文入树", () => { $("dialog").close(); revealDepth = Math.max(revealDepth, depthOf(m.id)); selectNode(m.id); }, "readingLink"));
         a.append(section);
       }
       group.append(a);
@@ -804,11 +893,9 @@ function save() {
 function selectNode(id) {
   if (!by.has(id)) return;
   selected = id;
-  for (const n of chain(id).slice(0, -1)) {
-    if (depthOf(n.id) >= revealDepth) revealDepth = depthOf(id);
-  }
+  if (depthOf(id) > revealDepth) revealDepth = depthOf(id);
   save();
-  render();
+  render({ animate: true });
   focusCamera(id, false);
   openSlip(id);
 }
@@ -817,147 +904,171 @@ function weaveEdges() {
   if (!weaving) return [];
   const visible = new Set(positions.keys());
   let edges = mainRelations.filter((e) => visible.has(e.a) && visible.has(e.b));
-  if (thread !== "all" && threadMap.has(thread)) {
-    const links = threadMap.get(thread).links;
-    edges = links
+  if (guideId && threadMap.has(guideId)) {
+    edges = threadMap.get(guideId).links.map((l) => ({ a: l.a, b: l.b, l: l.l || threadMap.get(guideId).n }));
+  } else if (thread !== "all" && threadMap.has(thread)) {
+    edges = threadMap.get(thread).links
       .map((l) => relationByPair.get(l.a + "~" + l.b) || { a: l.a, b: l.b, l: l.l || "循迹" })
       .filter((e) => visible.has(e.a) && visible.has(e.b));
-  }
-  if (guideId && threadMap.has(guideId)) {
-    const links = threadMap.get(guideId).links;
-    edges = links.map((l) => ({ a: l.a, b: l.b, l: l.l || threadMap.get(guideId).n }));
   }
   return edges;
 }
 
-function render(keepCam) {
-  layoutTree();
-  const rect = stage.getBoundingClientRect();
-  const root = svg("svg", {
-    width: rect.width,
-    height: rect.height,
-    viewBox: `0 0 ${rect.width} ${rect.height}`,
-    role: "img",
-    "aria-label": "自根向外的径向世界树",
-  });
-  const world = svg("g", { id: "world" });
-  const guides = svg("g", { "aria-hidden": "true" });
-  const links = svg("g");
-  const weaves = svg("g");
-  const nodes = svg("g");
-  const flows = svg("g", { "pointer-events": "none" });
-  world.append(guides, links, weaves, flows, nodes);
-  root.append(world);
+function pathBetween(a, b) {
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2;
+  return `M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
+}
 
+function render(opts = {}) {
+  const animate = opts.animate !== false && motion && !debut;
+  layoutTree();
+  ensureSvg();
+  const guides = worldG.querySelector("#guides");
+  const links = worldG.querySelector("#links");
+  const weaves = worldG.querySelector("#weaves");
+  const flows = worldG.querySelector("#flows");
+  const nodes = worldG.querySelector("#nodes");
+
+  guides.replaceChildren();
   for (let d = 1; d <= Math.min(revealDepth, 5); d++) {
-    guides.append(
-      svg("circle", { class: "ring-guide", r: ringR(d), cx: 0, cy: 0 })
-    );
+    guides.append(svg("circle", { class: d === 3 ? "ring-bagua" : "ring-guide", r: ringR(d), cx: 0, cy: 0 }));
+  }
+  // bagua compass labels on volume ring
+  if (revealDepth >= 3) {
+    for (const b of BAGUA) {
+      const pt = polar(b.angle, ringR(3) + 28);
+      guides.append(svg("text", {
+        class: "bagua-mark", x: pt.x, y: pt.y + 4, "text-anchor": "middle",
+      }, `${b.mark}${b.gua}`));
+    }
   }
 
+  // links
+  const nextLinks = new Map();
   pipes = [];
+  flows.replaceChildren();
   for (const [id, p] of positions) {
     if (id === "root") continue;
     const par = by.get(id).p;
     const pp = positions.get(par);
     if (!pp) continue;
-    const path = `M${pp.x} ${pp.y} Q${(pp.x + p.x) / 2} ${(pp.y + p.y) / 2} ${p.x} ${p.y}`;
-    const on = chain(selected).some((n) => n.id === id);
-    const cls = `link ${colors[p.sect]?.link || ""} ${on ? "active" : ""}`;
-    const el = svg("path", { class: cls, d: path });
-    links.append(el);
+    const key = par + ">" + id;
+    nextLinks.set(key, { from: pp, to: p, id, par });
+  }
+  for (const [key, el] of [...linkEls]) {
+    if (!nextLinks.has(key)) { el.remove(); linkEls.delete(key); }
+  }
+  for (const [key, L] of nextLinks) {
+    let el = linkEls.get(key);
+    const on = chain(selected).some((n) => n.id === L.id);
+    const cls = `link ${L.to.sect === "choice" ? "choice" : "steady"}${on ? " active" : ""}`;
+    const d = pathBetween(L.from, L.to);
+    if (!el) {
+      el = svg("path", { class: cls + (animate ? " growing" : ""), d });
+      links.append(el);
+      linkEls.set(key, el);
+      if (animate && motion) {
+        const len = el.getTotalLength?.() || 120;
+        el.style.strokeDasharray = String(len);
+        el.style.strokeDashoffset = String(len);
+        el.getBoundingClientRect();
+        el.style.transition = "stroke-dashoffset .7s cubic-bezier(.6,0,.1,1), opacity .5s ease";
+        requestAnimationFrame(() => {
+          el.style.strokeDashoffset = "0";
+          el.style.opacity = on ? ".92" : ".4";
+          el.classList.remove("growing");
+        });
+      }
+    } else {
+      el.setAttribute("class", cls);
+      el.setAttribute("d", d);
+    }
     if (motion && on) {
-      const beacon = svg("circle", { class: "flow", r: 2.4, cx: 0, cy: 0 });
+      const beacon = svg("circle", { class: "flow", r: 2.2 });
       flows.append(beacon);
-      pipes.push({ path: el, beacon, t0: performance.now() + depthOf(id) * 90 });
+      pipes.push({ path: el, beacon, t0: performance.now() + depthOf(L.id) * 80 });
     }
   }
 
+  // weaves
+  weaves.replaceChildren();
   for (const e of weaveEdges()) {
-    const a = positions.get(e.a);
-    const b = positions.get(e.b);
+    const a = positions.get(e.a), b = positions.get(e.b);
     if (!a || !b) continue;
-    const mx = (a.x + b.x) / 2;
-    const my = (a.y + b.y) / 2;
-    const lift = 40 + Math.hypot(a.x - b.x, a.y - b.y) * 0.12;
-    const nx = -((b.y - a.y) / (Math.hypot(b.x - a.x, b.y - a.y) || 1)) * lift;
-    const ny = ((b.x - a.x) / (Math.hypot(b.x - a.x, b.y - a.y) || 1)) * lift;
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const lift = 36 + Math.hypot(a.x - b.x, a.y - b.y) * 0.12;
+    const hyp = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    const nx = -((b.y - a.y) / hyp) * lift;
+    const ny = ((b.x - a.x) / hyp) * lift;
     const d = `M${a.x} ${a.y} Q${mx + nx} ${my + ny} ${b.x} ${b.y}`;
     const on = pinned && ((pinned.a === e.a && pinned.b === e.b) || (pinned.a === e.b && pinned.b === e.a));
-    const el = svg("path", { class: `link weave${on ? " on" : ""}`, d });
-    el.setAttribute("role", "button");
-    el.setAttribute("tabindex", "0");
-    el.setAttribute("aria-label", `${by.get(e.a).n} 与 ${by.get(e.b).n}：${e.l}`);
-    const open = () => {
-      pinned = e;
-      selectNode(e.a === selected ? e.b : e.a);
-    };
-    el.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      open();
-    });
+    const el = svg("path", { class: `link weave${on ? " on" : ""}`, d, tabindex: "0", role: "button" });
+    el.addEventListener("click", (ev) => { ev.stopPropagation(); pinned = e; selectNode(e.a === selected ? e.b : e.a); });
     weaves.append(el);
+  }
+
+  // nodes with FLIP-ish transition
+  const nextIds = new Set(positions.keys());
+  for (const [id, el] of [...nodeEls]) {
+    if (!nextIds.has(id)) {
+      if (animate && motion) {
+        const prev = prevPositions.get(id);
+        const parentPos = positions.get(by.get(id)?.p) || { x: 0, y: 0 };
+        el.animate(
+          [{ opacity: 1, transform: el.getAttribute("transform") }, { opacity: 0, transform: `translate(${parentPos.x}px, ${parentPos.y}px) scale(.4)` }],
+          { duration: 320, easing: "cubic-bezier(.6,0,.1,1)", fill: "forwards" }
+        ).onfinish = () => el.remove();
+      } else el.remove();
+      nodeEls.delete(id);
+    }
   }
 
   const sorted = [...positions.values()].sort((a, b) => a.r - b.r);
   for (const p of sorted) {
     const n = by.get(p.id);
-    const g = svg("g", {
-      class: `node ${p.sect}${p.id === selected ? " on" : ""}${entering.has(p.id) ? " enter" : ""}`,
-      "data-node": p.id,
-      transform: `translate(${p.x} ${p.y})`,
-      tabindex: "0",
-      role: "treeitem",
-      "aria-label": n.n,
-    });
-    const rad = p.id === "root" ? 28 : n.k === "卷" ? 18 : n.k === "志" ? 9 : 13;
-    if (p.id === selected) g.append(svg("circle", { class: "halo", r: rad + 14 }));
-    g.append(svg("circle", { class: "disc", r: rad }));
-    const label = svg("text", {
-      class: "lbl",
-      x: 0,
-      y: p.id === "root" ? 5 : -rad - 8,
-      "text-anchor": "middle",
-    }, n.n.length > 8 ? n.n.slice(0, 8) + "…" : n.n);
-    g.append(label);
-    if (p.hidden > 0) {
-      const bx = rad * 0.7;
-      const by = rad * 0.7;
-      g.append(svg("circle", { class: "badge", cx: bx, cy: by, r: 8 }));
-      g.append(svg("text", { class: "badgeTxt", x: bx, y: by + 3, "text-anchor": "middle" }, p.hidden > 99 ? "99+" : String(p.hidden)));
-      g.append(svg("text", { class: "sub", x: 0, y: rad + 14, "text-anchor": "middle" }, "可再展"));
+    let g = nodeEls.get(p.id);
+    const isNew = !g;
+    if (!g) {
+      g = svg("g", {
+        class: `node kind-${p.kind} sect-${p.sect}`,
+        "data-node": p.id, tabindex: "0", role: "treeitem", "aria-label": n.n,
+      });
+      nodes.append(g);
+      nodeEls.set(p.id, g);
+      const activate = (ev) => {
+        ev.stopPropagation();
+        if (p.hidden > 0 && depthOf(p.id) >= revealDepth) revealDepth = Math.min(MAX_DEPTH, depthOf(p.id) + 1);
+        selectNode(p.id);
+      };
+      g.addEventListener("click", activate);
+      g.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(ev); }
+      });
     }
-    const activate = (ev) => {
-      ev.stopPropagation();
-      if (p.hidden > 0 && depthOf(p.id) >= revealDepth) {
-        revealDepth = Math.min(MAX_DEPTH, depthOf(p.id) + 1);
-      }
-      selectNode(p.id);
-    };
-    g.addEventListener("click", activate);
-    g.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        activate(ev);
-      }
-    });
-    nodes.append(g);
-    if (entering.has(p.id) && motion) {
+    g.className.baseVal = `node kind-${p.kind} sect-${p.sect}${p.id === selected ? " on" : ""}${p.dense ? " dense" : ""}`;
+    drawNodeShape(g, p, n);
+
+    const from = prevPositions.get(p.id) || (isNew ? positions.get(by.get(p.id).p) || { x: 0, y: 0 } : p);
+    const start = isNew && animate ? { x: from.x, y: from.y, s: 0.45 } : { x: from.x, y: from.y, s: 1 };
+    g.setAttribute("transform", `translate(${start.x} ${start.y}) scale(${start.s})`);
+    if (animate && motion && (isNew || Math.hypot(start.x - p.x, start.y - p.y) > 0.5)) {
       g.animate(
         [
-          { opacity: 0, transform: `translate(${p.x * 0.72}px, ${p.y * 0.72}px) scale(.6)` },
-          { opacity: 1, transform: `translate(${p.x}px, ${p.y}px) scale(1)` },
+          { transform: `translate(${start.x}px, ${start.y}px) scale(${start.s})`, opacity: isNew ? 0 : 1 },
+          { transform: `translate(${p.x}px, ${p.y}px) scale(1)`, opacity: 1 },
         ],
-        { duration: 520, easing: "cubic-bezier(.6,0,.1,1)", fill: "forwards" }
+        { duration: isNew ? 650 : 480, easing: "cubic-bezier(.6,0,.1,1)", fill: "forwards", delay: isNew ? depthOf(p.id) * 45 : 0 }
       );
-    } else if (entering.has(p.id)) {
-      g.style.opacity = 1;
+      // keep attribute in sync after
+      setTimeout(() => g.setAttribute("transform", `translate(${p.x} ${p.y})`), isNew ? 700 + depthOf(p.id) * 45 : 500);
+    } else {
+      g.setAttribute("transform", `translate(${p.x} ${p.y})`);
     }
   }
 
-  stage.replaceChildren(root);
-  entering.clear();
-  if (!keepCam) focusCamera(selected, debut || !motion);
+  updateLabelDensity();
+  if (!opts.keepCam) focusCamera(selected, debut || !motion);
   else applyCamera();
   if (!slip.hidden || selected === "root") openSlip(selected);
   if (motion) startFlow();
@@ -968,11 +1079,13 @@ function startFlow() {
   cancelAnimationFrame(flowRaf);
   const tick = (now) => {
     for (const p of pipes) {
-      const pathLen = p.path.getTotalLength();
-      const u = ((now - p.t0) / 1800) % 1;
-      const pt = p.path.getPointAtLength(u * pathLen);
-      p.beacon.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-      p.beacon.setAttribute("opacity", String(0.15 + Math.sin(u * Math.PI) * 0.75));
+      try {
+        const pathLen = p.path.getTotalLength();
+        const u = ((now - p.t0) / 1900) % 1;
+        const pt = p.path.getPointAtLength(u * pathLen);
+        p.beacon.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+        p.beacon.setAttribute("opacity", String(0.12 + Math.sin(u * Math.PI) * 0.7));
+      } catch {}
     }
     flowRaf = requestAnimationFrame(tick);
   };
@@ -980,61 +1093,45 @@ function startFlow() {
 }
 
 async function playDebut() {
+  ensureSvg();
   if (!motion || pref.matches) {
-    revealDepth = 3;
-    debut = false;
-    render();
-    openSlip("root");
-    return;
+    revealDepth = 3; debut = false; render({ animate: false, keepCam: true });
+    camera = { x: 0, y: 0, k: 0.95 }; targetCam = { ...camera }; applyCamera();
+    openSlip("root"); return;
   }
-  revealDepth = 0;
   selected = "root";
-  entering = new Set(["root"]);
-  render(true);
-  camera = { x: 0, y: 0, k: 1.05 };
-  targetCam = { ...camera };
-  applyCamera();
-  for (const depth of [1, 2, 3]) {
-    await new Promise((r) => setTimeout(r, 380));
+  for (const depth of [0, 1, 2, 3]) {
     revealDepth = depth;
-    entering = new Set([...positions.keys()].filter((id) => depthOf(id) === depth));
-    // positions from previous; re-layout will refresh
-    const before = new Set(positions.keys());
-    layoutTree();
-    entering = new Set([...positions.keys()].filter((id) => !before.has(id) || depthOf(id) === depth));
-    render(true);
+    render({ animate: depth > 0, keepCam: true });
+    camera = { x: 0, y: 0, k: 0.88 + depth * 0.04 };
+    targetCam = { ...camera };
+    applyCamera();
+    await new Promise((r) => setTimeout(r, depth === 0 ? 280 : 520));
   }
   debut = false;
   openSlip("root");
-  hintTimer = setTimeout(() => hint.classList.add("fade"), 5200);
+  setTimeout(() => hint.classList.add("fade"), 5600);
 }
 
 function onWheel(ev) {
   ev.preventDefault();
   const rect = stage.getBoundingClientRect();
-  const cx = rect.width / 2;
-  const cy = rect.height / 2 + 18;
+  const cx = rect.width / 2, cy = rect.height / 2 + 18;
   const dist = Math.hypot(ev.clientX - rect.left - cx, ev.clientY - rect.top - cy);
   const nearCenter = dist < Math.min(rect.width, rect.height) * 0.28;
-  const expanding = revealDepth < MAX_DEPTH;
-  const collapsing = revealDepth > 3;
-  if (ev.deltaY > 0 && expanding && (nearCenter || camera.k < 1.25)) {
-    const prev = new Set(positions.keys());
+  if (ev.deltaY > 0 && revealDepth < MAX_DEPTH && (nearCenter || camera.k < 1.25)) {
     revealDepth += 1;
-    layoutTree();
-    entering = new Set([...positions.keys()].filter((id) => !prev.has(id)));
-    render(true);
+    render({ animate: true, keepCam: true });
     return;
   }
-  if (ev.deltaY < 0 && collapsing && nearCenter && depthOf(selected) <= revealDepth - 1) {
+  if (ev.deltaY < 0 && revealDepth > 3 && nearCenter && depthOf(selected) <= revealDepth - 1) {
     revealDepth -= 1;
     if (depthOf(selected) > revealDepth) selected = chain(selected).filter((n) => depthOf(n.id) <= revealDepth).at(-1).id;
-    render(true);
+    render({ animate: true, keepCam: true });
     openSlip(selected);
     return;
   }
-  const factor = ev.deltaY > 0 ? 0.92 : 1.08;
-  targetCam.k = Math.min(2.6, Math.max(0.45, targetCam.k * factor));
+  targetCam.k = Math.min(2.7, Math.max(0.45, targetCam.k * (ev.deltaY > 0 ? 0.92 : 1.08)));
   camera.k = targetCam.k;
   applyCamera();
 }
@@ -1048,58 +1145,37 @@ stage.addEventListener("pointerdown", (ev) => {
 });
 stage.addEventListener("pointermove", (ev) => {
   if (!drag || drag.id !== ev.pointerId) return;
-  const dx = (ev.clientX - drag.x) / camera.k;
-  const dy = (ev.clientY - drag.y) / camera.k;
-  camera.x = targetCam.x = drag.cx + dx;
-  camera.y = targetCam.y = drag.cy + dy;
+  camera.x = targetCam.x = drag.cx + (ev.clientX - drag.x) / camera.k;
+  camera.y = targetCam.y = drag.cy + (ev.clientY - drag.y) / camera.k;
   applyCamera();
 });
 const endDrag = (ev) => {
   if (!drag || drag.id !== ev.pointerId) return;
-  drag = null;
-  stage.classList.remove("dragging");
+  drag = null; stage.classList.remove("dragging");
 };
 stage.addEventListener("pointerup", endDrag);
 stage.addEventListener("pointercancel", endDrag);
-stage.addEventListener("click", () => {
-  if (depthOf(selected) > 0) {
-    // click empty canvas keeps selection; double-esc style via button
-  }
-});
 
 $("weaveToggle").onclick = () => {
   weaving = !weaving;
   $("weaveToggle").setAttribute("aria-pressed", String(weaving));
-  render(true);
+  render({ animate: false, keepCam: true });
 };
 $("folioOpen").onclick = () => showFolio();
 $("searchOpen").onclick = showSearch;
 $("sourcesOpen").onclick = () => showSources();
 $("close").onclick = () => $("dialog").close();
-$("dialog").addEventListener("click", (e) => {
-  if (e.target === $("dialog")) $("dialog").close();
-});
+$("dialog").addEventListener("click", (e) => { if (e.target === $("dialog")) $("dialog").close(); });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !$("dialog").open) {
-    e.preventDefault();
-    showSearch();
-  }
-  if (e.key === "Escape" && !$("dialog").open) {
-    if (!slip.hidden && selected !== "root") {
-      selected = "root";
-      save();
-      render();
-      openSlip("root");
-    }
+  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !$("dialog").open) { e.preventDefault(); showSearch(); }
+  if (e.key === "Escape" && !$("dialog").open && selected !== "root") {
+    selected = "root"; save(); render({ animate: true }); openSlip("root");
   }
 });
 
 const guideSelect = $("guideSelect");
 guideSelect.append(new Option("循迹读史", ""));
 for (const g of book.guides || []) guideSelect.append(new Option(g.n, g.id));
-for (const t of book.tr || []) {
-  // legacy traces listed if present
-}
 guideSelect.onchange = () => {
   guideId = guideSelect.value;
   thread = guideId || "all";
@@ -1107,13 +1183,11 @@ guideSelect.onchange = () => {
     const first = threadMap.get(guideId).links[0];
     if (first) {
       revealDepth = Math.max(revealDepth, depthOf(first.a), depthOf(first.b));
-      weaving = true;
-      $("weaveToggle").setAttribute("aria-pressed", "true");
-      selectNode(first.a);
-      return;
+      weaving = true; $("weaveToggle").setAttribute("aria-pressed", "true");
+      selectNode(first.a); return;
     }
   }
-  render(true);
+  render({ animate: true, keepCam: true });
 };
 
 window.addEventListener("beforeprint", () => {
@@ -1121,8 +1195,7 @@ window.addEventListener("beforeprint", () => {
   p.replaceChildren(dom("h1", "", "大衍遗一 · 世界志"));
   const add = (n) => {
     const a = dom("article");
-    const d = depthOf(n.id);
-    a.append(dom("h" + Math.min(6, Math.max(2, d + 1)), "", n.n), dom("p", "", (n.q || "") + "　" + (n.b || "")));
+    a.append(dom("h" + Math.min(6, Math.max(2, depthOf(n.id) + 1)), "", n.n), dom("p", "", (n.q || "") + "　" + (n.b || "")));
     p.append(a);
     for (const c of sub(n.id)) add(c);
   };
@@ -1135,27 +1208,18 @@ function loadHash() {
   const maybeGuide = parts[4];
   const edgeKey = parts[5];
   selected = by.has(id) ? id : "root";
-  if (threadMap.has(maybeGuide)) {
-    guideId = maybeGuide;
-    thread = maybeGuide;
-    guideSelect.value = maybeGuide;
-  }
+  if (threadMap.has(maybeGuide)) { guideId = maybeGuide; thread = maybeGuide; guideSelect.value = maybeGuide; }
   if (edgeKey) pinned = relationByPair.get(edgeKey) || null;
   revealDepth = Math.max(3, depthOf(selected));
   debut = false;
-  render();
+  render({ animate: false });
   openSlip(selected);
 }
 
-new ResizeObserver(() => {
-  render(true);
-}).observe(stage);
+new ResizeObserver(() => { if (svgRoot) render({ animate: false, keepCam: true }); }).observe(stage);
 
-if (location.hash.slice(1).split("/")[1] && by.has(location.hash.slice(1).split("/")[1])) {
-  loadHash();
-} else {
-  playDebut();
-}
+if (location.hash.slice(1).split("/")[1] && by.has(location.hash.slice(1).split("/")[1])) loadHash();
+else playDebut();
 window.addEventListener("hashchange", loadHash);
 })();
 </script>
