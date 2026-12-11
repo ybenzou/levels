@@ -105,8 +105,12 @@ a{color:#9ec4b3;text-underline-offset:3px}
 #stage svg{display:block;width:100%;height:100%}
 
 .ring-guide{fill:none;stroke:#2a3d37;stroke-width:1;opacity:.45}
-.ring-bagua{fill:none;stroke:rgba(226,192,122,.18);stroke-width:1.2;stroke-dasharray:2 10}
-.bagua-mark{fill:rgba(226,192,122,.55);font:11px var(--serif);pointer-events:none}
+.ring-bagua{fill:none;stroke:rgba(226,192,122,.28);stroke-width:1.4;stroke-dasharray:3 9}
+.bagua-mark{fill:rgba(226,192,122,.72);font:12px var(--serif);pointer-events:none}
+.scaffold-spoke{fill:none;stroke:rgba(226,192,122,.32);stroke-width:1.15}
+.scaffold-octagon{fill:none;stroke:rgba(226,192,122,.42);stroke-width:1.55;stroke-linejoin:round}
+.scaffold-chord{fill:none;stroke:rgba(226,192,122,.2);stroke-width:1;stroke-dasharray:5 7}
+.scaffold-yi{fill:none;stroke:rgba(201,169,106,.35);stroke-width:1.2;stroke-dasharray:2 7}
 .taiji-yin{fill:#1a2421;stroke:var(--gold);stroke-width:1.2}
 .taiji-yang{fill:#d8c89a;stroke:var(--gold);stroke-width:1.2}
 .taiji-eye-yin{fill:#d8c89a}
@@ -114,24 +118,14 @@ a{color:#9ec4b3;text-underline-offset:3px}
 
 .link{
   fill:none;stroke-linecap:round;stroke-linejoin:round;
-  opacity:.48;cursor:pointer;transition:opacity .35s ease,stroke-width .3s ease;
+  opacity:.5;cursor:pointer;
 }
-.link.steady{
-  stroke:url(#strokeYang);stroke-width:1.7;
-  filter:url(#glowYang);
-}
-.link.choice{
-  stroke:url(#strokeYin);stroke-width:1.55;
-  stroke-dasharray:1 6;stroke-linecap:round;
-  filter:url(#glowYin);
-}
-.link.active{opacity:.98;stroke-width:2.35}
+.link.steady{stroke:#c9a05a;stroke-width:1.55}
+.link.choice{stroke:#6eae98;stroke-width:1.4;stroke-dasharray:1.5 5.5}
+.link.active{opacity:1;stroke-width:2.2}
 .link.growing{opacity:.12}
-.link.weave{
-  stroke:#9c3b2f;stroke-width:1.35;stroke-dasharray:3 5 1 5;opacity:.5;
-  filter:url(#glowSeal);
-}
-.link.weave:hover,.link.weave.on{opacity:.98;stroke-width:1.9}
+.link.weave{stroke:#9c3b2f;stroke-width:1.2;stroke-dasharray:3 5 1 5;opacity:.45}
+.link.weave:hover,.link.weave.on{opacity:.95;stroke-width:1.75}
 .flow.yang{fill:#e2c07a}
 .flow.yin{fill:#8fd0b8}
 .flow.seal{fill:#d97868}
@@ -468,15 +462,17 @@ let animRaf = 0;
 let pipes = [];
 let nodeEls = new Map();
 let linkEls = new Map();
+let weaveEls = new Map();
 let worldG = null;
 let svgRoot = null;
+let resizeRaf = 0;
 
 const MAX_DEPTH = 6;
 
-/* 内层符号骨架半径；外围不再按深度画同心圆 */
-const R_YI = 108;
-const R_GANG = 198;
-const R_VOL = 305;
+/* 内层符号骨架半径；外围按相性拉开，不再挤在同一环 */
+const R_YI = 120;
+const R_GANG = 230;
+const R_VOL = 360;
 
 const GANG_VOLUMES = {
   pattern: ["law", "nature"],
@@ -577,14 +573,15 @@ function layoutTree() {
   }
 
   /**
-   * 外围距离：不是「第几层就多远」，而是
-   * - 越专属某一卦（相性高）→ 越靠近该卦卷位
-   * - 越被多卦互见牵走（分散度高）→ 越推向外围
-   * - 谱系深度只作轻量修正
+   * 外围距离：量级拉开，避免叠成一团
+   * - 专属某卦（相性高）→ 贴近该卦卷位
+   * - 多卦互见（分散度高）→ 大幅外推
+   * - 谱系更深再加一截
    */
   function distanceFromAffinity(id, aff) {
     const depthExtra = Math.max(0, depthOf(id) - 3);
-    return 36 + depthExtra * 48 + aff.dispersion * 155 + (1 - aff.max) * 85;
+    const kindBoost = by.get(id)?.k === "志" ? 70 : by.get(id)?.k === "条" ? 30 : 0;
+    return 120 + depthExtra * 175 + aff.dispersion * 620 + (1 - aff.max) * 420 + kindBoost;
   }
 
   // —— 1. 内层符号骨架：太极 → 两仪 → 四纲 → 八卦八卷 ——
@@ -622,12 +619,12 @@ function layoutTree() {
     const siblings = (n.p ? visibleKids(n.p) : []).filter((k) => !baguaById.has(k.id) && !["steady", "choice", "pattern", "border", "respond", "after"].includes(k.id));
     const idx = siblings.findIndex((k) => k.id === n.id);
     if (idx >= 0 && siblings.length > 1) {
-      ang += (idx - (siblings.length - 1) / 2) * Math.min(0.1, 0.55 / siblings.length);
+      ang += (idx - (siblings.length - 1) / 2) * Math.min(0.28, 1.35 / siblings.length);
     }
     // soft pull toward parent so branches remain readable
     const parentPos = positions.get(n.p);
     if (parentPos && parentPos.r >= R_VOL - 1) {
-      const blend = 0.22;
+      const blend = 0.16;
       const ptA = polar(ang, 1);
       const ptB = polar(parentPos.ang, 1);
       const sx = ptA.x * (1 - blend) + ptB.x * blend;
@@ -635,50 +632,76 @@ function layoutTree() {
       ang = Math.atan2(sx, -sy);
     }
     const dist = aff.empty && parentPos
-      ? Math.max(40, parentPos.r - R_VOL + 56)
+      ? Math.max(90, parentPos.r - R_VOL + 110)
       : distanceFromAffinity(n.id, aff);
     setPos(n.id, ang, R_VOL + dist, { affinity: aff.max, dispersion: aff.dispersion });
   }
 
-  // —— 3. 轻度斥力，避免外围叠成一团，但仍保持相性距离量级 ——
-  for (let iter = 0; iter < 10; iter++) {
-    const outer = [...positions.values()].filter((p) => depthOf(p.id) > 3);
-    for (let i = 0; i < outer.length; i++) {
-      for (let j = i + 1; j < outer.length; j++) {
-        const a = outer[i], b = outer[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const d = Math.hypot(dx, dy) || 0.01;
-        const minD = a.kind === "志" || b.kind === "志" ? 15 : 24;
-        if (d >= minD) continue;
-        const push = (minD - d) * 0.32;
-        const ux = dx / d, uy = dy / d;
-        a.x -= ux * push; a.y -= uy * push;
-        b.x += ux * push; b.y += uy * push;
+  // —— 3. 网格邻域斥力（O(n)），拉开外围叠点 ——
+  const outer = [...positions.values()].filter((p) => depthOf(p.id) > 3);
+  const cell = 48;
+  for (let iter = 0; iter < 4; iter++) {
+    const grid = new Map();
+    for (const p of outer) {
+      const key = (Math.floor(p.x / cell) + 512) + "|" + (Math.floor(p.y / cell) + 512);
+      if (!grid.has(key)) grid.set(key, []);
+      grid.get(key).push(p);
+    }
+    for (const p of outer) {
+      const cx = Math.floor(p.x / cell), cy = Math.floor(p.y / cell);
+      for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) {
+        const bucket = grid.get((cx + ox + 512) + "|" + (cy + oy + 512));
+        if (!bucket) continue;
+        for (const q of bucket) {
+          if (q.id <= p.id) continue;
+          const dx = q.x - p.x, dy = q.y - p.y;
+          const d = Math.hypot(dx, dy) || 0.01;
+          const minD = p.kind === "志" || q.kind === "志" ? 34 : 46;
+          if (d >= minD) continue;
+          const push = (minD - d) * 0.45;
+          const ux = dx / d, uy = dy / d;
+          p.x -= ux * push; p.y -= uy * push;
+          q.x += ux * push; q.y += uy * push;
+        }
       }
     }
     for (const p of outer) {
       const pol = polarFromXY(p.x, p.y);
-      // keep outside volume ring
-      p.r = Math.max(R_VOL + 24, pol.r);
+      p.r = Math.max(R_VOL + 80, pol.r);
       p.ang = pol.ang;
       const pt = polar(p.ang, p.r);
       p.x = pt.x; p.y = pt.y;
     }
   }
 
-  // 密字：按局部邻域密度，而非「在同一圆环上」
-  for (const p of positions.values()) {
-    if (p.kind === "卷首" || p.kind === "纲" || p.kind === "卷") {
-      p.dense = false;
-      continue;
+  // 密字：网格邻域密度
+  {
+    const all = [...positions.values()];
+    const cellD = 40;
+    const grid = new Map();
+    for (const p of all) {
+      const key = (Math.floor(p.x / cellD) + 512) + "|" + (Math.floor(p.y / cellD) + 512);
+      if (!grid.has(key)) grid.set(key, []);
+      grid.get(key).push(p);
     }
-    let near = 0;
-    for (const q of positions.values()) {
-      if (q.id === p.id) continue;
-      if (Math.hypot(q.x - p.x, q.y - p.y) < 36) near++;
+    for (const p of all) {
+      if (p.kind === "卷首" || p.kind === "纲" || p.kind === "卷") {
+        p.dense = false;
+        continue;
+      }
+      let near = 0;
+      const cx = Math.floor(p.x / cellD), cy = Math.floor(p.y / cellD);
+      for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) {
+        const bucket = grid.get((cx + ox + 512) + "|" + (cy + oy + 512));
+        if (!bucket) continue;
+        for (const q of bucket) {
+          if (q.id === p.id) continue;
+          if (Math.hypot(q.x - p.x, q.y - p.y) < 42) near++;
+        }
+      }
+      p.dense = p.kind === "志" || near >= 3 || (p.dispersion || 0) > 0.55;
+      p.span = Math.max(0.04, 0.2 - near * 0.03);
     }
-    p.dense = p.kind === "志" || near >= 3 || (p.dispersion || 0) > 0.55;
-    p.span = Math.max(0.04, 0.2 - near * 0.03);
   }
 }
 
@@ -730,12 +753,13 @@ function tickCamera() {
 
 function updateLabelDensity() {
   const zoom = camera.k;
+  const onPath = new Set(chain(selected).map((n) => n.id));
   for (const [id, el] of nodeEls) {
     const p = positions.get(id);
     if (!p || !el) continue;
-    const onPath = chain(selected).some((n) => n.id === id);
+    const focused = onPath.has(id);
     const show =
-      onPath ||
+      focused ||
       id === selected ||
       (!p.dense && zoom >= 0.85) ||
       (p.dense && zoom >= (p.kind === "志" ? 1.55 : 1.25)) ||
@@ -743,7 +767,7 @@ function updateLabelDensity() {
       p.kind === "卷首" ||
       (p.kind === "纲" && depthOf(id) <= 2);
     el.classList.toggle("dense", !show);
-    el.classList.toggle("dim", p.dense && !onPath && id !== selected);
+    el.classList.toggle("dim", p.dense && !focused && id !== selected);
   }
 }
 
@@ -765,27 +789,6 @@ function ensureSvg() {
   grad.append(svg("stop", { offset: "0%", "stop-color": "#3a4a40" }));
   grad.append(svg("stop", { offset: "100%", "stop-color": "#1a2823" }));
   defs.append(grad);
-  const yang = svg("linearGradient", { id: "strokeYang", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
-  yang.append(svg("stop", { offset: "0%", "stop-color": "#f0d7a0" }));
-  yang.append(svg("stop", { offset: "55%", "stop-color": "#c9a05a" }));
-  yang.append(svg("stop", { offset: "100%", "stop-color": "#8a6a32" }));
-  const yin = svg("linearGradient", { id: "strokeYin", x1: "0%", y1: "0%", x2: "100%", y2: "0%" });
-  yin.append(svg("stop", { offset: "0%", "stop-color": "#b7e6d4" }));
-  yin.append(svg("stop", { offset: "50%", "stop-color": "#6eae98" }));
-  yin.append(svg("stop", { offset: "100%", "stop-color": "#3f7d6d" }));
-  defs.append(yang, yin);
-  function glow(id, color, blur) {
-    const f = svg("filter", { id, x: "-40%", y: "-40%", width: "180%", height: "180%" });
-    f.append(svg("feGaussianBlur", { stdDeviation: blur, result: "b" }));
-    f.append(svg("feFlood", { "flood-color": color, "flood-opacity": ".55", result: "c" }));
-    f.append(svg("feComposite", { in: "c", in2: "b", operator: "in", result: "g" }));
-    const m = svg("feMerge");
-    m.append(svg("feMergeNode", { in: "g" }));
-    m.append(svg("feMergeNode", { in: "SourceGraphic" }));
-    f.append(m);
-    return f;
-  }
-  defs.append(glow("glowYang", "#e2c07a", 1.4), glow("glowYin", "#7eb9a3", 1.6), glow("glowSeal", "#b45645", 1.3));
   worldG = svg("g", { id: "world" });
   worldG.append(
     svg("g", { id: "guides", "aria-hidden": "true" }),
@@ -798,7 +801,14 @@ function ensureSvg() {
   stage.replaceChildren(svgRoot);
 }
 
+function nodeShapeSig(p, n) {
+  return [p.kind, p.id === selected ? 1 : 0, p.hidden | 0, p.bagua?.mark || "", n.n, p.sect].join("|");
+}
+
 function drawNodeShape(g, p, n) {
+  const sig = nodeShapeSig(p, n);
+  if (g.dataset.sig === sig) return;
+  g.dataset.sig = sig;
   g.replaceChildren();
   // 扩大点击热区，避免只能点到小图形
   g.append(svg("circle", { class: "hit", r: p.kind === "志" ? 16 : p.kind === "卷首" || p.id === "root" ? 36 : 22 }));
@@ -1140,6 +1150,15 @@ function weaveEdges() {
       .map((l) => relationByPair.get(l.a + "~" + l.b) || { a: l.a, b: l.b, l: l.l || "循迹" })
       .filter((e) => visible.has(e.a) && visible.has(e.b));
   }
+  // 默认只画与当前选中谱系相交的互见，避免上百条红线拖垮绘制
+  if (!guideId && thread === "all" && selected && selected !== "root") {
+    const focus = new Set(chain(selected).map((n) => n.id));
+    const near = edges.filter((e) => focus.has(e.a) || focus.has(e.b));
+    if (near.length) edges = near;
+    else edges = edges.slice(0, 24);
+  } else if (!guideId && thread === "all") {
+    edges = edges.slice(0, 36);
+  }
   return edges;
 }
 
@@ -1149,8 +1168,58 @@ function pathBetween(a, b) {
   return `M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
 }
 
+function drawScaffold(guides) {
+  guides.replaceChildren();
+  if (revealDepth >= 1) {
+    guides.append(svg("circle", { class: "ring-guide", r: R_YI, cx: 0, cy: 0 }));
+    const yiA = polar(-Math.PI * 0.28, R_YI);
+    const yiB = polar(Math.PI * 0.72, R_YI);
+    guides.append(svg("line", { class: "scaffold-yi", x1: yiA.x, y1: yiA.y, x2: yiB.x, y2: yiB.y }));
+  }
+  if (revealDepth >= 2) guides.append(svg("circle", { class: "ring-guide", r: R_GANG, cx: 0, cy: 0 }));
+  if (revealDepth < 3) return;
+
+  guides.append(svg("circle", { class: "ring-bagua", r: R_VOL, cx: 0, cy: 0 }));
+
+  // 八卦方位辐射线：太极 → 八卷
+  const pts = BAGUA.map((b) => ({ b, ...polar(b.angle, R_VOL) }));
+  for (const p of pts) {
+    guides.append(svg("line", { class: "scaffold-spoke", x1: 0, y1: 0, x2: p.x, y2: p.y }));
+  }
+
+  // 后天八卦外接八边形：把符号骨架连成可读图形
+  let oct = "";
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    oct += (i ? "L" : "M") + p.x + " " + p.y + " ";
+  }
+  oct += "Z";
+  guides.append(svg("path", { class: "scaffold-octagon", d: oct }));
+
+  // 四纲到所属两卷的弦，强调「象」的分组
+  for (const [gang, vols] of Object.entries(GANG_VOLUMES)) {
+    const gp = positions.get(gang);
+    if (!gp) continue;
+    for (const vid of vols) {
+      const vp = positions.get(vid);
+      if (!vp) continue;
+      guides.append(svg("line", {
+        class: "scaffold-chord", x1: gp.x, y1: gp.y, x2: vp.x, y2: vp.y,
+      }));
+    }
+  }
+
+  for (const p of pts) {
+    const label = polar(p.b.angle, R_VOL + 42);
+    guides.append(svg("text", {
+      class: "bagua-mark", x: label.x, y: label.y + 4, "text-anchor": "middle",
+    }, `${p.b.mark}${p.b.gua}`));
+  }
+}
+
 function render(opts = {}) {
   const animate = opts.animate !== false && motion && !debut;
+  const focusSet = new Set(chain(selected).map((n) => n.id));
   layoutTree();
   ensureSvg();
   const guides = worldG.querySelector("#guides");
@@ -1159,19 +1228,7 @@ function render(opts = {}) {
   const flows = worldG.querySelector("#flows");
   const nodes = worldG.querySelector("#nodes");
 
-  guides.replaceChildren();
-  // 只画内层符号骨架参考，不把外围锁死在同心圆上
-  if (revealDepth >= 1) guides.append(svg("circle", { class: "ring-guide", r: R_YI, cx: 0, cy: 0 }));
-  if (revealDepth >= 2) guides.append(svg("circle", { class: "ring-guide", r: R_GANG, cx: 0, cy: 0 }));
-  if (revealDepth >= 3) {
-    guides.append(svg("circle", { class: "ring-bagua", r: R_VOL, cx: 0, cy: 0 }));
-    for (const b of BAGUA) {
-      const pt = polar(b.angle, R_VOL + 30);
-      guides.append(svg("text", {
-        class: "bagua-mark", x: pt.x, y: pt.y + 4, "text-anchor": "middle",
-      }, `${b.mark}${b.gua}`));
-    }
-  }
+  drawScaffold(guides);
 
   // links
   const nextLinks = new Map();
@@ -1195,7 +1252,7 @@ function render(opts = {}) {
   }
   for (const [key, L] of nextLinks) {
     let el = linkEls.get(key);
-    const on = chain(selected).some((n) => n.id === L.id);
+    const on = focusSet.has(L.id);
     const cls = `link ${L.to.sect === "choice" ? "choice" : "steady"}${on ? " active" : ""}`;
     const d = pathBetween(L.from, L.to);
     if (!el) {
@@ -1206,22 +1263,10 @@ function render(opts = {}) {
         const to = hit.getAttribute("data-to");
         if (to) selectNode(to);
       });
-      el = svg("path", { class: cls + (animate ? " growing" : ""), d, "data-to": L.id });
+      el = svg("path", { class: cls, d, "data-to": L.id });
       el.style.pointerEvents = "none";
       links.append(hit, el);
       linkEls.set(key, el);
-      if (animate && motion) {
-        const len = el.getTotalLength?.() || 120;
-        el.style.strokeDasharray = String(len);
-        el.style.strokeDashoffset = String(len);
-        el.getBoundingClientRect();
-        el.style.transition = "stroke-dashoffset .7s cubic-bezier(.6,0,.1,1), opacity .5s ease";
-        requestAnimationFrame(() => {
-          el.style.strokeDashoffset = "0";
-          el.style.opacity = on ? ".98" : ".48";
-          el.classList.remove("growing");
-        });
-      }
     } else {
       el.setAttribute("class", cls);
       el.setAttribute("d", d);
@@ -1232,19 +1277,24 @@ function render(opts = {}) {
         hit.setAttribute("data-to", L.id);
       }
     }
-    if (motion && on) {
+    // 粒子只挂在当前谱系（最多数条），避免几百次 getPointAtLength
+    if (motion && on && depthOf(L.id) <= depthOf(selected) + 1) {
       const kind = L.to.sect === "choice" ? "yin" : "yang";
       const beacon = svg("circle", { class: `flow ${kind}`, r: kind === "yin" ? 2.0 : 2.4 });
       flows.append(beacon);
-      pipes.push({ path: el, beacon, t0: performance.now() + depthOf(L.id) * 80, kind });
+      pipes.push({
+        ax: L.from.x, ay: L.from.y, bx: L.to.x, by: L.to.y,
+        beacon, t0: performance.now() + depthOf(L.id) * 80, kind,
+      });
     }
   }
 
-  // weaves
-  weaves.replaceChildren();
+  // weaves（复用节点，避免每次整表重建）
+  const nextWeaves = new Map();
   for (const e of weaveEdges()) {
     const a = positions.get(e.a), b = positions.get(e.b);
     if (!a || !b) continue;
+    const key = e.a < e.b ? e.a + "~" + e.b : e.b + "~" + e.a;
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
     const lift = 36 + Math.hypot(a.x - b.x, a.y - b.y) * 0.12;
     const hyp = Math.hypot(b.x - a.x, b.y - a.y) || 1;
@@ -1252,31 +1302,49 @@ function render(opts = {}) {
     const ny = ((b.x - a.x) / hyp) * lift;
     const d = `M${a.x} ${a.y} Q${mx + nx} ${my + ny} ${b.x} ${b.y}`;
     const on = pinned && ((pinned.a === e.a && pinned.b === e.b) || (pinned.a === e.b && pinned.b === e.a));
-    const hit = svg("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14, class: "link-hit" });
-    hit.style.pointerEvents = "stroke";
-    hit.addEventListener("click", (ev) => { ev.stopPropagation(); openRelation(e); });
-    const el = svg("path", { class: `link weave${on ? " on" : ""}`, d, role: "button", "aria-label": (e.l || "关联") });
-    el.style.pointerEvents = "none";
-    weaves.append(hit, el);
-    if (motion && (on || guideId)) {
+    nextWeaves.set(key, { e, d, on, a, b });
+  }
+  for (const [key, el] of [...weaveEls]) {
+    if (!nextWeaves.has(key)) {
+      const hit = el.previousSibling;
+      if (hit && hit.classList && hit.classList.contains("link-hit")) hit.remove();
+      el.remove();
+      weaveEls.delete(key);
+    }
+  }
+  for (const [key, W] of nextWeaves) {
+    let el = weaveEls.get(key);
+    if (!el) {
+      const hit = svg("path", { d: W.d, fill: "none", stroke: "transparent", "stroke-width": 14, class: "link-hit" });
+      hit.style.pointerEvents = "stroke";
+      el = svg("path", { class: `link weave${W.on ? " on" : ""}`, d: W.d, role: "button", "aria-label": (W.e.l || "关联") });
+      el.style.pointerEvents = "none";
+      hit.addEventListener("click", (ev) => { ev.stopPropagation(); if (el.__edge) openRelation(el.__edge); });
+      weaves.append(hit, el);
+      weaveEls.set(key, el);
+    } else {
+      el.setAttribute("d", W.d);
+      el.setAttribute("class", `link weave${W.on ? " on" : ""}`);
+      const hit = el.previousSibling;
+      if (hit && hit.classList && hit.classList.contains("link-hit")) hit.setAttribute("d", W.d);
+    }
+    el.__edge = W.e;
+    el.setAttribute("aria-label", W.e.l || "关联");
+    if (motion && W.on) {
       const beacon = svg("circle", { class: "flow seal", r: 2.1 });
       flows.append(beacon);
-      pipes.push({ path: el, beacon, t0: performance.now(), kind: "seal" });
+      pipes.push({
+        ax: W.a.x, ay: W.a.y, bx: W.b.x, by: W.b.y,
+        beacon, t0: performance.now(), kind: "seal", quad: true,
+      });
     }
   }
 
-  // nodes with FLIP-ish transition
+  // nodes：默认不做 WAAPI；只在展开/收束时轻量位移
   const nextIds = new Set(positions.keys());
   for (const [id, el] of [...nodeEls]) {
     if (!nextIds.has(id)) {
-      if (animate && motion) {
-        const prev = prevPositions.get(id);
-        const parentPos = positions.get(by.get(id)?.p) || { x: 0, y: 0 };
-        el.animate(
-          [{ opacity: 1, transform: el.getAttribute("transform") }, { opacity: 0, transform: `translate(${parentPos.x}px, ${parentPos.y}px) scale(.4)` }],
-          { duration: 320, easing: "cubic-bezier(.6,0,.1,1)", fill: "forwards" }
-        ).onfinish = () => el.remove();
-      } else el.remove();
+      el.remove();
       nodeEls.delete(id);
     }
   }
@@ -1285,7 +1353,6 @@ function render(opts = {}) {
   for (const p of sorted) {
     const n = by.get(p.id);
     let g = nodeEls.get(p.id);
-    const isNew = !g;
     if (!g) {
       g = svg("g", {
         class: `node kind-${p.kind} sect-${p.sect}`,
@@ -1307,45 +1374,33 @@ function render(opts = {}) {
     }
     g.className.baseVal = `node kind-${p.kind} sect-${p.sect}${p.id === selected ? " on" : ""}${p.dense ? " dense" : ""}`;
     drawNodeShape(g, p, n);
-
-    const from = prevPositions.get(p.id) || (isNew ? positions.get(by.get(p.id).p) || { x: 0, y: 0 } : p);
-    const start = isNew && animate ? { x: from.x, y: from.y, s: 0.45 } : { x: from.x, y: from.y, s: 1 };
-    g.setAttribute("transform", `translate(${start.x} ${start.y}) scale(${start.s})`);
-    if (animate && motion && (isNew || Math.hypot(start.x - p.x, start.y - p.y) > 0.5)) {
-      g.animate(
-        [
-          { transform: `translate(${start.x}px, ${start.y}px) scale(${start.s})`, opacity: isNew ? 0 : 1 },
-          { transform: `translate(${p.x}px, ${p.y}px) scale(1)`, opacity: 1 },
-        ],
-        { duration: isNew ? 650 : 480, easing: "cubic-bezier(.6,0,.1,1)", fill: "forwards", delay: isNew ? depthOf(p.id) * 45 : 0 }
-      );
-      // keep attribute in sync after
-      setTimeout(() => g.setAttribute("transform", `translate(${p.x} ${p.y})`), isNew ? 700 + depthOf(p.id) * 45 : 500);
-    } else {
-      g.setAttribute("transform", `translate(${p.x} ${p.y})`);
-    }
+    g.setAttribute("transform", `translate(${p.x} ${p.y})`);
   }
 
   updateLabelDensity();
   if (!opts.keepCam) focusCamera(selected, debut || !motion);
   else applyCamera();
-  if (selected) openSlip(selected);
-  if (motion) startFlow();
+  if (selected && opts.openSlip !== false && !opts.skipSlip) openSlip(selected);
+  if (motion && pipes.length) startFlow();
   else cancelAnimationFrame(flowRaf);
 }
 
 function startFlow() {
   cancelAnimationFrame(flowRaf);
+  let frame = 0;
   const tick = (now) => {
-    for (const p of pipes) {
-      try {
-        const pathLen = p.path.getTotalLength();
+    frame++;
+    // 降到约 30fps 的粒子更新；位置用线性插值，不再查 SVG 几何
+    if (frame % 2 === 0) {
+      for (const p of pipes) {
         const u = ((now - p.t0) / 1900) % 1;
-        const pt = p.path.getPointAtLength(u * pathLen);
-        p.beacon.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+        const s = u * u * (3 - 2 * u);
+        const x = p.ax + (p.bx - p.ax) * s;
+        const y = p.ay + (p.by - p.ay) * s;
+        p.beacon.setAttribute("transform", `translate(${x} ${y})`);
         const amp = p.kind === "seal" ? 0.85 : p.kind === "yin" ? 0.65 : 0.75;
         p.beacon.setAttribute("opacity", String(0.1 + Math.sin(u * Math.PI) * amp));
-      } catch {}
+      }
     }
     flowRaf = requestAnimationFrame(tick);
   };
@@ -1476,7 +1531,15 @@ function loadHash() {
   openSlip(selected);
 }
 
-new ResizeObserver(() => { if (svgRoot) render({ animate: false, keepCam: true }); }).observe(stage);
+new ResizeObserver(() => {
+  if (!svgRoot) return;
+  cancelAnimationFrame(resizeRaf);
+  resizeRaf = requestAnimationFrame(() => {
+    ensureSvg();
+    applyCamera();
+    placeSlip();
+  });
+}).observe(stage);
 
 if (location.hash.slice(1).split("/")[1] && by.has(location.hash.slice(1).split("/")[1])) loadHash();
 else playDebut();
