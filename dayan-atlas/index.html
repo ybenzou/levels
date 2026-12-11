@@ -353,7 +353,7 @@ dialog::backdrop{background:rgba(8,16,14,.78)}
 
 <div id="stage" aria-label="世界谱系径向树"></div>
 <aside id="slip" class="paper-card" hidden aria-live="polite"></aside>
-<p class="hint" id="hint">百符三教（易·佛·民俗）· 八卦落位 · 相性远近 · 滚轮外拓 · 点节点阅读</p>
+<p class="hint" id="hint">滚轮对准指针缩放 · Shift+滚轮外拓波前 · 拖移平移 · 点节点阅读</p>
 
 <dialog id="dialog" class="paper-card">
   <div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="close" class="btn">关闭</button></div>
@@ -509,10 +509,13 @@ let thread = "all";
 let guideId = "";
 let camera = { x: 0, y: 0, k: 1 };
 let targetCam = { x: 0, y: 0, k: 1 };
+let freeCam = false; /* 用户滚轮对准指针缩放 / 拖移后，不再被 fitReveal 抢回居中 */
 let positions = new Map();
 let prevPositions = new Map();
 let targets = new Map();
 let debut = true;
+const CAM_K_MIN = 0.28;
+const CAM_K_MAX = 4.8;
 let drag = null;
 let camRaf = 0;
 let flowRaf = 0;
@@ -831,9 +834,10 @@ function ensureRevealCovers(id) {
 }
 
 function fitCameraToReveal(instant) {
+  if (freeCam) return;
   const rect = stage.getBoundingClientRect();
   const half = Math.min(rect.width, rect.height) * 0.46;
-  const k = Math.min(1.55, Math.max(0.32, half / Math.max(revealR, R_YI)));
+  const k = Math.min(1.55, Math.max(CAM_K_MIN, half / Math.max(revealR, R_YI)));
   targetCam.k = k;
   // 展开时以太极居中，便于看清波前外拓
   if (!selected || selected === "root" || depthOf(selected) <= 2) {
@@ -848,6 +852,27 @@ function fitCameraToReveal(instant) {
     }
     applyCamera();
   } else tickCamera();
+}
+
+/** 滚轮对准指针缩放：鼠标下的世界点在缩放前后仍钉在同一屏幕位置 */
+function zoomAtClient(clientX, clientY, factor) {
+  const rect = stage.getBoundingClientRect();
+  const cx = rect.width / 2;
+  const cy = rect.height / 2 + 18;
+  const sx = clientX - rect.left;
+  const sy = clientY - rect.top;
+  const k0 = camera.k;
+  const k1 = Math.min(CAM_K_MAX, Math.max(CAM_K_MIN, k0 * factor));
+  if (Math.abs(k1 - k0) < 1e-4) return;
+  // world under pointer: w = (s - c)/k - cam
+  // keep w fixed → cam' = cam + (s - c) * (1/k' - 1/k)
+  camera.x += (sx - cx) * (1 / k1 - 1 / k0);
+  camera.y += (sy - cy) * (1 / k1 - 1 / k0);
+  camera.k = k1;
+  targetCam = { ...camera };
+  freeCam = true;
+  cancelAnimationFrame(camRaf);
+  applyCamera();
 }
 
 function setRevealRadius(next, opts = {}) {
@@ -888,11 +913,12 @@ function worldToScreen(x, y) {
 }
 
 function focusCamera(id, instant) {
+  if (freeCam && !instant) return;
   const p = positions.get(id) || positions.get("root");
   if (!p) return;
   const rect = stage.getBoundingClientRect();
   const pocketX = rect.width < 720 ? 0 : -Math.min(180, rect.width * 0.18);
-  const desiredK = Math.min(2.1, Math.max(0.7, id === "root" ? 0.92 : 1.05 + depthOf(id) * 0.08));
+  const desiredK = Math.min(2.6, Math.max(0.7, id === "root" ? 0.92 : 1.05 + depthOf(id) * 0.08));
   targetCam = { x: -p.x - pocketX / desiredK, y: -p.y, k: desiredK };
   if (instant || !motion) {
     camera = { ...targetCam };
@@ -2398,10 +2424,19 @@ async function playDebut() {
 
 function onWheel(ev) {
   ev.preventDefault();
-  // 滚动只推进 distance（波前半径），不切层、不弹笺、不抢缩放
-  const step = Math.max(18, Math.min(90, Math.abs(ev.deltaY) * 0.55));
-  const next = targetRevealR + (ev.deltaY > 0 ? step : -step);
-  setRevealRadius(next);
+  // Shift / Alt：推进波前半径；默认：对准指针缩放（便于全局后钻进局部）
+  if (ev.shiftKey || ev.altKey) {
+    const step = Math.max(18, Math.min(90, Math.abs(ev.deltaY) * 0.55));
+    const next = targetRevealR + (ev.deltaY > 0 ? step : -step);
+    setRevealRadius(next, { fitReveal: !freeCam });
+    return;
+  }
+  const dy = ev.deltaY;
+  // 触控板像素模式放缓；鼠标轮离散步进略大
+  const intensity = ev.deltaMode === 0
+    ? Math.exp(-dy * 0.0016)
+    : (dy > 0 ? 0.9 : 1 / 0.9);
+  zoomAtClient(ev.clientX, ev.clientY, intensity);
 }
 
 stage.addEventListener("wheel", onWheel, { passive: false });
@@ -2415,6 +2450,8 @@ stage.addEventListener("pointermove", (ev) => {
   if (!drag || drag.id !== ev.pointerId) return;
   camera.x = targetCam.x = drag.cx + (ev.clientX - drag.x) / camera.k;
   camera.y = targetCam.y = drag.cy + (ev.clientY - drag.y) / camera.k;
+  freeCam = true;
+  cancelAnimationFrame(camRaf);
   applyCamera();
 });
 const endDrag = (ev) => {
@@ -2436,9 +2473,20 @@ $("close").onclick = () => $("dialog").close();
 $("dialog").addEventListener("click", (e) => { if (e.target === $("dialog")) $("dialog").close(); });
 document.addEventListener("keydown", (e) => {
   if (e.key === "/" && !e.ctrlKey && !e.metaKey && !$("dialog").open) { e.preventDefault(); showSearch(); }
-  if (e.key === "Escape" && !$("dialog").open && selected !== "root") {
-    selected = "root"; save(); render({ animate: true }); openSlip("root");
+  if (e.key === "Escape" && !$("dialog").open) {
+    if (selected !== "root") {
+      selected = "root"; save();
+    }
+    freeCam = false;
+    render({ animate: true, fitReveal: true });
+    openSlip("root");
   }
+});
+
+stage.addEventListener("dblclick", (ev) => {
+  if (ev.target.closest?.(".node") || ev.target.closest?.(".link-hit")) return;
+  freeCam = false;
+  fitCameraToReveal(false);
 });
 
 const guideSelect = $("guideSelect");
