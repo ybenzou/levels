@@ -190,10 +190,19 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .node.kind-纲 .sym{stroke:#c9a96a;stroke-width:1.55}
 .node.sect-choice.kind-纲 .sym{stroke:var(--jade)}
 .node.kind-卷 .sym{stroke:var(--gold);stroke-width:2.05}
-.node.kind-篇 .sym{stroke:#9db5a6;stroke-width:1.45}
+.node.kind-篇 .sym,.node.kind-篇 .hex{stroke:#9db5a6;stroke-width:1.55;fill:none;stroke-linecap:butt}
 .node.kind-条 .sym,.node.kind-条 .yao{stroke:#c9b48a;stroke-width:2.05}
+.node.kind-条 .yao-wei{fill:#e2c07a;font:700 9px var(--serif);pointer-events:none}
 .node.kind-志 .fu{stroke:#c44a3a;stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .node.kind-志 .fu-dot{fill:#c44a3a;stroke:none}
+.node.kind-志 .fu-head{stroke:#d97868;stroke-width:1.1;fill:none}
+.si-ling{fill:none;stroke:rgba(201,169,106,.85);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.yi-disk-yang{fill:#d8c89a;stroke:var(--gold);stroke-width:1.1}
+.yi-disk-yin{fill:#1a2421;stroke:var(--jade);stroke-width:1.1}
+.sym-fo{fill:none;stroke:#8fd0b8;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.sym-fo-fill{fill:rgba(143,208,184,.18);stroke:#8fd0b8;stroke-width:1.2}
+.sym-folk{fill:none;stroke:#d4a574;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.sym-folk-fill{fill:rgba(212,165,116,.2);stroke:#d4a574;stroke-width:1.2}
 .node.on .sym,.node.on .yao,.node.on .fu{stroke:var(--gold)}
 .node.on .fu-dot{fill:var(--gold)}
 .node.dim .lbl{opacity:0}
@@ -333,7 +342,7 @@ dialog::backdrop{background:rgba(8,16,14,.78)}
 
 <div id="stage" aria-label="世界谱系径向树"></div>
 <aside id="slip" class="paper-card" hidden aria-live="polite"></aside>
-<p class="hint" id="hint">内层按八卦落位 · 外围按相性远近 · 滚轮外拓波前 · 点节点阅读</p>
+<p class="hint" id="hint">百符三教（易·佛·民俗）· 八卦落位 · 相性远近 · 滚轮外拓 · 点节点阅读</p>
 
 <dialog id="dialog" class="paper-card">
   <div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="close" class="btn">关闭</button></div>
@@ -1002,27 +1011,516 @@ function appendYao(g, y, half = 11, yang = true, cls = "sym") {
   }
 }
 
-/** 后天八卦爻序：自下而上 [初,中,上]，true=阳 */
+
+/** —— 三教合流符号库：易象 / 佛法 / 民俗（≥100） —— */
+function P(g, cls, d) { g.append(svg("path", { class: cls, d })); }
+function L(g, cls, x1, y1, x2, y2) { g.append(svg("line", { class: cls, x1, y1, x2, y2 })); }
+function C(g, cls, cx, cy, r, fill) {
+  const a = { class: cls, cx, cy, r };
+  if (fill) { a.fill = fill; a.stroke = "none"; }
+  g.append(svg("circle", a));
+}
+function Lyao(g, y, yang) { appendYao(g, y, 10, !!yang, "sym"); }
+function Hex(g, bits, half, gap) { appendHexagram(g, bits.map(Boolean), half, gap, "sym"); }
+
+const SYM = Object.create(null);
+const SYM_LIST = [];
+function reg(id, name, trad, draw) {
+  const s = { id, name, trad, draw };
+  SYM[id] = s;
+  SYM_LIST.push(s);
+}
+reg("taiji", "太极", "yi", (g) => {
+    const R=14;
+    g.append(svg("circle",{class:"taiji-yin",r:R}));
+    g.append(svg("path",{class:"taiji-yang",d:`M0,${-R} A${R},${R} 0 0 1 0,${R} A${R/2},${R/2} 0 0 1 0,0 A${R/2},${R/2} 0 0 0 0,${-R}`}));
+    g.append(svg("circle",{class:"taiji-eye-yin",cx:0,cy:-R/2,r:2}));
+    g.append(svg("circle",{class:"taiji-eye-yang",cx:0,cy:R/2,r:2}));
+});
+reg("wuji", "无极", "yi", (g) => {
+    P(g,"sym","M0,-14 A14,14 0 1 0 0,14 A14,14 0 1 0 0,-14");
+    P(g,"sym","M0,-8 A8,8 0 1 0 0,8 A8,8 0 1 0 0,-8");
+});
+reg("yang_yi", "阳仪", "yi", (g) => {
+    g.append(svg("circle",{class:"yi-disk-yang",r:12}));
+    L(g,"sym",-9,0,9,0); C(g,"fu-dot",0,-6,1.8,"#1a2421");
+});
+reg("yin_yi", "阴仪", "yi", (g) => {
+    g.append(svg("circle",{class:"yi-disk-yin",r:12}));
+    L(g,"sym",-9,0,-2,0); L(g,"sym",2,0,9,0); C(g,"fu-dot",0,0,2,"#d8c89a");
+});
+reg("sixiang_太陽", "四象·太陽", "yi", (g) => {
+    Lyao(g,-5,1); Lyao(g,5,1);
+});
+reg("sixiang_少陰", "四象·少陰", "yi", (g) => {
+    Lyao(g,-5,1); Lyao(g,5,0);
+});
+reg("sixiang_少陽", "四象·少陽", "yi", (g) => {
+    Lyao(g,-5,0); Lyao(g,5,1);
+});
+reg("sixiang_太陰", "四象·太陰", "yi", (g) => {
+    Lyao(g,-5,0); Lyao(g,5,0);
+});
+reg("qinglong", "青龙", "yi", (g) => {
+  P(g,"si-ling","M-12,3 C-6,-10 8,-11 12,0 C6,3 0,10 -7,7 C-12,5 -12,3 -8,-1");
+});
+reg("zhuque", "朱雀", "yi", (g) => {
+  P(g,"si-ling","M0,-11 L7,1 L2,1 L5,9 L0,4 L-5,9 L-2,1 L-7,1 Z");
+});
+reg("baihu", "白虎", "yi", (g) => {
+  P(g,"si-ling","M-11,1 L-3,-6 L4,-6 L11,1 M-5,1 H5 M-2,1 V7 M2,1 V7");
+});
+reg("xuanwu", "玄武", "yi", (g) => {
+  P(g,"si-ling","M0,-7 A7,6 0 1 0 0,7 A7,6 0 1 0 0,-7 M-4,0 H4");
+});
+reg("gua_乾", "经卦·乾", "yi", (g) => {
+  Hex(g,[1, 1, 1],11,5);
+});
+reg("gua_兑", "经卦·兑", "yi", (g) => {
+  Hex(g,[1, 1, 0],11,5);
+});
+reg("gua_离", "经卦·离", "yi", (g) => {
+  Hex(g,[1, 0, 1],11,5);
+});
+reg("gua_震", "经卦·震", "yi", (g) => {
+  Hex(g,[1, 0, 0],11,5);
+});
+reg("gua_巽", "经卦·巽", "yi", (g) => {
+  Hex(g,[0, 1, 1],11,5);
+});
+reg("gua_坎", "经卦·坎", "yi", (g) => {
+  Hex(g,[0, 1, 0],11,5);
+});
+reg("gua_艮", "经卦·艮", "yi", (g) => {
+  Hex(g,[0, 0, 1],11,5);
+});
+reg("gua_坤", "经卦·坤", "yi", (g) => {
+  Hex(g,[0, 0, 0],11,5);
+});
+reg("hetu", "河图", "yi", (g) => {
+    const pts=[[0,-10],[0,10],[-10,0],[10,0],[0,0],[-6,-6],[6,-6],[-6,6],[6,6]];
+    pts.forEach((p,i)=>C(g,"fu-dot",p[0],p[1],i===4?2.4:1.6,i%2?"#c9a96a":"#8fd0b8"));
+});
+reg("luoshu", "洛书", "yi", (g) => {
+    P(g,"sym","M-11,-11 H11 V11 H-11 Z M0,-11 V11 M-11,0 H11");
+    [[-7,-7],[0,-7],[7,-7],[-7,0],[0,0],[7,0],[-7,7],[0,7],[7,7]].forEach((p)=>C(g,"fu-dot",p[0],p[1],1.5,"#9db5a6"));
+});
+reg("wuxing_木", "五行·木", "yi", (g) => {
+  P(g,"sym","M0,-11 L6,8 H-6 Z M0,-2 V10");
+});
+reg("wuxing_火", "五行·火", "yi", (g) => {
+  P(g,"sym","M0,-11 L5,2 L2,2 L4,10 L0,5 L-4,10 L-2,2 L-5,2 Z");
+});
+reg("wuxing_土", "五行·土", "yi", (g) => {
+  P(g,"sym","M-9,2 H9 M-6,-6 H6 M0,-6 V8");
+});
+reg("wuxing_金", "五行·金", "yi", (g) => {
+  P(g,"sym","M0,-10 A8,8 0 1 0 0,8 M-5,-1 H5");
+});
+reg("wuxing_水", "五行·水", "yi", (g) => {
+  P(g,"sym","M-9,0 Q-3,-8 0,0 Q3,8 9,0");
+});
+reg("danlu", "丹炉", "yi", (g) => {
+  P(g,"sym","M-8,8 H8 L6,-2 H-6 Z M-4,-2 V-8 H4 V-2 M-2,-10 H2");
+});
+reg("bagua_mirror", "八卦镜", "yi", (g) => {
+    C(g,"sym",0,0,12); C(g,"sym",0,0,7);
+    for(let i=0;i<8;i++){const a=i*Math.PI/4;L(g,"sym",Math.sin(a)*7,-Math.cos(a)*7,Math.sin(a)*11,-Math.cos(a)*11);}
+});
+reg("yinyang_fish", "阴阳鱼", "yi", (g) => {
+    const R=12;
+    g.append(svg("circle",{class:"taiji-yin",r:R}));
+    g.append(svg("path",{class:"taiji-yang",d:`M0,${-R} A${R},${R} 0 0 1 0,${R} A${R/2},${R/2} 0 0 1 0,0 A${R/2},${R/2} 0 0 0 0,${-R}`}));
+});
+reg("xiantian", "先天圆", "yi", (g) => {
+    C(g,"sym",0,0,12); for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/8;C(g,"fu-dot",Math.sin(a)*9,-Math.cos(a)*9,1.4,"#c9a96a");}
+});
+reg("yongjiu", "用九", "yi", (g) => {
+  Lyao(g,0,1); L(g,"yao",-4,-4,4,4); L(g,"yao",4,-4,-4,4);
+});
+reg("yongliu", "用六", "yi", (g) => {
+  Lyao(g,0,0); C(g,"sym",0,0,4.5);
+});
+reg("yaowei_初", "爻位·初", "yi", (g) => {
+    Lyao(g,2,1);
+    g.append(svg("text",{class:"yao-wei",x:0,y:-8,"text-anchor":"middle"},"初"));
+});
+reg("yaowei_二", "爻位·二", "yi", (g) => {
+    Lyao(g,2,0);
+    g.append(svg("text",{class:"yao-wei",x:0,y:-8,"text-anchor":"middle"},"二"));
+});
+reg("yaowei_三", "爻位·三", "yi", (g) => {
+    Lyao(g,2,1);
+    g.append(svg("text",{class:"yao-wei",x:0,y:-8,"text-anchor":"middle"},"三"));
+});
+reg("yaowei_四", "爻位·四", "yi", (g) => {
+    Lyao(g,2,0);
+    g.append(svg("text",{class:"yao-wei",x:0,y:-8,"text-anchor":"middle"},"四"));
+});
+reg("yaowei_五", "爻位·五", "yi", (g) => {
+    Lyao(g,2,1);
+    g.append(svg("text",{class:"yao-wei",x:0,y:-8,"text-anchor":"middle"},"五"));
+});
+reg("yaowei_上", "爻位·上", "yi", (g) => {
+    Lyao(g,2,0);
+    g.append(svg("text",{class:"yao-wei",x:0,y:-8,"text-anchor":"middle"},"上"));
+});
+reg("falun", "法轮", "fo", (g) => {
+    C(g,"sym-fo",0,0,11); C(g,"sym-fo",0,0,3);
+    for(let i=0;i<8;i++){const a=i*Math.PI/4;L(g,"sym-fo",Math.sin(a)*3,-Math.cos(a)*3,Math.sin(a)*11,-Math.cos(a)*11);}
+});
+reg("faluo", "法螺", "fo", (g) => {
+  P(g,"sym-fo","M-2,-11 C8,-8 10,2 2,10 C-6,6 -10,-2 -2,-11 M2,-4 Q8,-2 6,4");
+});
+reg("baosan", "宝伞", "fo", (g) => {
+  P(g,"sym-fo","M0,-10 Q12,-2 0,2 Q-12,-2 0,-10 M0,2 V11 M-4,11 H4");
+});
+reg("baigai", "白盖", "fo", (g) => {
+  P(g,"sym-fo","M-11,-2 Q0,-12 11,-2 L8,2 H-8 Z M0,2 V11");
+});
+reg("lianhua", "莲花", "fo", (g) => {
+  P(g,"sym-fo","M0,6 C-10,2 -8,-8 0,-4 C8,-8 10,2 0,6 M0,6 C-6,-2 0,-10 0,6 C0,-10 6,-2 0,6");
+});
+reg("baoping", "宝瓶", "fo", (g) => {
+  P(g,"sym-fo","M-3,-10 H3 V-6 H5 L4,10 H-4 L-5,-6 H-3 Z M-5,-6 H5");
+});
+reg("shuangyu", "双鱼", "fo", (g) => {
+  P(g,"sym-fo","M-8,0 C-8,-8 0,-6 2,0 C0,6 -8,8 -8,0 M8,0 C8,-8 0,-6 -2,0 C0,6 8,8 8,0");
+});
+reg("panchang", "盘长", "fo", (g) => {
+    P(g,"sym-fo","M-8,-8 H8 V8 H-8 Z M-8,-2 H8 M-8,2 H8 M-2,-8 V8 M2,-8 V8");
+    P(g,"sym-fo","M-5,-5 L5,5 M5,-5 L-5,5");
+});
+reg("vajra", "金刚杵", "fo", (g) => {
+  P(g,"sym-fo","M0,-12 L3,-6 L0,-4 L-3,-6 Z M0,12 L3,6 L0,4 L-3,6 Z M-2,-4 H2 V4 H-2 Z");
+});
+reg("cross_vajra", "十字杵", "fo", (g) => {
+    P(g,"sym-fo","M0,-11 L2,-6 H-2 Z M0,11 L2,6 H-2 Z M-11,0 L-6,2 V-2 Z M11,0 L6,2 V-2 Z M-2,-2 H2 V2 H-2 Z");
+});
+reg("mandala_sq", "坛城方", "fo", (g) => {
+    P(g,"sym-fo","M-10,-10 H10 V10 H-10 Z M-6,-6 H6 V6 H-6 Z");
+    L(g,"sym-fo",0,-10,0,-6); L(g,"sym-fo",0,6,0,10); L(g,"sym-fo",-10,0,-6,0); L(g,"sym-fo",6,0,10,0);
+});
+reg("mandala_round", "坛城圆", "fo", (g) => {
+    C(g,"sym-fo",0,0,11); C(g,"sym-fo",0,0,6);
+    for(let i=0;i<4;i++){const a=i*Math.PI/2;C(g,"fu-dot",Math.sin(a)*8.5,-Math.cos(a)*8.5,1.5,"#8fd0b8");}
+});
+reg("wan", "万字", "fo", (g) => {
+  P(g,"sym-fo","M-2,-10 H2 V-2 H10 V2 H2 V10 H-2 V2 H-10 V-2 H-2 Z");
+});
+reg("yuelun", "月轮", "fo", (g) => {
+  C(g,"sym-fo",0,0,11); C(g,"sym-fo-fill",3,-1,8);
+});
+reg("rilun", "日轮", "fo", (g) => {
+    C(g,"sym-fo",0,0,6);
+    for(let i=0;i<8;i++){const a=i*Math.PI/4;L(g,"sym-fo",Math.sin(a)*7,-Math.cos(a)*7,Math.sin(a)*12,-Math.cos(a)*12);}
+});
+reg("lianzuo", "莲座", "fo", (g) => {
+  P(g,"sym-fo","M-11,4 Q-6,-2 0,4 Q6,-2 11,4 L8,10 H-8 Z M-7,4 Q0,-4 7,4");
+});
+reg("nianzhu", "念珠", "fo", (g) => {
+    for(let i=0;i<8;i++){const a=i*Math.PI/4;C(g,"fu-dot",Math.sin(a)*9,-Math.cos(a)*9,2,"#8fd0b8");}
+    C(g,"fu-dot",0,0,2.5,"#c9a96a");
+});
+reg("bo", "钵", "fo", (g) => {
+  P(g,"sym-fo","M-9,-2 H9 L7,8 H-7 Z M-5,-2 V-6 H5 V-2");
+});
+reg("jian", "智慧剑", "fo", (g) => {
+  P(g,"sym-fo","M0,-12 L3,2 H1 V10 H-1 V2 H-3 Z M-4,2 H4");
+});
+reg("jingzhi", "经帙", "fo", (g) => {
+  P(g,"sym-fo","M-8,-9 H8 V9 H-8 Z M-5,-9 V9 M5,-9 V9 M-8,0 H8");
+});
+reg("huagai", "华盖", "fo", (g) => {
+  P(g,"sym-fo","M0,-11 L12,-2 H-12 Z M-8,-2 Q0,4 8,-2 M0,-2 V10");
+});
+reg("bija_hum", "种子·吽", "fo", (g) => {
+    P(g,"sym-fo","M0,-11 Q8,-6 4,2 Q0,10 -6,6 M-2,-2 H6 M0,-11 V2");
+    C(g,"fu-dot",0,8,1.8,"#8fd0b8");
+});
+reg("liuzi", "六字轮", "fo", (g) => {
+    C(g,"sym-fo",0,0,11);
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;C(g,"fu-dot",Math.sin(a)*7,-Math.cos(a)*7,1.8,"#8fd0b8");}
+});
+reg("xumi", "须弥", "fo", (g) => {
+  P(g,"sym-fo","M-10,10 L-6,0 L-3,-8 H3 L6,0 L10,10 Z M-4,0 H4");
+});
+reg("duobao", "多宝", "fo", (g) => {
+  P(g,"sym-fo","M0,-10 L4,-2 H10 L5,2 L7,10 L0,5 L-7,10 L-5,2 L-10,-2 H-4 Z");
+});
+reg("kaijie", "坛城门", "fo", (g) => {
+  P(g,"sym-fo","M-8,10 V-2 L0,-10 L8,-2 V10 H4 V2 H-4 V10 Z");
+});
+reg("right_shell", "右旋螺", "fo", (g) => {
+  P(g,"sym-fo","M0,-10 C10,-4 8,8 0,10 C-6,4 -8,-2 0,-4 C4,-2 2,4 0,2");
+});
+reg("lotus_pod", "莲蓬", "fo", (g) => {
+    P(g,"sym-fo","M0,8 C-10,2 -8,-8 0,-10 C8,-8 10,2 0,8");
+    [[0,-4],[-3,0],[3,0],[0,3]].forEach(p=>C(g,"fu-dot",p[0],p[1],1.3,"#8fd0b8"));
+});
+reg("foding", "佛顶", "fo", (g) => {
+  P(g,"sym-fo","M0,-11 A8,8 0 0 1 0,5 A8,8 0 0 1 0,-11 M-5,5 H5 L3,10 H-3 Z");
+});
+reg("fazhi", "法幢", "fo", (g) => {
+  P(g,"sym-fo","M-6,-10 H6 L4,-4 H8 V2 H-8 V-4 H-4 Z M0,2 V11");
+});
+reg("mizong_lun", "密轮", "fo", (g) => {
+    C(g,"sym-fo",0,0,10);
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;L(g,"sym-fo",0,0,Math.sin(a)*10,-Math.cos(a)*10);}
+});
+reg("fangsheng", "方胜", "folk", (g) => {
+  P(g,"sym-folk","M-4,-10 H4 L10,-4 V4 L4,10 H-4 L-10,4 V-4 Z M-2,-6 H2 L6,-2 V2 L2,6 H-2 L-6,2 V-2 Z");
+});
+reg("guqian", "古钱", "folk", (g) => {
+  C(g,"sym-folk",0,0,10); P(g,"sym-folk","M-3,-3 H3 V3 H-3 Z");
+});
+reg("ruyi", "如意", "folk", (g) => {
+  P(g,"sym-folk","M-2,10 V-2 C-8,-8 2,-12 6,-6 C10,-2 2,0 -2,-2");
+});
+reg("hulu", "葫芦", "folk", (g) => {
+  P(g,"sym-folk","M0,-11 A5,5 0 1 0 0,-1 A7,7 0 1 0 0,12 A7,7 0 1 0 0,-1");
+});
+reg("yuanbao", "元宝", "folk", (g) => {
+  P(g,"sym-folk","M-10,2 Q-6,-8 0,-4 Q6,-8 10,2 L6,8 H-6 Z");
+});
+reg("yinding", "银锭", "folk", (g) => {
+  P(g,"sym-folk","M-8,-4 H8 L5,6 H-5 Z M-6,-4 V-7 H6 V-4");
+});
+reg("shanhu", "珊瑚", "folk", (g) => {
+  P(g,"sym-folk","M0,10 V-2 M0,-2 L-6,-8 M0,-2 L6,-8 M0,2 L-5,-2 M0,2 L5,-2");
+});
+reg("baozhu", "宝珠", "folk", (g) => {
+  C(g,"sym-folk-fill",0,1,7); P(g,"sym-folk","M-3,-8 Q0,-12 3,-8");
+});
+reg("xijiao", "犀角", "folk", (g) => {
+  P(g,"sym-folk","M-6,10 L-2,-10 H2 L8,10 Z M-2,-2 H4");
+});
+reg("aiye", "艾叶", "folk", (g) => {
+  P(g,"sym-folk","M0,10 C-10,2 -6,-10 0,-8 C6,-10 10,2 0,10 M0,-8 V6");
+});
+reg("tao", "桃", "folk", (g) => {
+  P(g,"sym-folk","M0,10 C-12,2 -8,-10 0,-4 C8,-10 12,2 0,10 M0,-4 C-2,-10 4,-10 2,-6");
+});
+reg("shiliu", "石榴", "folk", (g) => {
+  P(g,"sym-folk","M-7,2 Q-7,-8 0,-10 Q7,-8 7,2 L4,10 H-4 Z M-2,-10 L0,-13 L2,-10");
+});
+reg("bianfu", "蝙蝠", "folk", (g) => {
+  P(g,"sym-folk","M0,2 C-12,-8 -4,-10 0,-2 C4,-10 12,-8 0,2 M-4,2 L-8,8 M4,2 L8,8");
+});
+reg("shou", "寿纹", "folk", (g) => {
+  P(g,"sym-folk","M-8,-8 H8 M0,-8 V8 M-6,0 H6 M-6,8 H6 M-8,4 H-4 M4,4 H8");
+});
+reg("fu_char", "福纹", "folk", (g) => {
+  P(g,"sym-folk","M-7,-9 H7 M0,-9 V-3 M-8,-3 H8 V8 H-8 Z M-4,0 V5 H4 V0");
+});
+reg("xi", "喜纹", "folk", (g) => {
+  P(g,"sym-folk","M-9,-8 H-1 V-2 H-9 Z M1,-8 H9 V-2 H1 Z M-9,2 H9 V8 H-9 Z M-4,-2 V2 M4,-2 V2");
+});
+reg("shuangxi", "双喜", "folk", (g) => {
+    P(g,"sym-folk","M-11,-7 H-2 V-2 H-11 Z M-11,2 H-2 V7 H-11 Z M-7,-2 V2");
+    P(g,"sym-folk","M2,-7 H11 V-2 H2 Z M2,2 H11 V7 H2 Z M7,-2 V2");
+});
+reg("changming", "长命锁", "folk", (g) => {
+  P(g,"sym-folk","M-8,0 A8,8 0 1 0 8,0 L5,8 H-5 Z M-3,-6 H3 V-2 H-3 Z");
+});
+reg("zhongguojie", "中国结", "folk", (g) => {
+  P(g,"sym-folk","M0,-11 L4,-4 L11,0 L4,4 L0,11 L-4,4 L-11,0 L-4,-4 Z M-3,-3 L3,3 M3,-3 L-3,3");
+});
+reg("yumen", "鱼纹", "folk", (g) => {
+  P(g,"sym-folk","M-10,0 C-4,-8 6,-6 10,0 C6,6 -4,8 -10,0 M10,0 L14,-4 M10,0 L14,4");
+});
+reg("xianglu", "香炉", "folk", (g) => {
+  P(g,"sym-folk","M-8,8 H8 L6,0 H-6 Z M-3,0 V-6 M0,0 V-8 M3,0 V-6 M-6,8 V10 H6 V8");
+});
+reg("lazhu", "双烛", "folk", (g) => {
+  P(g,"sym-folk","M-5,10 V-6 H-2 V10 Z M2,10 V-6 H5 V10 Z M-4,-8 Q-3.5,-11 -3,-8 M3,-8 Q3.5,-11 4,-8");
+});
+reg("taofu", "桃符", "folk", (g) => {
+  P(g,"sym-folk","M-7,-10 H7 V10 H-7 Z M-4,-6 H4 M-4,0 H4 M-4,6 H4");
+});
+reg("shigandang", "石敢当", "folk", (g) => {
+  P(g,"sym-folk","M-8,10 L-6,-8 H6 L8,10 Z M-4,-2 H4 M0,-8 V4");
+});
+reg("zhaowang", "灶印", "folk", (g) => {
+  P(g,"sym-folk","M-8,-8 H8 V8 H-8 Z M-5,-5 H5 V5 H-5 Z"); C(g,"fu-dot",0,0,2,"#d4a574");
+});
+reg("wuyue_e", "五岳·东", "folk", (g) => {
+  P(g,"sym-folk","M0,-10 L8,8 H-8 Z M-3,2 H3");
+});
+reg("wuyue_s", "五岳·南", "folk", (g) => {
+  P(g,"sym-folk","M-8,-6 H8 L0,10 Z");
+});
+reg("wuyue_w", "五岳·西", "folk", (g) => {
+  P(g,"sym-folk","M-9,0 L0,-10 L9,0 L0,10 Z");
+});
+reg("wuyue_n", "五岳·北", "folk", (g) => {
+  P(g,"sym-folk","M-7,-8 H7 V8 H-7 Z M0,-4 V4");
+});
+reg("wuyue_c", "五岳·中", "folk", (g) => {
+  P(g,"sym-folk","M0,-3 L8,-8 L5,2 L8,9 L0,5 L-8,9 L-5,2 L-8,-8 Z");
+});
+reg("wulei", "五雷", "folk", (g) => {
+  P(g,"sym-folk","M2,-11 L-4,0 H2 L-2,11 M-6,-4 H6");
+});
+reg("chiling", "敕令", "folk", (g) => {
+  P(g,"sym-folk","M-8,-9 H8 M-8,-3 H8 M-8,3 H8 M0,-9 V9");
+});
+reg("zhenzhai", "镇宅", "folk", (g) => {
+  P(g,"sym-folk","M-9,8 L0,-10 L9,8 Z M-4,2 H4 V8 H-4 Z");
+});
+reg("pingan", "平安符", "folk", (g) => {
+  P(g,"sym-folk","M-6,-10 H6 V10 H-6 Z M-3,-5 H3 M-3,0 H3 M-3,5 H3");
+});
+reg("hufu", "虎符", "folk", (g) => {
+  P(g,"sym-folk","M-10,4 C-8,-10 8,-10 10,4 L6,8 H-6 Z M-3,-2 H3 M0,-2 V4");
+});
+reg("qilin", "麒麟", "folk", (g) => {
+  P(g,"sym-folk","M-10,6 C-8,-4 0,-10 8,-2 L10,6 M-4,6 L-6,10 M4,6 L6,10 M0,-8 V-11");
+});
+reg("pixiu", "貔貅", "folk", (g) => {
+  P(g,"sym-folk","M-10,2 C-6,-10 8,-8 10,2 L6,8 H-6 Z M6,-2 L11,-4");
+});
+reg("shizi", "狮镇", "folk", (g) => {
+  P(g,"sym-folk","M-8,8 V0 C-8,-8 8,-8 8,0 V8 M-3,-2 H3 M-5,8 H5");
+});
+reg("fengling", "风铃", "folk", (g) => {
+  P(g,"sym-folk","M0,-10 L6,-2 H-6 Z M-3,-2 V6 H3 V-2 M0,6 V10");
+});
+reg("denglong", "灯笼", "folk", (g) => {
+  P(g,"sym-folk","M-5,-8 H5 L7,0 L5,8 H-5 L-7,0 Z M-3,-8 V-11 H3 V-8 M-3,8 V11 H3 V8");
+});
+reg("xiangnang", "香囊", "folk", (g) => {
+  P(g,"sym-folk","M0,-4 L8,4 L0,11 L-8,4 Z M0,-4 V-9 M-3,-9 H3");
+});
+reg("hongsheng", "红绳", "folk", (g) => {
+  P(g,"sym-folk","M-8,-6 C-2,-12 2,0 8,-4 C2,4 -2,-2 -8,6");
+});
+reg("suanpan", "算珠", "folk", (g) => {
+    L(g,"sym-folk",-10,0,10,0);
+    for(const x of [-6,-2,2,6]) C(g,"fu-dot",x,0,2.2,"#d4a574");
+});
+reg("yinzhang", "民俗印", "folk", (g) => {
+  P(g,"sym-folk","M-8,-8 H8 V8 H-8 Z"); C(g,"fu-dot",0,0,2.5,"#d4a574");
+});
+reg("yueya", "月牙", "folk", (g) => {
+  P(g,"sym-folk","M4,-10 A11,11 0 1 0 4,10 A7,7 0 1 1 4,-10");
+});
+reg("xingchen", "星辰", "folk", (g) => {
+  P(g,"sym-folk","M0,-10 L2,-2 L10,0 L2,2 L0,10 L-2,2 L-10,0 L-2,-2 Z");
+});
+reg("yunwen", "云纹", "folk", (g) => {
+  P(g,"sym-folk","M-10,2 C-6,-6 0,-4 0,2 C0,-4 6,-6 10,2 C4,8 -4,8 -10,2");
+});
+reg("huiwen", "回纹", "folk", (g) => {
+  P(g,"sym-folk","M-9,-9 H9 V9 H-9 Z M-5,-5 H5 V5 H-5 Z M-5,-5 V-9 M5,5 V9");
+});
+reg("ruyi_cloud", "如意云", "folk", (g) => {
+  P(g,"sym-folk","M-10,4 C-10,-6 -2,-10 0,-4 C2,-10 10,-6 10,4 C4,10 -4,10 -10,4");
+});
+reg("bagua_pai", "符牌", "folk", (g) => {
+  P(g,"sym-folk","M-6,-11 H6 L8,-7 V9 L0,12 L-8,9 V-7 Z M-3,-4 H3 M-3,2 H3");
+});
+reg("zaoshen", "香火", "folk", (g) => {
+  P(g,"sym-folk","M-2,10 V-2 C-6,-8 6,-8 2,-2 V10 M0,-8 V-11");
+});
+reg("men_shen", "门神斧", "folk", (g) => {
+  P(g,"sym-folk","M0,-10 L6,-2 H2 V10 H-2 V-2 H-6 Z");
+});
+reg("jizhao", "鸡符", "folk", (g) => {
+  P(g,"sym-folk","M-6,6 C-8,-4 4,-10 8,-2 L6,8 H-4 Z M8,-2 L12,-6");
+});
+reg("song", "松纹", "folk", (g) => {
+  P(g,"sym-folk","M0,10 V-2 M0,-2 L-6,-8 M0,-2 L6,-8 M0,-6 L-4,-11 M0,-6 L4,-11");
+});
+reg("zhu", "竹纹", "folk", (g) => {
+  P(g,"sym-folk","M-3,10 V-10 M3,10 V-10 M-3,-4 H3 M-3,4 H3 M-6,-8 L-3,-6 M6,-8 L3,-6");
+});
+reg("mei", "梅纹", "folk", (g) => {
+    C(g,"sym-folk",0,0,3);
+    for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;C(g,"fu-dot",Math.sin(a)*7,-Math.cos(a)*7,2.2,"#d4a574");}
+});
+reg("he", "鹤纹", "folk", (g) => {
+  P(g,"sym-folk","M-8,6 C-4,-8 6,-6 4,2 L10,-2 M4,2 L0,10");
+});
+reg("lu", "鹿纹", "folk", (g) => {
+  P(g,"sym-folk","M-8,8 C-6,-6 6,-8 8,4 M-2,-6 L-4,-11 M2,-6 L4,-11 M-4,8 L-5,11 M4,8 L5,11");
+});
+reg("sanyang", "三阳", "folk", (g) => {
+    for(const x of [-7,0,7]) P(g,"sym-folk",`M${x},6 C${x-2},-6 ${x+4},-6 ${x+2},6`);
+});
+reg("fu_lu_shou", "福禄寿", "folk", (g) => {
+    C(g,"fu-dot",-7,0,3,"#d4a574"); C(g,"fu-dot",0,0,3,"#c9a96a"); C(g,"fu-dot",7,0,3,"#8fd0b8");
+});
+reg("baizi", "百子纹", "folk", (g) => {
+    for(let i=0;i<7;i++){const a=i*Math.PI*2/7;C(g,"fu-dot",Math.sin(a)*8,-Math.cos(a)*8,1.8,"#d4a574");}
+});
+reg("zhu_sha", "朱砂点", "folk", (g) => {
+    C(g,"fu-dot",0,0,4,"#c44a3a"); C(g,"fu-dot",-6,-5,2,"#c44a3a"); C(g,"fu-dot",7,4,2.2,"#c44a3a");
+});
+reg("huangbiao", "黄表", "folk", (g) => {
+  P(g,"sym-folk","M-7,-11 H7 V11 H-7 Z M-4,-6 H4 M-4,0 H4 M-4,6 H4");
+});
+reg("leiwen", "雷纹", "folk", (g) => {
+  P(g,"sym-folk","M-9,-3 H-2 V-8 H5 V-3 H9 L2,8 H-5 Z");
+});
+
 const TRIGRAM_YAO = {
-  乾: [true, true, true],
-  兑: [true, true, false],
-  离: [true, false, true],
-  震: [true, false, false],
-  巽: [false, true, true],
-  坎: [false, true, false],
-  艮: [false, false, true],
-  坤: [false, false, false],
+  乾: [true, true, true], 兑: [true, true, false], 离: [true, false, true], 震: [true, false, false],
+  巽: [false, true, true], 坎: [false, true, false], 艮: [false, false, true], 坤: [false, false, false],
 };
 
-const SIXiang = {
-  pattern: { name: "少阳", lines: [false, true] },
-  border: { name: "太阴", lines: [false, false] },
-  respond: { name: "少阴", lines: [true, false] },
-  after: { name: "太阳", lines: [true, true] },
+function appendHexagram(g, lines, half = 10, gap = 3.6, cls = "sym") {
+  const h = (lines.length - 1) * gap;
+  for (let i = 0; i < lines.length; i++) appendYao(g, h / 2 - i * gap, half, lines[i], cls);
+}
+
+/** 卷域 → 符号传统：天经性本走易；人间民俗走民俗；仪典神主走佛法；劫成兼民俗/佛法 */
+const VOL_TRAD = {
+  law: "yi", nature: "yi",
+  world: "folk", folk: "folk",
+  rites: "fo", gods: "fo",
+  history: "folk", ends: "fo",
 };
+
+const POOL = {
+  yi: SYM_LIST.filter((s) => s.trad === "yi"),
+  fo: SYM_LIST.filter((s) => s.trad === "fo"),
+  folk: SYM_LIST.filter((s) => s.trad === "folk"),
+};
+
+function tradOf(id) {
+  const vol = volume(id);
+  if (vol && VOL_TRAD[vol]) return VOL_TRAD[vol];
+  return sect(id) === "choice" ? "fo" : "yi";
+}
+
+function pickFrom(pool, seed) {
+  if (!pool.length) return SYM_LIST[Math.abs(seed) % SYM_LIST.length];
+  return pool[Math.abs(seed) % pool.length];
+}
+
+/** 结构层固定象；外围按传统池 + 节点种子轮转，保证百符铺陈 */
+function pickSymbol(p) {
+  if (p.id === "root" || p.kind === "卷首") return SYM.taiji;
+  if (p.id === "steady") return SYM.yang_yi;
+  if (p.id === "choice") return SYM.falun; // 人遁侧：法轮（佛法）
+  if (p.id === "pattern") return SYM.qinglong;
+  if (p.id === "border") return SYM.xuanwu;
+  if (p.id === "respond") return SYM.lianhua; // 仪典纲：莲
+  if (p.id === "after") return SYM.panchang; // 行成纲：盘长
+  if (p.kind === "卷" && p.bagua) return SYM["gua_" + p.bagua.gua] || pickFrom(POOL.yi, hash(p.id));
+  const trad = tradOf(p.id);
+  const pool = POOL[trad] || SYM_LIST;
+  // 用完整传统池轮转，保证百符都会落在树上；种子混入 kind 与 sibling 序
+  const siblings = sub(by.get(p.id)?.p).filter((k) => k.k === p.kind);
+  const sibIdx = Math.max(0, siblings.findIndex((k) => k.id === p.id));
+  const seed = hash(`${p.id}|${p.kind}|${trad}|${sibIdx}`);
+  return pickFrom(pool, seed);
+}
 
 function drawNodeShape(g, p, n) {
-  const sig = nodeShapeSig(p, n);
+  const sym = pickSymbol(p);
+  const sig = nodeShapeSig(p, n) + "|" + (sym?.id || "");
   if (g.dataset.sig === sig) return;
   g.dataset.sig = sig;
   g.replaceChildren();
@@ -1034,9 +1532,7 @@ function drawNodeShape(g, p, n) {
     g.append(svg("circle", { class: "select-ring", r: rr + 10 }));
   }
   const glyph = svg("g", { class: "glyph" });
-
-  if (p.kind === "卷首" || p.id === "root") {
-    // 太极：本体即象，保留
+  if (p.id === "root" || p.kind === "卷首") {
     const R = 30;
     glyph.append(svg("circle", { class: "taiji-yin", r: R }));
     glyph.append(svg("path", {
@@ -1045,102 +1541,20 @@ function drawNodeShape(g, p, n) {
     }));
     glyph.append(svg("circle", { class: "taiji-eye-yin", cx: 0, cy: -R / 2, r: 4 }));
     glyph.append(svg("circle", { class: "taiji-eye-yang", cx: 0, cy: R / 2, r: 4 }));
-    glyph.append(svg("text", { class: "lbl", x: 0, y: R + 18, "text-anchor": "middle" }, n.n));
-  } else if (p.kind === "纲" && (p.id === "steady" || p.id === "choice")) {
-    // 两仪：阳仪一长画 · 阴仪一断画，外绕仪弧
-    const yang = p.id === "steady";
-    glyph.append(svg("path", {
-      class: "sym",
-      d: yang
-        ? "M-16,-14 A20,20 0 0 1 16,-14 M-16,14 A20,20 0 0 0 16,14"
-        : "M-16,-14 A20,20 0 0 1 16,-14 M-16,14 A20,20 0 0 0 16,14",
-    }));
-    appendYao(glyph, 0, 14, yang, "sym");
-    if (!yang) {
-      glyph.append(svg("line", { class: "sym", x1: 0, y1: -10, x2: 0, y2: 10 }));
-    } else {
-      glyph.append(svg("circle", { class: "fu-dot", cx: 0, cy: -9, r: 2.2, fill: "#c9a96a" }));
-      glyph.append(svg("circle", { class: "fu-dot", cx: 0, cy: 9, r: 2.2, fill: "#c9a96a" }));
-    }
-    glyph.append(radialLabel(p, 28, labelText(n.n, p.kind)));
-    glyph.append(radialLabel(p, 42, yang ? "阳仪" : "阴仪", "sub"));
-  } else if (p.kind === "纲") {
-    // 四象：两爻叠象（太阳/少阴/少阳/太阴）
-    const sx = SIXiang[p.id] || { name: "四象", lines: [true, false] };
-    appendYao(glyph, -5, 13, sx.lines[0], "sym");
-    appendYao(glyph, 5, 13, sx.lines[1], "sym");
-    glyph.append(svg("path", {
-      class: "sym",
-      d: "M-18,0 Q-22,-16 0,-18 Q22,-16 18,0 Q22,16 0,18 Q-22,16 -18,0",
-      "stroke-dasharray": "2 3",
-      opacity: ".7",
-    }));
-    glyph.append(radialLabel(p, 28, labelText(n.n, p.kind)));
-    glyph.append(radialLabel(p, 42, sx.name, "sub"));
-  } else if (p.kind === "卷") {
-    // 卷位点在卦盘上：爻象由后天圆图承担，节点只点出卷名
-    glyph.append(svg("circle", {
-      class: "fu-dot", cx: 0, cy: 0, r: 3.2, fill: "rgba(226,192,122,.85)",
-    }));
-    glyph.append(radialLabel(p, 18, labelText(n.n, p.kind)));
-  } else if (p.kind === "篇") {
-    // 洛书九宫星点（篇为宫）
-    const h = Math.abs(hash(p.id));
-    const cells = [
-      [-10, -10], [0, -10], [10, -10],
-      [-10, 0], [0, 0], [10, 0],
-      [-10, 10], [0, 10], [10, 10],
-    ];
-    const pick = new Set([4]);
-    for (let i = 0; i < 5; i++) pick.add((h + i * 3) % 9);
-    for (const i of pick) {
-      const [x, y] = cells[i];
-      const r = i === 4 ? 2.6 : 2.0;
-      glyph.append(svg("circle", { class: "fu-dot", cx: x, cy: y, r, fill: "#9db5a6" }));
-    }
-    glyph.append(svg("path", {
-      class: "sym",
-      d: "M-12,-12 H12 V12 H-12 Z M0,-12 V12 M-12,0 H12",
-      opacity: ".45",
-    }));
-    glyph.append(radialLabel(p, 26, labelText(n.n, p.kind)));
-  } else if (p.kind === "条") {
-    // 单爻变象：依条目取老阳/老阴/少阳/少阴
-    const t = Math.abs(hash(p.id)) % 4;
-    if (t === 0) {
-      appendYao(glyph, 0, 12, true, "yao");
-      glyph.append(svg("line", { class: "yao", x1: -4, y1: -4, x2: 4, y2: 4 }));
-      glyph.append(svg("line", { class: "yao", x1: 4, y1: -4, x2: -4, y2: 4 }));
-    } else if (t === 1) {
-      appendYao(glyph, 0, 12, false, "yao");
-      glyph.append(svg("circle", { class: "sym", cx: 0, cy: 0, r: 4.5 }));
-    } else if (t === 2) {
-      appendYao(glyph, -4, 11, false, "yao");
-      appendYao(glyph, 4, 11, true, "yao");
-    } else {
-      appendYao(glyph, -4, 11, true, "yao");
-      appendYao(glyph, 4, 11, false, "yao");
-    }
-    glyph.append(radialLabel(p, 22, labelText(n.n, p.kind)));
-  } else {
-    // 志：朱砂符箓
-    const h = Math.abs(hash(p.id));
-    const rot = (h % 17) - 8;
-    const fu = svg("g", { transform: `rotate(${rot})` });
-    const variants = [
-      "M-2,-11 C-8,-6 -9,2 -3,8 M-2,-11 C4,-7 8,0 3,9 M0,-4 C-6,1 6,2 0,8",
-      "M0,-12 L0,10 M-7,-2 C-2,-8 2,-8 7,-2 M-6,6 Q0,11 6,6",
-      "M-8,-8 Q0,-14 8,-8 M-8,0 H8 M-5,8 Q0,12 5,8 M0,-8 V8",
-      "M-9,2 Q-4,-12 0,-4 Q4,-12 9,2 M-6,6 H6 M0,-4 V10",
-    ];
-    fu.append(svg("path", { class: "fu", d: variants[h % variants.length] }));
-    fu.append(svg("circle", { class: "fu-dot", cx: 0, cy: -1, r: 1.6 }));
-    glyph.append(fu);
-    glyph.append(radialLabel(p, 20, labelText(n.n, p.kind)));
+  } else if (sym) {
+    try { sym.draw(glyph); } catch (err) { C(glyph, "fu-dot", 0, 0, 3, "#c9a96a"); }
   }
-
+  const tradLabel = { yi: "易象", fo: "佛法", folk: "民俗" }[sym?.trad] || "";
+  if (p.id === "root" || p.kind === "卷首") {
+    glyph.append(svg("text", { class: "lbl", x: 0, y: 48, "text-anchor": "middle" }, n.n));
+    glyph.append(svg("text", { class: "sub", x: 0, y: 62, "text-anchor": "middle" }, "太极·三教共象"));
+  } else {
+    glyph.append(radialLabel(p, p.kind === "志" ? 20 : 26, labelText(n.n, p.kind)));
+    glyph.append(radialLabel(p, p.kind === "志" ? 34 : 40, `${sym?.name || ""}${tradLabel ? "·" + tradLabel : ""}`, "sub"));
+  }
   g.append(glyph);
 }
+
 
 function hash(s) {
   let h = 0;
