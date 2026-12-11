@@ -102,19 +102,28 @@ a{color:#9ec4b3;text-underline-offset:3px}
 .ring-bagua-inner{fill:none;stroke:rgba(226,192,122,.22);stroke-width:1}
 .ring-frontier{fill:none;stroke:rgba(226,192,122,.28);stroke-width:1.35;stroke-dasharray:4 10}
 .asterism{
-  fill:none;stroke:rgba(236,214,160,.72);stroke-width:2.05;
+  fill:none;stroke:rgba(245,228,180,.88);stroke-width:2.6;
   stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
 }
-.asterism.fo{stroke:rgba(159,224,200,.78)}
-.asterism.folk{stroke:rgba(224,180,132,.78)}
+.asterism.glow{
+  stroke:rgba(226,192,122,.22);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;
+}
+.asterism.fo{stroke:rgba(170,235,210,.9)}
+.asterism.fo.glow{stroke:rgba(143,208,184,.2)}
+.asterism.folk{stroke:rgba(236,190,140,.9)}
+.asterism.folk.glow{stroke:rgba(212,165,116,.22)}
 .asterism-label{
-  fill:rgba(245,230,190,.9);font:600 13px var(--serif);
-  paint-order:stroke;stroke:rgba(8,14,12,.88);stroke-width:4px;
+  fill:rgba(245,230,190,.92);font:600 14px var(--serif);
+  paint-order:stroke;stroke:rgba(8,14,12,.9);stroke-width:4px;
   pointer-events:none;
 }
-.star-pt{fill:#f0e2b8;stroke:rgba(226,192,122,.9);stroke-width:1.1}
-.star-pt.fo{fill:#b8ebe0;stroke:#8fd0b8}
-.star-pt.folk{fill:#f0d0a8;stroke:#d4a574}
+/* 星点：只做星，不做符形贴纸 */
+.star-dot{
+  fill:#f3e6c4;stroke:rgba(18,28,24,.85);stroke-width:1.2;
+}
+.star-dot.fo{fill:#c5f0e2}
+.star-dot.folk{fill:#f0d2a8}
+.star-dot.core{fill:#fff8e8;stroke:none}
 .bagua-yao{fill:none;stroke:rgba(232,205,140,.92);stroke-width:2.15;stroke-linecap:square}
 .bagua-axis{fill:none;stroke:rgba(226,192,122,.28);stroke-width:1}
 .bagua-flow{fill:none;stroke:rgba(201,169,106,.45);stroke-width:1.2;stroke-dasharray:2 8;marker-end:url(#flowArrow)}
@@ -367,7 +376,7 @@ dialog::backdrop{background:rgba(8,16,14,.78)}
 
 <div id="stage" aria-label="世界谱系径向树"></div>
 <aside id="slip" class="paper-card" hidden aria-live="polite"></aside>
-<p class="hint" id="hint">星座落位（如北斗）· 滚轮对准缩放 · Shift+滚轮外拓 · 点节点阅读</p>
+<p class="hint" id="hint">星点连线成象（如北斗）· 滚轮对准缩放 · Shift+滚轮外拓 · 点星阅读</p>
 
 <dialog id="dialog" class="paper-card">
   <div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="close" class="btn">关闭</button></div>
@@ -578,110 +587,117 @@ function polarFromXY(x, y) {
  * 星座模板：局部坐标点列。节点按序落在这些点上，连线即成象（如北斗勺形）。
  * 单位任意，放置时会归一化并按父卷方位旋转。
  */
+/**
+ * 星座模板：用「点的相对位置 + 连线顺序」画符。
+ * closed=true 时折线闭合，读作几何象（方胜/五行等）。
+ */
 const CONSTEL = {
-  // 北斗七星（天枢→摇光），经典勺形
+  // 北斗：天枢→天璇→天玑→天权→玉衡→开阳→摇光（勺斗经典比例）
   beidou: {
     name: "北斗",
-    pts: [[0, 0], [1.05, 0.12], [2.1, 0.05], [3.15, 0], [3.35, -1.05], [4.25, -1.25], [4.85, -0.35]],
+    closed: false,
+    pts: [[0, 0], [1, 0.18], [1.95, 0.08], [2.75, 0], [2.95, -1.15], [3.85, -1.35], [4.65, -0.4]],
   },
-  // 南斗六星（勺口朝外的折线）
   nandou: {
     name: "南斗",
-    pts: [[0, 0], [0.9, -0.55], [1.7, -0.15], [2.5, -0.7], [3.3, -0.2], [4.0, -0.85]],
+    closed: false,
+    pts: [[0, 0], [0.95, -0.7], [1.85, -0.15], [2.7, -0.85], [3.55, -0.2], [4.4, -0.95]],
   },
-  // 三台
-  santai: { name: "三台", pts: [[0, 0], [1.2, 0.35], [2.4, 0]] },
-  // 四象／四正
-  sixiang: { name: "四象", pts: [[0, -1], [1, 0], [0, 1], [-1, 0]] },
-  // 方胜（菱）
-  fangsheng: { name: "方胜", pts: [[0, -1.15], [1.05, 0], [0, 1.15], [-1.05, 0]] },
-  // 五行（正五边）
+  santai: { name: "三台", closed: false, pts: [[0, 0], [1.35, 0.45], [2.7, 0]] },
+  sixiang: { name: "四象", closed: true, pts: [[0, -1.2], [1.2, 0], [0, 1.2], [-1.2, 0]] },
+  fangsheng: { name: "方胜", closed: true, pts: [[0, -1.25], [1.15, 0], [0, 1.25], [-1.15, 0]] },
   wuxing: {
     name: "五行",
+    closed: true,
     pts: Array.from({ length: 5 }, (_, i) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
       return [Math.cos(a), Math.sin(a)];
     }),
   },
-  // 六字轮／六合
   liuhe: {
     name: "六合",
+    closed: true,
     pts: Array.from({ length: 6 }, (_, i) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
       return [Math.cos(a), Math.sin(a)];
     }),
   },
-  // 八卦方位八点
   bagua: {
     name: "八卦",
+    closed: true,
     pts: Array.from({ length: 8 }, (_, i) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / 8;
       return [Math.cos(a), Math.sin(a)];
     }),
   },
-  // 八吉祥环
   baji: {
     name: "八吉祥",
+    closed: true,
     pts: Array.from({ length: 8 }, (_, i) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / 8;
-      const r = i % 2 ? 1.15 : 0.85;
+      const r = i % 2 ? 1.2 : 0.82;
       return [Math.cos(a) * r, Math.sin(a) * r];
     }),
   },
-  // 两仪
-  liangyi: { name: "两仪", pts: [[-0.9, 0], [0.9, 0]] },
-  // 洛书九宫（用前 n 点）；满 9 为井字中心+八方
+  liangyi: { name: "两仪", closed: false, pts: [[-1.1, 0], [1.1, 0]] },
   luoshu: {
     name: "洛书",
+    closed: false,
     pts: [[0, 0], [-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]],
   },
-  // 紫微垣式折弧（通用）
   ziwei: {
     name: "垣局",
-    pts: [[0, 0.2], [0.7, -0.4], [1.5, 0.15], [2.2, -0.5], [3.0, 0.1], [3.7, -0.35], [4.4, 0.25], [5.0, -0.2]],
+    closed: false,
+    pts: [[0, 0.25], [0.85, -0.45], [1.7, 0.2], [2.5, -0.55], [3.35, 0.15], [4.15, -0.4], [4.95, 0.3], [5.7, -0.25]],
   },
-  // 莲座弧（佛）
   lianzuo: {
     name: "莲座",
+    closed: false,
     pts: Array.from({ length: 7 }, (_, i) => {
-      const a = Math.PI * (0.15 + 0.7 * (i / 6));
-      return [Math.cos(a) * 1.4, Math.sin(a) * 0.7 - 0.2];
+      const a = Math.PI * (0.12 + 0.76 * (i / 6));
+      return [Math.cos(a) * 1.55, Math.sin(a) * 0.75];
     }),
   },
-  // 盘长交叉四点扩展为折线采样用
+  // 盘长：外框 + 内交，按描线顺序可读
   panchang: {
     name: "盘长",
-    pts: [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -0.35], [0.35, -0.35], [0.35, 0.35], [-0.35, 0.35]],
+    closed: true,
+    pts: [[-1.1, -1.1], [1.1, -1.1], [1.1, 1.1], [-1.1, 1.1]],
   },
 };
 
-/** 按子节点数与卷域传统选星座（布局成象，非单节点贴图） */
+function withPts(base, pts) {
+  return { name: base.name, closed: !!base.closed, pts };
+}
+
+/** 按子节点数选「点阵成象」模板；符在连线上，不在节点贴纸上 */
 function pickConstellation(count, trad, seed = 0) {
   if (count <= 0) return null;
-  if (count === 1) return { name: "独星", pts: [[0, 0]] };
+  if (count === 1) return { name: "独星", closed: false, pts: [[0, 0]] };
   if (count === 2) return CONSTEL.liangyi;
   if (count === 3) return CONSTEL.santai;
   if (count === 4) {
     if (trad === "folk") return CONSTEL.fangsheng;
-    if (trad === "fo") return { name: "四梵", pts: CONSTEL.sixiang.pts };
+    if (trad === "fo") return withPts(CONSTEL.sixiang, CONSTEL.sixiang.pts);
     return CONSTEL.sixiang;
   }
-  if (count === 5) return trad === "yi" ? CONSTEL.wuxing : { name: "五纬", pts: CONSTEL.wuxing.pts };
-  if (count === 6) return trad === "fo" ? CONSTEL.liuhe : CONSTEL.nandou;
-  // 七～九：易侧优先北斗勺形取样，使「八象」等也能读出勺柄
-  if (count >= 7 && count <= 9 && trad === "yi") {
-    return { name: "北斗", pts: resamplePolyline(CONSTEL.beidou.pts, count) };
+  if (count === 5) {
+    return trad === "yi" ? CONSTEL.wuxing : withPts({ name: "五纬", closed: true }, CONSTEL.wuxing.pts);
   }
+  if (count === 6) return trad === "fo" ? CONSTEL.liuhe : CONSTEL.nandou;
+  // 七星：北斗原样；八九沿勺形取样，仍读作斗杓
   if (count === 7) return trad === "fo" ? CONSTEL.lianzuo : CONSTEL.beidou;
+  if (count >= 7 && count <= 9 && trad === "yi") {
+    return withPts(CONSTEL.beidou, resamplePolyline(CONSTEL.beidou.pts, count));
+  }
   if (count === 8) {
     if (trad === "fo") return CONSTEL.baji;
     if (trad === "folk") return CONSTEL.panchang;
     return CONSTEL.bagua;
   }
   if (count === 9) return CONSTEL.luoshu;
-  // 更多：沿紫微折线等距取样
-  const base = trad === "fo" ? CONSTEL.lianzuo : trad === "folk" ? CONSTEL.panchang : CONSTEL.ziwei;
-  return { name: base.name, pts: resamplePolyline(base.pts, count) };
+  const base = trad === "fo" ? CONSTEL.lianzuo : trad === "folk" ? CONSTEL.ziwei : CONSTEL.ziwei;
+  return withPts(base, resamplePolyline(base.pts, count));
 }
 
 function resamplePolyline(pts, n) {
@@ -849,6 +865,12 @@ function layoutTree() {
   const placed = new Set(staged.keys());
   const SECTOR = (Math.PI * 2) / 8; // 八卦一宫
 
+  function asterismPath(pts, closed) {
+    let d = `M${pts.map((p) => `${p.x} ${p.y}`).join(" L")}`;
+    if (closed && pts.length >= 3) d += " Z";
+    return d;
+  }
+
   function commitConstellation(parentId, kids, figure, trad, centerAng, centerR, scale, twist) {
     const worldPts = placeConstelPointsAt(centerAng, centerR, figure.pts, scale, twist);
     const ids = [];
@@ -874,7 +896,7 @@ function layoutTree() {
         constelTrad: trad,
         constelIdx: i,
         constelParent: parentId,
-        dense: true, // 默认藏字，放大/选中再显
+        dense: true,
       });
       placed.add(k.id);
       ids.push(k.id);
@@ -884,7 +906,8 @@ function layoutTree() {
       name: figure.name,
       trad,
       parentId,
-      d: `M${ids.map((id, i) => `${worldPts[i].x} ${worldPts[i].y}`).join(" L")}`,
+      closed: !!figure.closed,
+      d: asterismPath(worldPts, figure.closed),
       labelX: worldPts.reduce((s, p) => s + p.x, 0) / worldPts.length,
       labelY: worldPts.reduce((s, p) => s + p.y, 0) / worldPts.length,
       cx: centerAng,
@@ -893,7 +916,7 @@ function layoutTree() {
     });
   }
 
-  // 卷 → 篇：落在本宫扇区中轴外环
+  // 卷 → 篇：本宫外环，座形放大以便连线可读
   for (const b of BAGUA) {
     const parent = staged.get(b.id);
     if (!parent) continue;
@@ -901,11 +924,11 @@ function layoutTree() {
     if (!kids.length) continue;
     const trad = VOL_TRAD[b.id] || "yi";
     const figure = pickConstellation(kids.length, trad, hash(b.id));
-    const scale = Math.max(90, 70 + kids.length * 18);
-    commitConstellation(b.id, kids, figure, trad, b.angle, R_VOL + 150 + scale * 0.55, scale, 0.15);
+    const scale = Math.max(130, 100 + kids.length * 22);
+    commitConstellation(b.id, kids, figure, trad, b.angle, R_VOL + 180 + scale * 0.5, scale, 0.1);
   }
 
-  // 篇 → 条：在本宫扇区内按篇序错开角度与半径，避免叠在篇星座上
+  // 篇 → 条：扇区内错开，北斗等大座形单独占一块天区
   const chapters = nodeList.filter((n) => n.k === "篇" && staged.has(n.id));
   const chaptersByVol = new Map();
   for (const ch of chapters) {
@@ -923,12 +946,11 @@ function layoutTree() {
       const kids = visibleKids(ch.id).filter((k) => !placed.has(k.id));
       if (!kids.length) return;
       const figure = pickConstellation(kids.length, trad, hash(ch.id));
-      const scale = Math.max(100, 78 + kids.length * 16);
-      // 扇区内均分，略留边距
+      const scale = Math.max(150, 120 + kids.length * 20);
       const slot = nCh <= 1 ? 0 : (ci - (nCh - 1) / 2) / nCh;
-      const ang = bagua.angle + slot * SECTOR * 0.72;
-      const ring = R_VOL + 320 + ci * (scale * 1.35 + 90) + scale * 0.6;
-      const twist = (hash(ch.id) % 7) * 0.08 - 0.24;
+      const ang = bagua.angle + slot * SECTOR * 0.68;
+      const ring = R_VOL + 420 + ci * (scale * 1.45 + 110) + scale * 0.55;
+      const twist = (hash(ch.id) % 5) * 0.06 - 0.12;
       commitConstellation(ch.id, kids, figure, trad, ang, ring, scale, twist);
     });
   }
@@ -953,10 +975,10 @@ function layoutTree() {
     ast.cr = mid.r;
     ast.labelX = mx;
     ast.labelY = my;
-    ast.d = `M${ast.ids.map((id) => {
-      const p = staged.get(id);
-      return `${p.x} ${p.y}`;
-    }).join(" L")}`;
+    const pts = ast.ids.map((id) => staged.get(id));
+    let d = `M${pts.map((p) => `${p.x} ${p.y}`).join(" L")}`;
+    if (ast.closed && pts.length >= 3) d += " Z";
+    ast.d = d;
   }
   function shiftAsterism(ast, sx, sy) {
     for (const id of ast.ids) {
@@ -976,7 +998,7 @@ function layoutTree() {
         const pa = polar(A.cx, A.cr), pb = polar(B.cx, B.cr);
         const dx = pb.x - pa.x, dy = pb.y - pa.y;
         const d = Math.hypot(dx, dy) || 0.01;
-        const minD = (A.scale + B.scale) * 0.92 + 90;
+        const minD = (A.scale + B.scale) * 1.05 + 120;
         if (d >= minD) continue;
         const push = (minD - d) * 0.55;
         const ux = dx / d, uy = dy / d;
@@ -1328,20 +1350,10 @@ function nodeShapeSig(p, n) {
   return [p.kind, p.id === selected ? 1 : 0, p.hidden | 0, p.bagua?.gua || "", n.n, p.sect, p.id, p.justArrived ? 1 : 0, p.constel || "", Math.round(p.ang * 20)].join("|");
 }
 
-/** 星点：星座成员用星形点，成象靠布局而非单节点贴图 */
-function drawStarPoint(glyph, trad, size = 5) {
-  const r = size;
-  const pts = [];
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4 - Math.PI / 2;
-    const rr = i % 2 ? r * 0.42 : r;
-    pts.push(`${Math.cos(a) * rr},${Math.sin(a) * rr}`);
-  }
-  glyph.append(svg("polygon", {
-    class: `star-pt ${trad || ""}`,
-    points: pts.join(" "),
-  }));
-  glyph.append(svg("circle", { class: `star-pt ${trad || ""}`, r: r * 0.28, cx: 0, cy: 0 }));
+/** 星点：圆形光点而已——符由多点连线构成 */
+function drawStarDot(glyph, trad, size = 3.6) {
+  glyph.append(svg("circle", { class: `star-dot ${trad || ""}`, r: size }));
+  glyph.append(svg("circle", { class: "star-dot core", r: size * 0.35 }));
 }
 
 /** 爻：yang=true 为连爻，false 为断爻 */
@@ -1910,22 +1922,23 @@ function pickSymbol(p) {
 }
 
 function drawNodeShape(g, p, n) {
-  const asStar = !!(p.constel && (p.kind === "条" || p.kind === "篇" || p.kind === "志"));
-  const sym = asStar ? null : pickSymbol(p);
-  const sig = nodeShapeSig(p, n) + "|" + (sym?.id || "") + (asStar ? `|star:${p.constel}` : "");
+  // 布局成象：除太极中宫外，节点一律是星点；符写在星与星的连线上
+  const isRoot = p.id === "root" || p.kind === "卷首";
+  const asDot = !isRoot;
+  const trad = p.constelTrad || (p.sect === "choice" ? "fo" : "yi");
+  const sig = nodeShapeSig(p, n) + (asDot ? `|dot:${trad}:${p.constel || ""}` : "|taiji");
   if (g.dataset.sig === sig) return;
   g.dataset.sig = sig;
   g.replaceChildren();
-  const hitR = asStar ? (p.kind === "篇" ? 14 : 11) : p.kind === "志" ? 16 : p.kind === "卷首" || p.id === "root" ? 36 : 22;
+  const hitR = isRoot ? 36 : p.kind === "卷" || p.kind === "纲" ? 14 : p.kind === "篇" ? 12 : 10;
   g.append(svg("circle", { class: "hit", r: hitR }));
   if (p.id === selected) {
-    const rr = asStar ? hitR : p.kind === "志" ? 16 : p.kind === "卷" ? 22 : p.kind === "卷首" || p.id === "root" ? 40 : 22;
-    g.append(svg("circle", { class: "halo", r: rr + 8 }));
-    g.append(svg("circle", { class: "select-ring", r: rr + 4 }));
-    g.append(svg("circle", { class: "select-ring", r: rr + 10 }));
+    g.append(svg("circle", { class: "halo", r: hitR + 8 }));
+    g.append(svg("circle", { class: "select-ring", r: hitR + 4 }));
+    g.append(svg("circle", { class: "select-ring", r: hitR + 10 }));
   }
   const glyph = svg("g", { class: "glyph" });
-  if (p.id === "root" || p.kind === "卷首") {
+  if (isRoot) {
     const R = 30;
     glyph.append(svg("circle", { class: "taiji-yin", r: R }));
     glyph.append(svg("path", {
@@ -1934,21 +1947,12 @@ function drawNodeShape(g, p, n) {
     }));
     glyph.append(svg("circle", { class: "taiji-eye-yin", cx: 0, cy: -R / 2, r: 4 }));
     glyph.append(svg("circle", { class: "taiji-eye-yang", cx: 0, cy: R / 2, r: 4 }));
-  } else if (asStar) {
-    drawStarPoint(glyph, p.constelTrad, p.kind === "篇" ? 7.5 : 5.2);
-  } else if (sym) {
-    try { sym.draw(glyph); } catch (err) { C(glyph, "fu-dot", 0, 0, 3, "#c9a96a"); }
-  }
-  const tradLabel = { yi: "易象", fo: "佛法", folk: "民俗" }[p.constelTrad || sym?.trad] || "";
-  if (p.id === "root" || p.kind === "卷首") {
     glyph.append(svg("text", { class: "lbl", x: 0, y: 48, "text-anchor": "middle" }, n.n));
-    glyph.append(svg("text", { class: "sub", x: 0, y: 62, "text-anchor": "middle" }, "太极·三教共象"));
-  } else if (asStar) {
-    // 节点名默认由 dense 隐藏；副标不再重复「某某·星座」（座名画在星象层）
-    glyph.append(radialLabel(p, p.kind === "篇" ? 16 : 13, labelText(n.n, p.kind)));
+    glyph.append(svg("text", { class: "sub", x: 0, y: 62, "text-anchor": "middle" }, "中宫·诸象所出"));
   } else {
-    glyph.append(radialLabel(p, p.kind === "志" ? 20 : 26, labelText(n.n, p.kind)));
-    glyph.append(radialLabel(p, p.kind === "志" ? 34 : 40, `${sym?.name || ""}${tradLabel ? "·" + tradLabel : ""}`, "sub"));
+    const size = p.kind === "卷" || p.kind === "纲" ? 5.5 : p.kind === "篇" ? 4.4 : 3.5;
+    drawStarDot(glyph, p.kind === "卷" ? "" : trad, size);
+    glyph.append(radialLabel(p, size + 10, labelText(n.n, p.kind)));
   }
   g.append(glyph);
 }
@@ -2421,22 +2425,22 @@ function drawAsterisms(guides) {
   for (const a of asterisms) {
     const live = a.ids.filter((id) => positions.has(id));
     if (live.length < 2) continue;
-    const d = `M${live.map((id) => {
-      const p = positions.get(id);
-      return `${p.x} ${p.y}`;
-    }).join(" L")}`;
+    const pts = live.map((id) => positions.get(id));
+    let d = `M${pts.map((p) => `${p.x} ${p.y}`).join(" L")}`;
+    if (a.closed && pts.length >= 3) d += " Z";
+    // 先晕后线：连线本身就是「符号笔触」
+    layer.append(svg("path", { class: `asterism glow ${a.trad || ""}`, d }));
     layer.append(svg("path", { class: `asterism ${a.trad || ""}`, d }));
     const hot = a.ids.some((id) => onPath.has(id));
-    // 座名：放大后或谱系命中才标；并做碰撞避免座名互压
     if (live.length < Math.ceil(a.ids.length * 0.6)) continue;
-    if (!hot && zoom < 0.95) continue;
-    const lx = live.reduce((s, id) => s + positions.get(id).x, 0) / live.length;
-    const ly = live.reduce((s, id) => s + positions.get(id).y, 0) / live.length;
+    if (!hot && zoom < 0.85) continue;
+    const lx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+    const ly = pts.reduce((s, p) => s + p.y, 0) / pts.length;
     const scr = worldToScreen(lx, ly);
-    if (!hot && labelPlaced.some((s) => Math.hypot(s.x - scr.x, s.y - scr.y) < 48)) continue;
+    if (!hot && labelPlaced.some((s) => Math.hypot(s.x - scr.x, s.y - scr.y) < 56)) continue;
     labelPlaced.push(scr);
     layer.append(svg("text", {
-      class: "asterism-label", x: lx, y: ly - 22, "text-anchor": "middle",
+      class: "asterism-label", x: lx, y: ly - 26, "text-anchor": "middle",
     }, a.name));
   }
 }
@@ -2766,7 +2770,7 @@ async function playDebut() {
   render({ animate: false, keepCam: true, skipSlip: true, fitReveal: true });
   // 开场：波前扩到八卦环外，露出第一圈星座成象
   await new Promise((resolve) => {
-    const from = REVEAL_MIN, to = R_VOL + 520;
+    const from = REVEAL_MIN, to = R_VOL + 720;
     const t0 = performance.now();
     const dur = 1600;
     const tick = (now) => {
