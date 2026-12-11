@@ -149,19 +149,16 @@ a{color:#9ec4b3;text-underline-offset:3px}
   paint-order:stroke;stroke:rgba(11,20,18,.85);stroke-width:3px;
   pointer-events:none;
 }
-.node.kind-root .disc{fill:url(#rootFill);stroke:var(--gold);stroke-width:1.6}
-.node.kind-纲 .plate{fill:#1c302b;stroke:#c9a96a;stroke-width:1.3}
-.node.kind-卷 .plate{fill:#243832;stroke:var(--gold);stroke-width:1.5}
-.node.kind-篇 .tablet{fill:#2a3530;stroke:#9db5a6;stroke-width:1.2}
-.node.kind-条 .yao{stroke:#c9b48a;stroke-width:2.1;stroke-linecap:round;fill:none}
-.node.kind-条 .yao-gap{stroke:#0b1412;stroke-width:2.3;stroke-linecap:butt}
-.node.kind-志 .seal-face{fill:#8f2f24;stroke:#f3ddb4;stroke-width:1}
-.node.kind-志 .seal-inner{fill:none;stroke:rgba(243,221,180,.55);stroke-width:.7}
-.node.kind-志 .seal-char{fill:#f8ecd0;font:700 8px var(--serif);pointer-events:none}
-.node.sect-choice.kind-纲 .plate{stroke:var(--jade)}
-.node.on .plate,.node.on .tablet{stroke:var(--gold);stroke-width:2}
-.node.on .yao{stroke:var(--gold)}
-.node.on .seal-face{stroke:var(--gold);stroke-width:1.3}
+.node .sym{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.node.kind-纲 .sym{stroke:#c9a96a;stroke-width:1.55}
+.node.sect-choice.kind-纲 .sym{stroke:var(--jade)}
+.node.kind-卷 .sym{stroke:var(--gold);stroke-width:2.05}
+.node.kind-篇 .sym{stroke:#9db5a6;stroke-width:1.45}
+.node.kind-条 .sym,.node.kind-条 .yao{stroke:#c9b48a;stroke-width:2.05}
+.node.kind-志 .fu{stroke:#c44a3a;stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.node.kind-志 .fu-dot{fill:#c44a3a;stroke:none}
+.node.on .sym,.node.on .yao,.node.on .fu{stroke:var(--gold)}
+.node.on .fu-dot{fill:var(--gold)}
 .node.dim .lbl{opacity:0}
 .node.dense .lbl,.node.dense .sub,.node.dense .trigram{opacity:0}
 .node:hover .lbl,.node.on .lbl,.node:focus-visible .lbl{opacity:1}
@@ -802,18 +799,45 @@ function ensureSvg() {
 }
 
 function nodeShapeSig(p, n) {
-  return [p.kind, p.id === selected ? 1 : 0, p.hidden | 0, p.bagua?.mark || "", n.n, p.sect].join("|");
+  return [p.kind, p.id === selected ? 1 : 0, p.hidden | 0, p.bagua?.gua || "", n.n, p.sect, p.id].join("|");
 }
+
+/** 爻：yang=true 为连爻，false 为断爻 */
+function appendYao(g, y, half = 11, yang = true, cls = "sym") {
+  if (yang) g.append(svg("line", { class: cls, x1: -half, y1: y, x2: half, y2: y }));
+  else {
+    g.append(svg("line", { class: cls, x1: -half, y1: y, x2: -2.2, y2: y }));
+    g.append(svg("line", { class: cls, x1: 2.2, y1: y, x2: half, y2: y }));
+  }
+}
+
+/** 后天八卦爻序：自下而上 [初,中,上]，true=阳 */
+const TRIGRAM_YAO = {
+  乾: [true, true, true],
+  兑: [true, true, false],
+  离: [true, false, true],
+  震: [true, false, false],
+  巽: [false, true, true],
+  坎: [false, true, false],
+  艮: [false, false, true],
+  坤: [false, false, false],
+};
+
+const SIXiang = {
+  pattern: { name: "少阳", lines: [false, true] },
+  border: { name: "太阴", lines: [false, false] },
+  respond: { name: "少阴", lines: [true, false] },
+  after: { name: "太阳", lines: [true, true] },
+};
 
 function drawNodeShape(g, p, n) {
   const sig = nodeShapeSig(p, n);
   if (g.dataset.sig === sig) return;
   g.dataset.sig = sig;
   g.replaceChildren();
-  // 扩大点击热区，避免只能点到小图形
   g.append(svg("circle", { class: "hit", r: p.kind === "志" ? 16 : p.kind === "卷首" || p.id === "root" ? 36 : 22 }));
   if (p.id === selected) {
-    const rr = p.kind === "志" ? 15 : p.kind === "卷" ? 26 : p.kind === "卷首" || p.id === "root" ? 40 : 24;
+    const rr = p.kind === "志" ? 16 : p.kind === "卷" ? 22 : p.kind === "卷首" || p.id === "root" ? 40 : 22;
     g.append(svg("circle", { class: "halo", r: rr + 8 }));
     g.append(svg("circle", { class: "select-ring", r: rr + 4 }));
     g.append(svg("circle", { class: "select-ring", r: rr + 10 }));
@@ -821,6 +845,7 @@ function drawNodeShape(g, p, n) {
   const glyph = svg("g", { class: "glyph" });
 
   if (p.kind === "卷首" || p.id === "root") {
+    // 太极：本体即象，保留
     const R = 30;
     glyph.append(svg("circle", { class: "taiji-yin", r: R }));
     glyph.append(svg("path", {
@@ -830,55 +855,121 @@ function drawNodeShape(g, p, n) {
     glyph.append(svg("circle", { class: "taiji-eye-yin", cx: 0, cy: -R / 2, r: 4 }));
     glyph.append(svg("circle", { class: "taiji-eye-yang", cx: 0, cy: R / 2, r: 4 }));
     glyph.append(svg("text", { class: "lbl", x: 0, y: R + 16, "text-anchor": "middle" }, n.n));
-  } else if (p.kind === "纲") {
-    // 如意云头轮廓（代替菱形）
-    const s = depthOf(p.id) === 1 ? 1 : 0.82;
-    const d = `M0,${-18*s} C${12*s},${-22*s} ${20*s},${-8*s} ${14*s},${2*s} C${22*s},${6*s} ${12*s},${18*s} 0,${16*s} C${-12*s},${18*s} ${-22*s},${6*s} ${-14*s},${2*s} C${-20*s},${-8*s} ${-12*s},${-22*s} 0,${-18*s} Z`;
-    glyph.append(svg("path", { class: "plate", d }));
-    glyph.append(svg("text", { class: "lbl", x: 0, y: -22 * s, "text-anchor": "middle" }, n.n));
-    glyph.append(svg("text", { class: "sub", x: 0, y: 4, "text-anchor": "middle" }, p.sect === "steady" ? "阳仪" : "阴仪"));
-  } else if (p.kind === "卷") {
-    const R = 18;
-    glyph.append(svg("circle", { class: "plate", r: R }));
-    if (p.bagua) {
-      glyph.append(svg("text", { class: "trigram", x: 0, y: 5, "text-anchor": "middle" }, p.bagua.mark));
-      glyph.append(svg("text", { class: "lbl", x: 0, y: -R - 8, "text-anchor": "middle" }, `${p.bagua.gua}·${n.n}`));
+  } else if (p.kind === "纲" && (p.id === "steady" || p.id === "choice")) {
+    // 两仪：阳仪一长画 · 阴仪一断画，外绕仪弧
+    const yang = p.id === "steady";
+    glyph.append(svg("path", {
+      class: "sym",
+      d: yang
+        ? "M-16,-14 A20,20 0 0 1 16,-14 M-16,14 A20,20 0 0 0 16,14"
+        : "M-16,-14 A20,20 0 0 1 16,-14 M-16,14 A20,20 0 0 0 16,14",
+    }));
+    appendYao(glyph, 0, 14, yang, "sym");
+    if (!yang) {
+      glyph.append(svg("line", { class: "sym", x1: 0, y1: -10, x2: 0, y2: 10 }));
     } else {
-      glyph.append(svg("text", { class: "lbl", x: 0, y: 4, "text-anchor": "middle" }, n.n.slice(0, 2)));
+      glyph.append(svg("circle", { class: "fu-dot", cx: 0, cy: -9, r: 2.2, fill: "#c9a96a" }));
+      glyph.append(svg("circle", { class: "fu-dot", cx: 0, cy: 9, r: 2.2, fill: "#c9a96a" }));
     }
+    glyph.append(svg("text", { class: "lbl", x: 0, y: -24, "text-anchor": "middle" }, n.n));
+    glyph.append(svg("text", { class: "sub", x: 0, y: 26, "text-anchor": "middle" }, yang ? "阳仪" : "阴仪"));
+  } else if (p.kind === "纲") {
+    // 四象：两爻叠象（太阳/少阴/少阳/太阴）
+    const sx = SIXiang[p.id] || { name: "四象", lines: [true, false] };
+    appendYao(glyph, -5, 13, sx.lines[0], "sym");
+    appendYao(glyph, 5, 13, sx.lines[1], "sym");
+    glyph.append(svg("path", {
+      class: "sym",
+      d: "M-18,0 Q-22,-16 0,-18 Q22,-16 18,0 Q22,16 0,18 Q-22,16 -18,0",
+      "stroke-dasharray": "2 3",
+      opacity: ".7",
+    }));
+    glyph.append(svg("text", { class: "lbl", x: 0, y: -26, "text-anchor": "middle" }, n.n));
+    glyph.append(svg("text", { class: "sub", x: 0, y: 28, "text-anchor": "middle" }, sx.name));
+  } else if (p.kind === "卷") {
+    // 八卦：三爻卦象（无圆底）
+    const gua = p.bagua?.gua;
+    const lines = TRIGRAM_YAO[gua] || [true, false, true];
+    // 自下而上绘制
+    [-8, 0, 8].forEach((yy, i) => appendYao(glyph, yy, 13, lines[i], "sym"));
+    glyph.append(svg("text", {
+      class: "trigram", x: 0, y: -18, "text-anchor": "middle",
+    }, p.bagua ? `${p.bagua.mark}${p.bagua.gua}` : n.n.slice(0, 1)));
+    glyph.append(svg("text", {
+      class: "lbl", x: 0, y: 24, "text-anchor": "middle",
+    }, n.n));
   } else if (p.kind === "篇") {
-    const w = 34, h = 16;
-    glyph.append(svg("rect", { class: "tablet", x: -w / 2, y: -h / 2, width: w, height: h, rx: 2 }));
-    // 简册装订线
-    glyph.append(svg("line", { x1: -w / 2 + 4, y1: -h / 2 + 2, x2: -w / 2 + 4, y2: h / 2 - 2, stroke: "#6d8176", "stroke-width": 1 }));
-    glyph.append(svg("text", { class: "lbl", x: 0, y: -h / 2 - 8, "text-anchor": "middle" }, n.n.length > 6 ? n.n.slice(0, 6) + "…" : n.n));
+    // 洛书九宫星点（篇为宫）
+    const h = Math.abs(hash(p.id));
+    const cells = [
+      [-10, -10], [0, -10], [10, -10],
+      [-10, 0], [0, 0], [10, 0],
+      [-10, 10], [0, 10], [10, 10],
+    ];
+    // 洛书数序权重：取 4~6 个点，中宫常亮
+    const pick = new Set([4]);
+    for (let i = 0; i < 5; i++) pick.add((h + i * 3) % 9);
+    for (const i of pick) {
+      const [x, y] = cells[i];
+      const r = i === 4 ? 2.6 : 2.0;
+      glyph.append(svg("circle", { class: "fu-dot", cx: x, cy: y, r, fill: "#9db5a6" }));
+    }
+    // 宫络细线
+    glyph.append(svg("path", {
+      class: "sym",
+      d: "M-12,-12 H12 V12 H-12 Z M0,-12 V12 M-12,0 H12",
+      opacity: ".45",
+    }));
+    glyph.append(svg("text", {
+      class: "lbl", x: 0, y: -22, "text-anchor": "middle",
+    }, n.n.length > 6 ? n.n.slice(0, 6) + "…" : n.n));
   } else if (p.kind === "条") {
-    // 卦爻：三爻短画（中式符号，代替菱形）
-    const broken = Math.abs(hash(p.id)) % 2 === 0;
-    [-7, 0, 7].forEach((yy, i) => {
-      if (broken && i === 1) {
-        glyph.append(svg("line", { class: "yao", x1: -11, y1: yy, x2: -2.5, y2: yy }));
-        glyph.append(svg("line", { class: "yao", x1: 2.5, y1: yy, x2: 11, y2: yy }));
-      } else {
-        glyph.append(svg("line", { class: "yao", x1: -11, y1: yy, x2: 11, y2: yy }));
-      }
-    });
-    glyph.append(svg("text", { class: "lbl", x: 0, y: -16, "text-anchor": "middle" }, n.n.length > 5 ? n.n.slice(0, 5) + "…" : n.n));
+    // 单爻变象：依条目取老阳/老阴/少阳/少阴
+    const t = Math.abs(hash(p.id)) % 4;
+    if (t === 0) { // 老阳 ×
+      appendYao(glyph, 0, 12, true, "yao");
+      glyph.append(svg("line", { class: "yao", x1: -4, y1: -4, x2: 4, y2: 4 }));
+      glyph.append(svg("line", { class: "yao", x1: 4, y1: -4, x2: -4, y2: 4 }));
+    } else if (t === 1) { // 老阴 ○
+      appendYao(glyph, 0, 12, false, "yao");
+      glyph.append(svg("circle", { class: "sym", cx: 0, cy: 0, r: 4.5 }));
+    } else if (t === 2) { // 少阳
+      appendYao(glyph, -4, 11, false, "yao");
+      appendYao(glyph, 4, 11, true, "yao");
+    } else { // 少阴
+      appendYao(glyph, -4, 11, true, "yao");
+      appendYao(glyph, 4, 11, false, "yao");
+    }
+    glyph.append(svg("text", {
+      class: "lbl", x: 0, y: -16, "text-anchor": "middle",
+    }, n.n.length > 5 ? n.n.slice(0, 5) + "…" : n.n));
   } else {
-    // 志：朱文方印
-    const rot = (hash(p.id) % 11) - 5;
-    const seal = svg("g", { transform: `rotate(${rot})` });
-    seal.append(svg("rect", { class: "seal-face", x: -8, y: -8, width: 16, height: 16, rx: 1.2 }));
-    seal.append(svg("rect", { class: "seal-inner", x: -6.2, y: -6.2, width: 12.4, height: 12.4, rx: 0.8 }));
-    const marks = ["契", "录", "疏", "证", "札", "笺"];
-    seal.append(svg("text", { class: "seal-char", x: 0, y: 3.2, "text-anchor": "middle" }, marks[Math.abs(hash(p.id)) % marks.length]));
-    glyph.append(seal);
-    glyph.append(svg("text", { class: "lbl", x: 0, y: -14, "text-anchor": "middle" }, n.n.length > 4 ? n.n.slice(0, 4) : n.n));
+    // 志：朱砂符箓（非方印）— 三道符笔 + 点窍
+    const h = Math.abs(hash(p.id));
+    const rot = (h % 17) - 8;
+    const fu = svg("g", { transform: `rotate(${rot})` });
+    const variants = [
+      "M-2,-11 C-8,-6 -9,2 -3,8 M-2,-11 C4,-7 8,0 3,9 M0,-4 C-6,1 6,2 0,8",
+      "M0,-12 L0,10 M-7,-2 C-2,-8 2,-8 7,-2 M-6,6 Q0,11 6,6",
+      "M-8,-8 Q0,-14 8,-8 M-8,0 H8 M-5,8 Q0,12 5,8 M0,-8 V8",
+      "M-9,2 Q-4,-12 0,-4 Q4,-12 9,2 M-6,6 H6 M0,-4 V10",
+    ];
+    fu.append(svg("path", { class: "fu", d: variants[h % variants.length] }));
+    fu.append(svg("circle", { class: "fu-dot", cx: 0, cy: -1, r: 1.6 }));
+    glyph.append(fu);
+    glyph.append(svg("text", {
+      class: "lbl", x: 0, y: -18, "text-anchor": "middle",
+    }, n.n.length > 4 ? n.n.slice(0, 4) : n.n));
   }
 
   if (p.hidden > 0) {
-    glyph.append(svg("circle", { class: "badge", cx: 14, cy: 12, r: 7 }));
-    glyph.append(svg("text", { class: "badgeTxt", x: 14, y: 15, "text-anchor": "middle" }, p.hidden > 99 ? "99+" : String(p.hidden)));
+    // 余数以星点提示，不用方徽
+    glyph.append(svg("path", {
+      class: "badge",
+      d: "M14,4 L15.5,9.5 L21,10 L16.8,13.5 L18.2,19 L14,15.8 L9.8,19 L11.2,13.5 L7,10 L12.5,9.5 Z",
+      fill: "var(--cinnabar)", stroke: "#f6e6c9", "stroke-width": 0.7,
+    }));
+    glyph.append(svg("text", { class: "badgeTxt", x: 14, y: 14, "text-anchor": "middle" }, p.hidden > 99 ? "99+" : String(p.hidden)));
   }
   g.append(glyph);
 }
