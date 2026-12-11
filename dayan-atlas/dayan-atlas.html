@@ -1499,23 +1499,72 @@ function pickFrom(pool, seed) {
   return pool[Math.abs(seed) % pool.length];
 }
 
-/** 结构层固定象；外围按传统池 + 节点种子轮转，保证百符铺陈 */
+/** 结构层固定象 */
+const STRUCT_SYM = {
+  root: "taiji",
+  steady: "yang_yi",
+  choice: "falun",
+  pattern: "qinglong",
+  border: "xuanwu",
+  respond: "lianhua",
+  after: "panchang",
+};
+
+/** 贪心唯一分配：优先本卷传统池未用符，其次跨池未用符，最后才允许复用 */
+let _symAssign = null;
+function ensureSymAssign() {
+  if (_symAssign) return _symAssign;
+  const map = new Map();
+  const used = new Set();
+  const take = (id, prefer) => {
+    if (map.has(id)) return map.get(id);
+    const tryPools = [prefer, SYM_LIST];
+    for (const pool of tryPools) {
+      for (const s of pool) {
+        if (used.has(s.id)) continue;
+        used.add(s.id);
+        map.set(id, s);
+        return s;
+      }
+    }
+    const seed = hash(id);
+    const s = pickFrom(prefer.length ? prefer : SYM_LIST, seed);
+    map.set(id, s);
+    return s;
+  };
+
+  for (const [id, sid] of Object.entries(STRUCT_SYM)) {
+    const s = SYM[sid];
+    if (s) { used.add(s.id); map.set(id, s); }
+  }
+  // 八卷经卦先占
+  for (const n of book.nodes) {
+    if (n.k !== "卷") continue;
+    const gua = baguaById.get(n.id)?.gua;
+    const sid = gua ? "gua_" + gua : null;
+    if (sid && SYM[sid]) {
+      used.add(sid);
+      map.set(n.id, SYM[sid]);
+    }
+  }
+  // 外围按文档序铺满百符
+  for (const n of book.nodes) {
+    if (map.has(n.id)) continue;
+    if (n.k === "卷首") { map.set(n.id, SYM.taiji); continue; }
+    const trad = tradOf(n.id);
+    take(n.id, POOL[trad] || SYM_LIST);
+  }
+  _symAssign = map;
+  return map;
+}
+
 function pickSymbol(p) {
-  if (p.id === "root" || p.kind === "卷首") return SYM.taiji;
-  if (p.id === "steady") return SYM.yang_yi;
-  if (p.id === "choice") return SYM.falun; // 人遁侧：法轮（佛法）
-  if (p.id === "pattern") return SYM.qinglong;
-  if (p.id === "border") return SYM.xuanwu;
-  if (p.id === "respond") return SYM.lianhua; // 仪典纲：莲
-  if (p.id === "after") return SYM.panchang; // 行成纲：盘长
-  if (p.kind === "卷" && p.bagua) return SYM["gua_" + p.bagua.gua] || pickFrom(POOL.yi, hash(p.id));
-  const trad = tradOf(p.id);
-  const pool = POOL[trad] || SYM_LIST;
-  // 用完整传统池轮转，保证百符都会落在树上；种子混入 kind 与 sibling 序
-  const siblings = sub(by.get(p.id)?.p).filter((k) => k.k === p.kind);
-  const sibIdx = Math.max(0, siblings.findIndex((k) => k.id === p.id));
-  const seed = hash(`${p.id}|${p.kind}|${trad}|${sibIdx}`);
-  return pickFrom(pool, seed);
+  if (p.kind === "卷首" || p.id === "root") return SYM.taiji;
+  if (p.kind === "卷" && p.bagua) {
+    const s = SYM["gua_" + p.bagua.gua];
+    if (s) return s;
+  }
+  return ensureSymAssign().get(p.id) || pickFrom(SYM_LIST, hash(p.id));
 }
 
 function drawNodeShape(g, p, n) {
