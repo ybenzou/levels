@@ -335,8 +335,8 @@ body #tip{background:var(--paper);color:var(--ink);border:1px solid var(--line);
 #reading h2{font:400 clamp(30px,2.65vw,47px)/1.35 var(--kai);letter-spacing:.12em;color:var(--ink);flex:none}
 #reading [data-kind=F] h2{font-size:clamp(40px,3.7vw,66px);line-height:1.22}
 #reading .quoteBlock{min-width:0;margin-left:clamp(12px,1.35vw,22px);padding-left:clamp(14px,1.55vw,25px);border-left:1px solid var(--rule)}
-#reading .verse,#reading .ruleBrief{font-size:clamp(17px,1.22vw,21px);line-height:1.82;letter-spacing:.045em}
-#reading .quoteBlock .verse{font:400 clamp(20px,1.6vw,27px)/1.45 var(--kai);letter-spacing:.09em}
+#reading .verse,#reading .ruleBrief{text-wrap:pretty;font-size:clamp(17px,1.22vw,21px);line-height:1.82;letter-spacing:.045em}
+#reading .quoteBlock .verse{text-wrap:balance;line-break:strict;font:400 clamp(20px,1.6vw,27px)/1.45 var(--kai);letter-spacing:.09em}
 #reading a.cite{display:inline;font-size:14px;line-height:1.8;letter-spacing:.025em;border-bottom-color:var(--rule);color:var(--dim)}
 #reading a.cite:hover{color:var(--red);border-color:currentColor}
 #reading .beforeStep,#reading .starCaption,#reading .figureNote{font-size:15px;color:var(--dim);line-height:1.7;letter-spacing:.025em}
@@ -1766,8 +1766,7 @@ function diagram(i){
  for(const rows of [pts,paths,arcs]){for(const row of rows)Object.freeze(row);Object.freeze(rows)}
  return inkTemplates[i]=Object.freeze({pts,paths,arcs})
 }
-function glyph(g,i,x,y,r,c,on=false,big=false,rot=0){
- const compact=!big&&g.canvas===sky&&zoom<1.68&&sky.clientWidth<=520;
+function glyph(g,i,x,y,r,c,on=false,big=false,rot=0,compact=!big&&g.canvas===sky&&zoom<1.68&&sky.clientWidth<=520){
  const {pts,paths,arcs,key}=diagram(i),size=big?4.76:compact?4.1:on?3.45:3.04;
  // 主图先把每群归一到局部半径 29，再用画布变换平移、缩放。
  // 缓存各角度的星位和无色笔画，题字及昼夜墨色每次单独处理。
@@ -2142,8 +2141,11 @@ function inkSeal(g){
 const strokes=edges.map(([u,v])=>[u,v,...segment(u,v)]);
 function mapDraw(g,suppressLabels=false,pad=1){
  // 小屏缩至全图只题当前点和合例，导出按原尺幅排题。
- const tiny=!suppressLabels&&g.canvas===sky&&sky.clientWidth>0&&sky.clientWidth<=520;
+ const smallDisc=g.canvas===sky&&sky.clientWidth>0&&sky.clientWidth<=520;
+ const tiny=!suppressLabels&&smallDisc;
  const compact=tiny&&zoom<1.68;
+ // 手机先显示主路与近邻，待周边星位分开后再展开其余题名。
+ const nameNeighbours=!tiny||zoom>=2.16;
  const phoneSize=tiny?Math.min(1.13,390/sky.clientWidth):1;
  const path=inkPath(),chosen=new Set(path),next=children(active),deep=zoom>=1.68,detail=zoom>=2.55;
  const filter=activeFilter(),margin=530*pad+zoom*55,originX=530-pan[0]/zoom,originY=530-pan[1]/zoom,reach=margin/zoom;
@@ -2192,7 +2194,7 @@ function mapDraw(g,suppressLabels=false,pad=1){
    if(cur)bloom(g,x,y,R+5,red,.92);
    g.save();g.translate(x,y);g.scale(R/29,R/29);
    if(!cur&&!lit&&!near&&!done(id))g.globalAlpha*=r===6||r===7?.95:1;
-   const rotation=glyphRotation(id),ps=glyph(g,meaning(id)[0],0,0,29,col,lit,false,rotation);
+   const rotation=glyphRotation(id),ps=glyph(g,meaning(id)[0],0,0,29,col,lit,false,rotation,smallDisc&&zoom<1.68);
    if(cur&&zoom>=4.1)paintPages(g,id,x,y,R,rotation);
    if(life.seen.includes('delay')&&id==='C0')line(g,ps[7],ps[0],red,1.7,.9);
    if(life.finished===4&&id==='S35')star(g,...circle(0,0,28,a+T*4/5),4,red,true);
@@ -2205,7 +2207,7 @@ function mapDraw(g,suppressLabels=false,pad=1){
    }
    g.restore();
    const titleWanted=compact ? cur||(r===1&&active==='O')||(lit&&k==='C')
-    : cur||lit||near||detail||(deep&&[2,4,5,7,8].includes(r))||r===2||r===1||(k==='F'&&i%7===0);
+    : cur||lit||near||detail||(deep&&nameNeighbours&&[2,4,5,7,8].includes(r))||r===2||r===1||(k==='F'&&i%7===0);
    if(!suppressLabels&&!faded&&titleWanted){
     const text=meta[id][0],f=tiny?Math.max((cur?31:26)*phoneSize/zoom,7):detail?Math.max(6.8,17/zoom):deep?11.4:cur?19:lit||near?15:r===2?15:14;
     titles.push({id,x,y,text,f,lit,cur,near,r,a,R,priority:cur?7:lit?6:near?5:r===2?4:k==='C'?3:2})
