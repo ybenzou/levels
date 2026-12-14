@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>大衍遗一 · 樊桥九重星图</title>
 <style>
-:root{--ink:#24312c;--dim:#675f4f;--red:#a33521;--line:#87704548;--paper:#f8f5eb;--font:"STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC","Songti SC",serif}
-*{box-sizing:border-box}body{margin:0;background:#f5f1e5;color:var(--ink);font:16px var(--font);height:100vh;height:100dvh;overflow:hidden}
+:root{--ink:#24312c;--dim:#675f4f;--red:#a33521;--line:#87704548;--paper:#f8f5eb;--font:"Songti SC","STSong","Noto Serif CJK SC","SimSun","KaiTi",serif}
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:var(--ink);font:16px var(--font);height:100vh;height:100dvh;overflow:hidden}
 body,button,input{font-family:var(--font)}button,input{font:inherit;color:inherit}
 button{background:none;cursor:pointer;border:none;padding:7px 10px;letter-spacing:.07em}
 button:hover,button:focus-visible,a,.red{color:var(--red)}button:focus-visible,a:focus-visible{outline:1px dashed var(--red);outline-offset:2px}
@@ -103,7 +103,152 @@ input{padding:10px;border:none;border-bottom:1px solid #9a7b59;background:transp
 @media(min-width:1061px){#brand small{letter-spacing:.32em}#start{padding:8px 17px}}
 @media(max-width:820px){#chart.deep .point circle:last-child{r:5px}}
 @media(max-width:620px){#brand{height:34px}#brand>span:last-child{display:flex;align-items:center;gap:7px}#brand small{display:block;letter-spacing:.1em;font-size:11px}}
-/* @module atlas.css */
+/* @module desk.css */
+#casebar,.sash,.brush,.slip{display:flex;align-items:center;justify-content:space-between}
+#casebar{border-bottom:1px solid var(--rule);padding:5px 0}
+#casebar button{font-size:15px;padding:7px 5px}
+#casebar button:first-child,.sash button{color:var(--accent)}
+#casebar button:first-child:before{content:'◆';color:var(--red);font-size:10px;margin-right:8px}
+#reading .sash{border:solid var(--rule);border-width:1px 0;flex-wrap:wrap;margin:6px 0 12px}
+#reading .sash button{font-size:14px;letter-spacing:.05em;padding:7px 2px}
+#reading .sash button:hover,#casebar button:hover{color:var(--red)}
+/* 线装扉页，正文让开订口 */
+#dialog{color:var(--ink);background:var(--paper);background-image:linear-gradient(98deg,#b6a57714,transparent 20%,#b6a5770a);border:1px solid var(--line);border-radius:0;box-shadow:0 5px 0 -2px var(--paper),0 6px 0 -2px var(--line),0 20px 76px #24211425}
+#dialog::backdrop{background:#2e302754;backdrop-filter:blur(2px)}
+#dialog.wide{width:min(1000px,95vw);max-height:93vh;max-height:93dvh}
+#dialog .bar{padding:8px 25px 7px;color:var(--dim);letter-spacing:.17em}
+#dialog .bar button{color:var(--ink);min-height:36px}
+#dialog button:focus{outline:1px dotted var(--dim);outline-offset:1px}
+#dialog button:focus:not(:focus-visible){outline:none}
+#dialog button:hover:not(:disabled){color:var(--red)}
+#dialog .primary{background:#963d2c;color:#fff8ed;border:1px solid #963d2c;box-shadow:inset 0 0 0 2px #fff5de42;letter-spacing:.15em;padding:9px 18px}
+#dialog .primary:hover:not(:disabled){background:#782e1e;color:white}
+#dialog .brush{justify-content:flex-start;flex-wrap:wrap}
+#dialog[data-scene=desk] #body{padding:0 clamp(20px,3vw,40px) 21px}
+.brush button{min-height:38px;padding:5px 10px;position:relative;border:none;background:none}
+#dialog .brush button.on{color:var(--red);background:none}
+#dialog .brush button.on:after{content:'';position:absolute;left:20%;right:20%;height:2px;bottom:0;background:currentColor;clip-path:polygon(1% 33%,45% 0,100% 38%,82% 87%,5% 100%)}
+#dialog #body>.brush{border-bottom:1px solid var(--line);padding-top:4px}
+#dialog #body>.brush button{font-size:17px;letter-spacing:.17em;padding:6px 16px;min-height:44px}
+.workbench{display:grid;grid-template-columns:29% minmax(0,1fr);gap:4%;padding-top:20px}
+.workbench>div:first-child{text-align:center}
+.workbench>div:last-child{min-width:0}
+.wood{position:relative;padding:18px 4% 16px 10%;border:1px solid var(--line);border-left:4px double var(--line);background:linear-gradient(90deg,#6855340c 8%,transparent 8%)}
+.wood:before{content:'';position:absolute;left:8%;top:0;bottom:0;width:1px;background:var(--line)}
+.wood:after{content:'';position:absolute;left:-3px;width:7%;top:8%;bottom:8%;border-top:1px solid var(--dim);border-bottom:1px solid var(--dim);background:repeating-linear-gradient(0deg,transparent 0,transparent calc(33.333% - 1px),var(--dim) calc(33.333% - 1px),var(--dim) 33.333%)}
+.wood canvas{width:100%;display:block}
+.bookLabel{display:flex;align-items:center;justify-content:center}
+.bookLabel strong{font-size:25px;font-weight:500;letter-spacing:.22em;padding-left:10px}
+.bookLabel small,.bookLabel span{writing-mode:vertical-rl;font-size:13px;letter-spacing:.12em;line-height:1.4}
+.bookLabel span{background:#963d2c;color:#fff9eb;border:1px solid var(--paper);outline:1px solid #963d2c;transform:rotate(-3deg);padding:2px 0}
+.wood p{padding:0 4%;font-size:16px;line-height:1.9}
+.workbench .note{font-size:14px;margin:7px 0;line-height:1.65;text-align:left}
+.workbench>div:first-child>.note{text-align:center;margin-top:13px}
+.caseTitle,.bookNav,.actRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.caseTitle h3{font-size:26px;font-weight:600;color:var(--ink);letter-spacing:.22em;margin:0}
+#dialog .workbench .brush button{padding:6px 12px;font-size:16px}
+.settings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:17px 0}
+.settings label{position:relative;padding:0 1px 0 12px;border-left:1px solid var(--line)}
+.settings label:first-child{padding-left:0;border:none}
+.settings small{display:block;font-size:14px;color:var(--dim);letter-spacing:.15em}
+.settings span{display:inline-block;font-size:17px;padding:1px 0}
+.settings span:after{content:'';display:inline-block;width:5px;height:5px;transform:rotate(45deg);vertical-align:middle;border:solid currentColor;border-width:0 1px 1px 0;margin:-5px 0 0 9px}
+.settings select{opacity:0;position:absolute;left:0;top:0;width:100%;height:100%;font:16px var(--font);cursor:pointer;color:var(--ink);background:var(--paper)}
+.settings label:focus-within,.settings label:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.stands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;perspective:600px}
+.stands button{position:relative;min-height:72px;display:block;background:#9d845408;padding:7px 3px;transition:transform .2s}
+.stands button:before,.stands button:after{position:absolute;top:0;bottom:0;width:9px;border:solid var(--line);content:''}
+.stands button:before{left:0;border-width:1px 0 1px 1px}
+.stands button:after{right:0;border-width:1px 1px 1px 0}
+.stands button:hover{transform:translateY(-2px)}
+.stands .empty{color:var(--ink)}
+.stands .laid{background:#ad523809}
+.stands .laid:before,.stands .laid:after{border-color:var(--red)}
+.stands .arrive{animation:riPlace .44s ease-out}
+.stands small,.stands span{display:block;font-size:16px}
+.stands small{font-size:13px;letter-spacing:.22em}
+.stands .laid small,.inksum{color:var(--red)}
+.stands .lifted{position:absolute;left:0;top:0;right:0;bottom:0;display:grid;place-items:center;background:var(--paper);color:var(--ink);pointer-events:none;animation:riLift .35s ease-out both}
+.inksum{margin-top:11px;font-size:15px}
+.actRow{justify-content:flex-start;margin:11px 0}
+#dialog .actRow button{min-height:40px;margin:0 12px 0 0}
+#dialog .actRow .outline{border:none;font-size:16px}
+#dialog .actRow .muted{color:var(--dim);font-size:15px}
+.parallel{margin-top:17px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}
+.bookNav{border-bottom:1px solid var(--line);margin-bottom:4px}
+.bookNav small{font-size:15px;letter-spacing:.15em}
+.slip{border-bottom:1px solid var(--line);padding:4px 0;min-width:0}
+.slipTitle{flex:1;text-align:left;padding:6px 0;min-width:0}
+.slipTitle b{font-weight:500;margin-right:8px;letter-spacing:.03em}
+.slipTitle p{font-size:16px;letter-spacing:0;margin:4px 0}
+.slip button[data-slip]{font-size:14px;color:var(--red);flex:none;padding:0 6px;min-height:38px;min-width:44px}
+.slip button:disabled{color:var(--dim);opacity:.6;cursor:default}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.quick>.note,.quick .bookNav{grid-column:1/-1}
+.quick .slip{padding:0}
+.oldcase{border-bottom:1px solid var(--line);padding-bottom:15px}
+.dripping{text-align:center;align-self:center}
+.dripping p,.workbench .dripping .note{text-align:center}
+.rippleInk{position:relative;height:78px}
+.rippleInk:before,.rippleInk:after{position:absolute;top:50%;left:50%;content:'';border-radius:50%;width:9px;height:9px;background:var(--red);transform:translate(-50%,-50%)}
+.rippleInk:before{width:90px;height:25px;border:1px solid var(--red);background:transparent;animation:riRing 1.4s ease-out infinite}
+#dialog progress{appearance:none;-webkit-appearance:none;background:var(--line);width:77%;height:4px;border:none;accent-color:var(--red);clip-path:polygon(0 19%,16% 0,92% 13%,100% 50%,94% 63%,70% 83%,18% 100%,1% 72%)}
+#dialog progress::-webkit-progress-bar{background:transparent}
+#dialog progress::-webkit-progress-value{background:var(--red);transition:width .14s linear}
+#dialog progress::-moz-progress-bar{background:var(--red)}
+@keyframes riRing{from{opacity:1;transform:translate(-50%,-50%) scale(.12)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+@keyframes riPlace{from{opacity:.1;transform:translateY(-18px) rotateX(20deg)}to{opacity:1;transform:none}}
+@keyframes riLift{to{opacity:0;transform:translateY(-27px) rotate(-4deg)}}
+@media(max-width:860px){
+#dialog .workbench .brush button{padding:5px 8px;font-size:15px}
+.settings label{padding-left:7px}.settings span{font-size:15px}.settings span:after{margin-left:5px}
+}
+@media(max-width:710px){
+#dialog .bar{padding:4px 13px}
+.workbench{display:block;padding-top:10px}
+.wood{display:grid;grid-template-columns:28px 86px 1fr;align-items:center;padding:6px 3px 6px 7%}
+.wood:before{left:5%}.wood:after{width:5%}
+.wood canvas{width:100%}.bookLabel strong{font-size:16px;writing-mode:vertical-rl;letter-spacing:.12em;padding:0}
+.bookLabel small,.bookLabel span{display:none}
+.wood p{font-size:14px;margin:0;padding:0 5px;line-height:1.6}
+#dialog[data-scene=desk] #body{padding:0 12px 14px}
+#dialog #body>.brush{justify-content:space-between}
+#dialog #body>.brush button,#dialog .workbench .brush button{padding:4px 5px;font-size:14px;letter-spacing:.01em;min-height:39px}
+.settings{margin:9px 0 12px}.settings span{font-size:14px}.settings label{padding-left:4px}.settings small{font-size:13px}
+.stands span{font-size:14px}.stands{gap:6px}.stands button{min-height:59px}
+.workbench>div:first-child>.note{margin:5px 0}
+.workbench h3{margin:12px 0 5px}
+.caseTitle h3{font-size:20px;margin:0}
+.inksum{margin-top:7px;font-size:14px}
+#dialog .actRow button{margin-right:5px;padding:8px 10px;font-size:15px}
+.quick{display:block}
+#casebar{padding:0}#casebar button{font-size:14px}
+}
+@media(max-width:490px){
+.settings{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:8px}
+.settings label{grid-column:span 2;padding-left:10px}
+.settings label:nth-child(n+4){grid-column:span 3}
+.settings label:nth-child(4){padding-left:0;border:0}
+}
+.noanim .stands .lifted{display:none}
+@media(prefers-reduced-motion:reduce){.stands .arrive,.rippleInk:before{animation:none}.stands .lifted{display:none}}
+#dialog[open]{position:fixed;top:50%!important;bottom:auto;left:50%;right:auto;margin:0;transform:translate(-50%,-50%);animation:unfold .25s ease-out}
+@keyframes unfold{from{opacity:0;transform:translate(-50%,-48%)}}
+#dialog #body{min-height:0}
+#dialog .workbench .shelf{padding-bottom:12px}
+.pulseOfInk{position:absolute;border:1px solid var(--accent);border-radius:100%;transform:translate(-50%,-50%);animation:ripple .96s ease-out both}
+@keyframes ripple{from{opacity:.7;transform:translate(-50%,-50%) scale(.12)}to{opacity:0;transform:translate(-50%,-50%) scale(1.85)}}
+.succession{position:absolute;width:100%;height:100%;animation:slipLight 5s linear infinite}
+.succession:before{content:'';position:absolute;background:var(--accent);width:4px;height:4px;border-radius:50%;box-shadow:0 0 6px var(--accent)}
+@keyframes slipLight{0%{opacity:0}8%{opacity:1}50%{transform:translate(var(--mx),var(--my))}88%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+#land{transition:transform .7s ease-out}
+@media(prefers-reduced-motion:no-preference){.ringing:not(.noanim) #land{transform:scale(1.037) translate(var(--shoreX,0),var(--shoreY,0))}}
+#viewNote{position:absolute;bottom:1.3vw;right:2vw;color:var(--accent);background:var(--wash);padding:7px 12px;font-size:14px;pointer-events:none}
+@media(max-width:410px){#reading .sash button{font-size:13px}#casebar button{padding:6px 3px}}
+@media(min-width:711px){.workbench>div:first-child{position:sticky;top:0;align-self:start}}
+
+
+/* @end *//* @module atlas.css */
 body.ringing>header,body.ringing>main,body.ringing>aside,body.ringing>footer,#atlas{display:none}
 .ringing #atlas{position:fixed;top:0;left:0;right:0;bottom:0;inset:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,34vw,610px);--rule:#87693666;--accent:#774015;--wash:#f7f4e9cc;--name:#423b2a}
 .ringing.night #atlas{--rule:#d7b77673;--accent:#edc686;--wash:#081922cc;--name:#faeace}
@@ -177,7 +322,7 @@ body.ringing>header,body.ringing>main,body.ringing>aside,body.ringing>footer,#at
 @media(min-width:821px),(min-width:621px) and (orientation:landscape){#expand{display:none}}
 @media(max-height:530px) and (min-width:621px){.ringing #atlas{grid-template-columns:minmax(0,1fr) 330px}#codex{padding:0 15px;margin:8px 0}#mast{padding:3px 0 6px}#mast strong{font-size:20px}#atlas .seal{font-size:11px}#rnav button{font-size:12px}#atlas .rim{flex-direction:column}#atlas .rim.bottom{right:5px;left:auto}}
 /* 朱印、细分隔与滚动轨道在窄屏和旧版内核下也保持可读。 */
-#reading::-webkit-scrollbar,#body::-webkit-scrollbar,#leaf::-webkit-scrollbar{width:4px;height:4px}
+#reading::-webkit-scrollbar,#body::-webkit-scrollbar,#leaf::-webkit-scrollbar{width:2px;height:2px}
 #reading::-webkit-scrollbar-thumb,#body::-webkit-scrollbar-thumb,#leaf::-webkit-scrollbar-thumb{background:var(--rule,var(--line))}
 #reading a,#body a,#leaf a{color:var(--red)}
 #reading a:hover,#body a:hover,#leaf a:hover{color:var(--ink)}
@@ -226,97 +371,153 @@ body.ringing>header,body.ringing>main,body.ringing>aside,body.ringing>footer,#at
 .night #glints b:before{background:#fff5c9}
 @keyframes bridgeLight{0%{opacity:0;transform:translateX(0)}2%{opacity:1}10%{opacity:1}12.5%,100%{transform:translateX(100%);opacity:0}}
 .ringing #paper{z-index:0}.ringing #atlas{isolation:isolate}
-
-/* @end *//* @module desk.css */
-#casebar,.sash,.brush,.slip{display:flex;align-items:center;justify-content:space-between}
-#casebar{border-bottom:1px solid var(--rule);padding:5px 0}
-#casebar button{font-size:15px;padding:7px 5px}
-#casebar button:first-child,.sash button{color:var(--accent)}
-#casebar button:first-child:before{content:'◆';color:var(--red);font-size:10px;margin-right:8px}
-#reading .sash{border:solid var(--rule);border-width:1px 0;flex-wrap:wrap;margin:6px 0 12px}
-#reading .sash button{font-size:14px;letter-spacing:.05em;padding:7px 2px}
-#reading .sash button:hover,#casebar button:hover{color:var(--red)}
-#dialog.wide{width:min(960px,95vw);max-height:92vh;max-height:92dvh}
-#dialog .brush{justify-content:flex-start;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.brush button{padding:8px 13px;border-bottom:2px solid transparent;font-size:16px}
-.brush button.on{background:none;border-bottom-color:var(--red)}
-.workbench{display:grid;grid-template-columns:28% minmax(0,1fr);gap:4%;padding-top:19px}
-.workbench>div:first-child{text-align:center}
-.wood{position:relative;box-shadow:inset 0 0 45px #98723816;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-6px;padding:12px 0 8px}
-.wood:after,.wood:before{content:'◇';position:absolute;color:var(--red);font-size:17px;top:-3px;left:-3px}
-.wood:after{top:auto;left:auto;bottom:-3px;right:-3px}
-.wood canvas{width:94%;display:block;margin:0 auto 6px;animation:mount .46s ease-out}
-.wood strong{font-size:22px;font-weight:500;letter-spacing:.25em;color:var(--red)}
-.wood p{padding:0 11%;font-size:16px;line-height:1.8}
-.workbench .note{font-size:14px;margin:10px 0;text-align:left}
-.workbench .brush button{font-size:15px;padding:6px 10px}
-.settings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
-.settings label{font-size:13px;color:var(--dim)}
-.settings select{font:15px var(--font);color:var(--ink);background:var(--paper);width:100%;padding:6px 0;display:block;border:0;border-bottom:1px solid var(--line);border-radius:0}
-.stands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;perspective:600px}
-.stands button{border:1px solid var(--line);padding:7px 3px;min-height:70px;transition:transform .2s}
-.stands button:hover{transform:translateY(-4px)}
-.stands .empty{border-style:dashed;color:var(--dim)}
-.stands .laid{box-shadow:inset 0 0 22px #a66a2e1a;animation:mount .32s ease-out}
-.stands small,.stands span{display:block;font-size:15px}
-.stands small,.inksum{color:var(--red)}
-.inksum{margin-top:12px;font-size:15px}
-.shelf,.parallel{margin-top:17px}
-.slip{border-bottom:1px solid var(--line);padding:4px 0}
-.slipTitle{flex:1;text-align:left;padding:6px 0}
-.slipTitle b{font-weight:500;margin-right:12px}
-.slipTitle p{font-size:16px;letter-spacing:0;margin:4px 0}
-.slip button:last-child{font-size:14px;color:var(--red);flex:none}
-.slip button:disabled{color:var(--dim);opacity:.6;cursor:default}
-#dialog .workbench .outline{margin-left:8px;padding:10px;font-size:15px}
-.parallel{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}
-.oldcase{border-bottom:1px solid var(--line);padding-bottom:15px}
-#dialog progress{accent-color:var(--red);width:100%;height:5px}
-@keyframes mount{from{opacity:.3;transform:translateY(-12px) rotateX(22deg)}to{opacity:1;transform:none}}
-@media(max-width:710px){
-.workbench{display:block;padding-top:10px}
-.wood{min-height:100px;display:grid;grid-template-columns:84px 27px 1fr;align-items:center;padding:6px}
-.wood canvas{margin:0;width:82px}.wood strong{font-size:16px;writing-mode:vertical-rl;letter-spacing:.12em}
-.wood p{font-size:14px;margin:4px 0;padding:0 9px;line-height:1.6}
-#dialog .brush button{padding:7px 6px;font-size:14px;letter-spacing:.02em}
-.settings{grid-template-columns:repeat(3,minmax(0,1fr))}
-.stands span{font-size:14px}.stands{gap:5px}
-#casebar{padding:0}#casebar button{font-size:14px}
-.workbench h3{margin:12px 0 5px}
-#dialog.wide #body{padding:8px 14px 22px}
+/* 版心与边款 */
+:root{--paper:#f6f2e8;--ink:#282923;--dim:#635f54;--line:#50443346;--red:#963d2c}
+body.night{--paper:#242620;--ink:#eee8db;--dim:#c1bcaf;--line:#e0d6bf48;--red:#ed9982;background:#242620}
+body.night aside,.night .tools,.night #tip{background:#252720;color:var(--ink);box-shadow:none}
+body.night header,body.night footer{text-shadow:none}
+.night #chart text,#chart text{stroke:var(--paper)}
+body #tip{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none;font-size:14px;letter-spacing:.04em;padding:6px 11px}
+.ringing #atlas,.ringing.night #atlas{--name:var(--ink);--rule:var(--line);--accent:var(--red);--wash:var(--paper)}
+.ringing #atlas{grid-template-columns:minmax(0,1fr) clamp(378px,32.3vw,590px)}
+#atlas #disc{position:absolute}
+#inscription{position:absolute;top:6%;left:4%;display:flex;align-items:flex-start;pointer-events:none;color:var(--ink)}
+#inscription>div{font:15px/1.25 var(--font);letter-spacing:.24em;writing-mode:vertical-rl;padding-top:6px;white-space:nowrap}
+#inscription span{background:#a13a26;color:#fbf5e9;display:inline-block;border:1px solid #f8e9d0;outline:1px solid #a13a26;padding:4px 0 2px;letter-spacing:.08em;font-size:14px;transform:rotate(-4deg);margin-top:13px}
+#frontispiece{width:clamp(37px,3.85vw,72px);margin-left:.45vw}
+#atlas .rim{gap:0;top:auto;bottom:1.6vh;z-index:1;line-height:1.5;color:var(--ink);background:linear-gradient(90deg,transparent,var(--wash) 9%,var(--wash) 92%,transparent)}
+#atlas .rim.top{left:2.6vw;top:auto;padding:0 7px}
+#atlas .rim.bottom{left:auto;right:2.5vw}
+#atlas .rim button{color:var(--ink);font-size:14px;padding:7px 10px;text-shadow:none;min-height:34px}
+#atlas .rim button:hover{color:var(--red)}
+#atlas .rim button[hidden]{display:none}
+#rscale{font-size:12px;font-variant-numeric:tabular-nums}
+#rless,#rmore{font-size:17px!important}
+#firmament #viewNote{bottom:62px;right:3vw}
+#atlas.quiet{grid-template-columns:100%;grid-template-rows:100%}
+#atlas.quiet #codex{display:none}
+#atlas.quiet .rim{opacity:.58;transition:opacity .4s}
+#atlas.quiet .rim:hover,#atlas.quiet .rim:focus-within{opacity:1}
+#atlas #orbitCursor{box-shadow:none;border:1px dashed var(--red)}
+#atlas #codex{background:none;border:none;padding:0 clamp(25px,3.4vw,66px) 0 clamp(19px,2.4vw,47px);margin:5.3vh 0 2.5vh}
+#codex:after{display:none}
+#codex:before{border:0;left:0;top:-2%;height:106%;width:1px;border-radius:0;box-shadow:none;background:linear-gradient(transparent,var(--rule) 16%,var(--rule) 82%,transparent)}
+#atlas #mast{position:absolute;right:clamp(25px,3.4vw,66px);top:0;z-index:2;border:0;padding:0}
+#mast strong{display:none}
+#mast button{font-size:14px;padding:9px 0;letter-spacing:.1em}
+#atlas #casebar{padding:0 18% 14px 0;border:0;position:relative;flex:none}
+#casebar button{font-size:15px;padding:8px 0;letter-spacing:.12em;color:var(--ink)}
+#casebar button:first-child{color:var(--red);font-weight:600;letter-spacing:.08em}
+#casebar button:first-child:before{content:"";display:inline-block;width:.53em;height:.53em;background:currentColor;transform:rotate(45deg);vertical-align:2px;margin:0 .65em 0 .2em}
+#casebar:after,#rnav:before{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--dim),var(--rule));opacity:.6}
+#rnav{border:0;position:relative;padding-top:12px}
+#rnav:before{top:0}
+#rnav button{letter-spacing:.12em}
+#reading{padding-top:clamp(14px,2.5vh,28px);padding-bottom:26px}
+#reading .nineSteps{margin:0 0 clamp(16px,3.2vh,45px)}
+#reading .nineSteps:before{display:none}
+#reading .nineSteps button{text-shadow:none;box-shadow:none;background:none;color:var(--dim);font-size:14px;border:0;position:relative;letter-spacing:0}
+#reading .nineSteps button:hover{color:var(--red)}
+#reading .nineSteps button:not(:last-child):after{content:"";position:absolute;right:-.5vw;top:49%;height:2px;width:2px;border-radius:50%;background:var(--rule)}
+#reading .nineSteps button.present{background:#983a2a;color:#fff6e5;border-radius:16% 9% 13% 10%;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px #983a2a,inset 0 0 0 3px #fff0d298}
+#reading .name{margin:14px 0 15px;align-items:baseline}
+#reading h2{font-size:clamp(30px,2.6vw,48px);letter-spacing:.28em}
+#reading .rubric,#reading .lineage{font-size:14px;color:var(--dim);letter-spacing:.1em}
+#reading .verse{line-height:1.95;letter-spacing:.058em;margin:11px 0 12px;font-size:clamp(16px,1.21vw,20px);text-align:justify}
+#reading .sash{border:none;justify-content:flex-start;margin:0 0 12px}
+#reading .sash button{font-size:14px;color:var(--red);padding:5px 0;letter-spacing:.05em;margin-right:1.1em}
+#reading .sash button:last-child{margin-right:0}
+#reading .sash .deepRead:after{content:"查卷";margin-left:.15em}
+#dialog .caseTitle h3 small{font-weight:400;font-size:15px;color:var(--dim);margin-right:1.5em;letter-spacing:.15em}
+@media(max-width:710px){#dialog .caseTitle h3 small{font-size:13px;margin-right:.45em}#dialog .caseTitle h3{font-size:17px;letter-spacing:.09em}}
+@media(max-width:370px){#reading .sash .deepRead:after{content:none}}
+#reading .sash button:hover,.krow button:hover,.sub button:hover{text-decoration:underline;text-underline-offset:4px}
+#reading .offer{justify-content:flex-start;margin:17px 0 19px}
+#reading .act{background:var(--ink);color:var(--paper);font-size:16px;letter-spacing:.14em;border:0;min-height:41px;padding:10px 18px;clip-path:polygon(1% 3%,39% 1%,93% 2%,99% 0,100% 87%,98% 99%,83% 97%,57% 100%,1% 98%,0 81%,1% 58%,0 17%);transition:background .3s}
+#reading .act:hover{color:#fff9ed;background:#963d2c}
+#reading .offer .minor{min-width:0;margin-left:1.4em;color:var(--dim);font-size:15px;letter-spacing:.11em}
+#reading .kin{margin:14px 0 22px}
+#reading .kin[data-outer]{display:flex;justify-content:space-between;flex-wrap:wrap}
+#reading .kin[data-outer] .krow{display:flex;flex-direction:column;gap:1px;min-width:22%}
+#reading .kin[data-outer] button{padding:5px 0}
+#reading .kin[data-outer] .krow small{min-width:0}
+.krow small{font-size:13px;letter-spacing:.2em}
+.krow button{letter-spacing:.1em}
+#reading .fine{border:0;position:relative;padding-top:16px}
+#reading .fine:before{content:'';position:absolute;width:100%;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--rule),var(--rule) 66%,transparent)}
+#reading .emblem{max-width:345px;margin:6px auto 12px}
+#reading .fine .switch.chosen{border:0}
+#atlas #glints b:before,#atlas .succession:before{background:var(--red);box-shadow:none;width:3px;height:3px}
+#glints b{animation:bridgeLight 10s linear infinite}
+#glints .pulseOfInk{border-color:var(--red);background:radial-gradient(closest-side,transparent 55%,#a738200a 70%,#a7382028 92%,transparent 100%);animation-duration:1.55s}
+@media(min-width:821px) and (max-height:810px){
+ #atlas #codex{margin:3.4vh 0 2vh}#atlas #casebar{padding-bottom:9px}#reading{padding-top:11px}
+ #reading .nineSteps{margin-bottom:15px}#reading .name{margin:8px 0}#reading .offer,#reading .kin{margin:12px 0}
+ #reading .verse{margin:7px 0;font-size:16px;line-height:1.86}#reading .sash{margin:5px 0}
+ #reading .fine{margin-top:10px;padding-top:10px}#reading .emblem{max-width:285px}
 }
-@media(prefers-reduced-motion:reduce){.wood canvas,.stands .laid{animation:none}}
-
-#dialog[open]{position:fixed;top:50%!important;bottom:auto;left:50%;right:auto;margin:0;transform:translate(-50%,-50%);animation:unfold .25s ease-out}
-@keyframes unfold{from{opacity:0;transform:translate(-50%,-48%)}}
-#dialog #body{min-height:0}
-#dialog .workbench .shelf{padding-bottom:12px}
-.pulseOfInk{position:absolute;border:1px solid var(--accent);border-radius:100%;transform:translate(-50%,-50%);animation:ripple .96s ease-out both}
-@keyframes ripple{from{opacity:.7;transform:translate(-50%,-50%) scale(.12)}to{opacity:0;transform:translate(-50%,-50%) scale(1.85)}}
-.succession{position:absolute;width:100%;height:100%;animation:slipLight 5s linear infinite}
-.succession:before{content:'';position:absolute;background:var(--accent);width:4px;height:4px;border-radius:50%;box-shadow:0 0 6px var(--accent)}
-@keyframes slipLight{0%{opacity:0}8%{opacity:1}50%{transform:translate(var(--mx),var(--my))}88%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
-#land{transition:transform .7s ease-out}
-@media(prefers-reduced-motion:no-preference){.ringing:not(.noanim) #land{transform:scale(1.037) translate(var(--shoreX,0),var(--shoreY,0))}}
-#viewNote{position:absolute;bottom:1.3vw;right:2vw;color:var(--accent);background:var(--wash);padding:7px 12px;font-size:14px;pointer-events:none}
-@media(max-width:410px){#reading .sash button{font-size:13px}#casebar button{padding:6px 3px}}
-@media(min-width:711px){.workbench>div:first-child{position:sticky;top:0;align-self:start}}
-
+@media(max-width:1100px){#inscription{left:2.6%}#frontispiece{width:32px}#inscription>div{font-size:12px}#inscription span{font-size:11px}
+ #atlas .rim button{padding:6px 7px;font-size:13px}#atlas .rim.top{left:1vw}#atlas .rim.bottom{right:1vw}}
+@media(max-width:820px) and (orientation:portrait),(max-width:620px){
+ .ringing #atlas:not(.quiet){grid-template-columns:100%;grid-template-rows:min(49vh,108vw) minmax(0,1fr);grid-template-rows:min(49dvh,108vw) minmax(0,1fr)}
+ .ringing #atlas.focusRead:not(.quiet){grid-template-rows:0 1fr}
+ #atlas #codex{margin:0 5vw;padding:0;border:none;position:relative}
+ #atlas #codex:before{display:none}
+ #atlas #mast{position:static;display:flex;padding:6px 0;border-bottom:1px solid var(--rule)}
+ #mast strong{display:block;margin-left:0;letter-spacing:.18em;font-size:19px}
+ #mast button{padding:4px 0;font-size:13px}
+ #atlas #casebar{padding:2px 0;border-bottom:0}
+ #casebar:after{display:none}
+ #casebar button{font-size:14px;padding:6px 0}
+ #rnav{padding-top:4px}#rnav button{font-size:13px;letter-spacing:.03em}
+ #reading{padding-top:3px}
+ #reading .nineSteps{margin-bottom:7px}
+ #reading .nineSteps button{min-width:25px}
+ #reading .name{margin:4px 0}
+ #reading h2{font-size:25px}
+ #reading .rubric,#reading .lineage{font-size:13px}
+ #reading .verse{line-height:1.65;margin:6px 0 8px;font-size:16px}
+ #reading .sash{margin:0}
+ #reading .offer{margin:8px 0}
+ #reading .act{font-size:15px;padding:7px 12px;min-height:35px}
+ #reading .offer .minor{margin-left:1em;font-size:14px}
+ #inscription{left:3%;top:4%}#inscription>div{display:none}#frontispiece{width:19px}
+ #atlas .rim,#atlas .rim.top,#atlas .rim.bottom{flex-direction:row;bottom:0;top:auto;height:36px;font-size:12px}
+ #atlas .rim.top{left:2.5%;padding:0}
+ #atlas .rim.bottom{right:2.5%;left:auto}
+ #atlas .rim button{font-size:12px;padding:5px 6px;letter-spacing:0}
+ #rscale{min-width:29px}
+ #atlas.quiet #inscription{top:5%}#atlas.quiet #frontispiece{width:33px}#atlas.quiet #inscription>div{display:block}
+ #atlas #viewNote{bottom:40px}
+}
+@media(max-width:390px){
+ #atlas .rim button{padding:4px}#atlas.quiet .rim button{padding:3px}
+}
+@media(max-height:530px) and (min-width:621px){
+ #atlas:not(.quiet){grid-template-columns:minmax(0,1fr) 315px}
+ #atlas #codex{padding:0 12px;margin:5px 0}#atlas #mast{right:12px}
+ #rnav button{font-size:12px}
+ #atlas .rim button{font-size:12px;padding:4px}
+ #rscale{min-width:24px}
+ #reading .offer .minor{margin-left:1em}
+ #frontispiece{width:21px}#inscription>div{display:none}
+}
 
 /* @end */</style></head>
-<body class="ringing night"><canvas id="land"></canvas><canvas id="paper"></canvas>
+<body class="ringing"><canvas id="land"></canvas><canvas id="paper"></canvas>
 <header><button id="brand" title="回到全图"><span class="seal">遺一</span><span><b>大衍遗一</b><small>樊桥记 · 求道星图</small></span></button><nav id="nav"></nav></header>
 <main id="map" aria-label="求道全图"><svg id="chart" role="group" aria-label="点选四段修持、四组星图和六种归处"></svg></main>
 <aside id="slip" hidden><div class="bar"><span id="category"></span><button id="close">合卷　×</button></div><div id="leaf"></div></aside>
 <footer><div class="row"><button id="start">从筑基入门</button><button id="legend">图例</button><button id="tone">昼卷</button><button id="motion">动效开</button></div><small>悬星见脉　·　放大读名　·　再近见遗文</small><div class="tools"><button id="minus" aria-label="缩小">−</button><output id="scale">100%</output><button id="plus" aria-label="放大">＋</button><button id="reset">全图</button></div></footer>
 <section id="atlas" aria-label="樊桥九重星图">
  <div id="firmament">
+  <div id="inscription" aria-label="大衍遗一，樊桥九重星图"><div>樊橋九重星圖<span>遺一</span></div><canvas id="frontispiece" role="img" aria-label="大衍遗一"></canvas></div>
   <div id="disc"><canvas id="sky" tabindex="0" aria-label="星盘，方向键选星，Home 回樊桥，按加减键缩放。也可用星簿选星。"></canvas><div id="glints" aria-hidden="true"></div><span id="orbitCursor" hidden></span></div>
-  <div class="rim top"><button id="rhome">樊桥</button><button id="rtone">昼卷</button><button id="rmotion">停光</button></div>
+  <div class="rim top"><button id="rhome" title="回到桥心">樊桥</button><button id="rtone">夜图</button><button id="rmotion">静观</button><button id="rquiet" title="收起题跋，展开星图" aria-pressed="false">收跋</button><button id="rletters" hidden>藏名</button><button id="rprint" title="保存 3200 × 2400 PNG 画卷">存图</button></div>
   <output id="viewNote" hidden></output><div class="rim bottom"><button id="rless" aria-label="缩小">−</button><output id="rscale">100%</output><button id="rmore" aria-label="放大">＋</button><button id="rfit">全图</button></div>
  </div>
  <div id="codex">
-  <div id="mast"><span class="seal">遺一</span><strong>大衍遗一</strong><button id="expand">展卷</button><button id="rhelp">樊桥 · 九重</button></div>
+  <div id="mast"><strong>大衍遗一</strong><button id="expand">展卷</button><button id="rhelp" title="图说与操作">图说</button></div>
   <div id="casebar"><button id="rdesk">五案 · 行仪</button><button id="rlens">观象</button><button id="rcompare">并读</button><button id="rback">回望</button></div>
   <div id="reading" aria-label="星群细读"></div>
   <div id="rnav"><button id="rbook">星簿</button><button id="rlog">行记</button><button id="rcourt">神谱</button><button id="rarchive">八卷</button><button id="rsource">典源</button><button id="rsearch">搜索</button><button id="rold">旧卷</button></div>
@@ -578,88 +779,139 @@ function index(tab=6){
 
 /* @end */
 /* @module land.js */
-// 山与天河铺在同一张纸上。固定种子，开合卷时山势不变。
+// 纸、远岫、近岸。山势与纸帘纹由固定种子确定，屏幕移动只改变望见它们的位置。
 function rand(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
-let night=true;
-try{night=localStorage.getItem('fanqiao-sky')!=='paper'}catch{}
-function landscape(){
- const w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio),r=rand(191);
- const c=$('land'),p=$('paper');c.width=Math.round(w*d);c.height=Math.round(h*d);
- const a=c.getContext('2d');a.scale(d,d);
- let field=Array.from({length:65536},()=>r()-.5);
+let night=false;
+try{night=localStorage.getItem('fanqiao-sky')==='night'}catch{}
+function landscape(render=null){
+ const w=render?1600:innerWidth,h=render?1200:innerHeight,d=render?2:Math.min(2,devicePixelRatio),a=render?render.out:$('land'),paper=render?render.fiber:$('paper');
+ const g=a.getContext('2d'),pc=paper.getContext('2d');
+ const base=night?'#242620':'#f6f2e8',ink=night?'#f2e8d0':'#292b25',verm=night?'#c87253':'#a03524';
+ a.width=Math.round(w*d);a.height=Math.round(h*d);g.scale(d,d);g.fillStyle=base;g.fillRect(0,0,w,h);
+ const r=rand(781),f=Float32Array.from({length:16384},()=>r()-.5);
  function noise(x,y=0){
-  let u=Math.floor(x),v=Math.floor(y),i=(u+256*v)&65535;
-  let s=x-u,t=y-v;s=s*s*(3-2*s);t=t*t*(3-2*t);
-  return (field[i]*(1-s)+s*field[(i+1)&65535])*(1-t)+t*(field[(i+256)&65535]*(1-s)+s*field[(i+257)&65535])
+  const u=Math.floor(x),v=Math.floor(y),i=(u+128*v)&16383;
+  let s=x-u,t=y-v;s*=s*(3-2*s);t*=t*(3-2*t);
+  return (f[i]*(1-s)+s*f[(i+1)&16383])*(1-t)+t*(f[(i+128)&16383]*(1-s)+s*f[(i+129)&16383])
  }
- // 湿墨与留白。先用低分辨率色层染出从右上斜贯左下的银河。
- const U=Math.min(680,Math.ceil(w/2)),V=Math.min(440,Math.ceil(h/2));
- p.width=U;p.height=V;
- let pc=p.getContext('2d'),im=pc.createImageData(U,V),data=im.data;
- for(let j=0;j<V;j++)for(let i=0;i<U;i++){
-  const x=i/U,y=j/V;let f=0;
-  for(let k=0;k<7;k++){const l=2**k;f+=noise(110+x*l*5,12+y*l*3)*.59**k}
-  const diag=y+.78*x-.87+.14*f+.043*Math.sin(x*9);
-  const milk=Math.exp(-diag*diag*39),ring=1-1.5*((x-.52)**2+(y-.52)**2);
-  const q=milk*(.46+.85*f)+.58*ring+.29*f+.46*y*y;
-  const k=4*(i+j*U);
-  if(night){
-   data[k]=6+q*14+11*milk+13*y*y;
-   data[k+1]=15+q*26+9*milk+12*y*y;
-   data[k+2]=20+q*28+5*milk+10*y*y
-  }else{
-   data[k]=248-17*q;data[k+1]=245-14*q;data[k+2]=233-10*q
+ // 宣纸的浅色云斑以低分辨率绘入底纸，最上层再压帘纹与散纤维。
+ const W=paper.width=Math.max(1,Math.ceil(w/8)),H=paper.height=Math.max(1,Math.ceil(h/8)),wash=pc.createImageData(W,H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const j=(x+y*W)*4,bleed=.51+noise(x/24,y/26)+.41*noise(x/4,y/7)+.17*noise(x/2,y);
+  wash.data[j]=night?195:129;wash.data[j+1]=night?188:99;wash.data[j+2]=night?149:55;wash.data[j+3]=bleed*(night?9:8)
+ }
+ pc.putImageData(wash,0,0);g.drawImage(paper,0,0,w,h);
+ const small=w<=620||w<=820&&h>w;
+ const width=render?w:Math.min(w,$('firmament').clientWidth||w);
+ const height=render?h:Math.min(h,$('firmament').clientHeight||(small?Math.min(h*.49,w*1.02):h));
+ const unit=Math.min(width,height)/850;
+ const tone=night?.78:1;
+ // 使山的上缘出没在雾中，山腰留出水口。整座山的主峰避开盘面。
+ function range(side,extent,amp,bottom,shade,phase){
+  const len=extent*width,high=amp*height,water=height*bottom;
+  const step=Math.max(.5,len/700);
+  const ridge=x=>{
+   const u=x/len;
+   let n=0;
+   for(let j=1,s=.45;j<=128;j*=2,s*=.63)n+=s*noise(phase+u*4.8*j,j);
+   const veil=side&&w>width?Math.min(1,(x+3)/(.096*width))**.75:1;
+   return water-high*veil*Math.max(.001,(1-u)**1.7*(.97+n)+.20*Math.exp(-85*(u-.29)**2)+n*.46*(1-u));
+  };
+  g.save();if(side){g.translate(width,0);g.scale(-1,1)}
+  g.beginPath();g.moveTo(-2,water);for(let x=0;x<len;x+=step)g.lineTo(x,ridge(x));g.lineTo(len,water);g.closePath();
+  const grad=g.createLinearGradient(0,water-high,0,water);
+  for(const [t,v] of [[0,.93],[.29,.87],[.72,.44],[.88,.11],[1,0]])grad.addColorStop(t,ink+Math.round(255*v*shade*tone).toString(16).padStart(2,'0'));
+  g.fillStyle=grad;g.fill();g.clip();
+  // 短皴以峰背为起点，笔锋微偏，扔开近水的空白。
+  const k=rand(phase*467);g.lineCap='round';
+  for(let i=0;i<len*3;i++){
+   const x=k()*len,y=ridge(x),length=(water-y)*(.08+k()*.7);
+   g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x-length*.09,y+length*.5,x+length*(.14+noise(x/18)*.31),y+length);
+   g.globalAlpha=tone*shade*(.07+k()*.19)*(1-x/len);g.strokeStyle=k()<.56?base:ink;
+   g.lineWidth=.22+k()**3*2.7;g.stroke()
   }
-  data[k+3]=255
+  g.restore()
  }
- pc.putImageData(im,0,0);if(a.drawImage)a.drawImage(p,0,0,w,h);
- // 天幕上的微光不参与拾取。小星以不同密度沿天河散布。
- for(let i=0;i<Math.min(18000,w*h/86);i++){
-  let x=r(),y=i%2?r():.87-.78*x+(r()+r()+r()-1.5)*.17-.043*Math.sin(x*9);
-  if(y<0||y>1)continue;
-  const s=r()**5;
-  a.fillStyle=night?'rgba(232,225,191,'+(.09+r()*.48)+')':'rgba(39,60,58,'+(.06+r()*.31)+')';
-  let radius=.26+s*.85;a.fillRect(x*w,y*h,radius,radius)
+ range(false,.48,.21,.789,.114,11);
+ range(false,.413,.234,.832,.153,19);
+ range(true,.37,.18,.84,.118,41);
+ range(true,.26,.153,.867,.151,82);
+ range(false,.34,.162,.864,.235,12);
+ range(false,.21,.12,.88,.31,112);
+ // 枯笔，横皴，长短各异。
+ const brush=rand(167);
+ function line(x,y,u,v,size,alpha,c=ink){
+  g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=size;g.globalAlpha=alpha*tone;g.stroke()
  }
- for(let j=0;j<7;j++){
-  const off=17*j+30,top=.735+j*.048;
-  function ridge(x){
-   let u=x/w,edge=Math.pow(Math.abs(u-.5)*2,2.6),f=0;
-   for(let k=0;k<9;k++)f+=noise(off+u*8*2**k)*.64**k;
-   return h*(top+.081-edge*(.27+.074*Math.sin(j*2))+(edge+.19)*.21*f)
+ g.save();g.lineCap='round';
+ for(let j=0;j<137;j++){
+  const y=(.854+brush()*.096)*height,x=(j%2?brush()**2*.37:.94-brush()*.27)*width;
+  line(x,y,x+brush()*width*.059,y+brush()-.5,.22+brush()*.72,.05+brush()*.17)
+ }
+ // 一株斜松。枝梢聚成伞，树干取折势，飞白留在朝水一侧。
+ function pine(x,y,size){
+  g.save();g.translate(x,y);g.scale(size,size);
+  function twig(u,v,dx,dy,b,depth){
+   const xx=u+dx,yy=v+dy,k=brush()-.5;
+   const mx=u+dx*.54+dy*k*.42,my=v+dy*.48-dx*k*.34;
+   line(u,v,mx,my,b,.84);line(mx,my,xx,yy,b*.75,.8);
+   if(b>3)line(u+b*.31,v,mx+b*.25,my,.48,.62,base);
+   if(depth>0){
+    const flip=brush()<.53?1:-1;
+    twig(xx,yy,dx*.72+flip*dy*.37,dy*.74-dx*flip*.18,b*.62,depth-1);
+    twig(mx,my,dx*.54-flip*dy*.58,dy*.48+dx*flip*.33,b*.46,depth-1);
+    return
+   }
+   for(let i=0;i<28;i++){
+    const t=(brush()-.5)*19,tip=brush()*3.1;
+    line(xx+t,yy+brush()*1.8,xx+t*1.52,yy-tip-2.9+Math.abs(t)*.37,.34+brush()*.95,.35+.43*brush())
+   }
   }
-  a.beginPath();a.moveTo(-3,h);
-  for(let x=-3;x<=w+3;x+=.62)a.lineTo(x,ridge(x));
-  a.lineTo(w+3,h);a.closePath();
-  let g=a.createLinearGradient(0,(top-.21)*h,0,(top+.125)*h);
-  if(night){
-   g.addColorStop(0,'rgba(3,13,18,'+(.43+j*.085)+')');g.addColorStop(.54,'rgba(7,20,26,'+(.45+j*.079)+')');g.addColorStop(1,'rgba(24,45,50,.04)')
-  }else{
-   g.addColorStop(0,'rgba(35,58,54,'+(.1+j*.063)+')');g.addColorStop(.6,'rgba(77,96,85,'+(.06+j*.036)+')');g.addColorStop(1,'rgba(248,245,232,.05)')
-  }
-  a.fillStyle=g;a.fill();a.save();a.clip();
-  for(let i=0;i<w*1.45;i++){
-   let x=w*r(),y=ridge(x)+r()**3*h*.19;
-   a.strokeStyle='rgba(149,158,140,'+(r()*.08)+')';a.lineWidth=r()*1.6;a.beginPath();a.moveTo(x,y);a.lineTo(x-r()*7,y+r()*20);a.stroke()
-  }
-  a.restore()
+  twig(0,0,-6,-46,5,3);twig(-3,-29,27,-9,2.4,2);twig(-2,-46,-19,-7,2.1,2);
+  g.restore()
  }
- // 近水，横舟，灯影。
- for(let i=0;i<530;i++){
-  let x=w*r(),y=h*(.9+.1*r());a.fillStyle='rgba(236,220,188,'+r()*(night?.089:.43)+')';a.fillRect(x,y,r()*w*.07,.2+r()*.82)
+ g.save();g.translate(0,height*.901);g.scale(unit*(width>1.13*height?1:.88),unit);
+ for(let j=0;j<4;j++){
+  const max=115+j*12;
+  g.globalAlpha=(.27+j*.12)*tone;g.fillStyle=ink;g.beginPath();g.moveTo(-2,0);
+  for(let x=0;x<max;x++)g.lineTo(x,-(max-x)*(.17+.13*noise(x/22,j)+.061*noise(x/5,j)+.03*noise(x,j))*(1-j*.19));
+  g.lineTo(max,0);g.fill()
  }
- a.save();a.translate(.48*w,.945*h);const size=Math.min(w/1150,h/760);
- a.scale(size,size);a.fillStyle=night?'#081316':'#27392f';a.beginPath();a.moveTo(-32,-5);a.quadraticCurveTo(0,1,35,-4);a.lineTo(23,1);a.lineTo(-24,1);a.fill();
- a.lineWidth=1.1;a.strokeStyle=a.fillStyle;a.beginPath();a.moveTo(-39,4);a.lineTo(-6,-18);a.stroke();
- a.fillRect(-12,-14,4,12);a.beginPath();a.arc(-10,-16,2.7,0,Math.PI*2);a.fill();a.fillRect(-15,-17,10,1);
- a.fillRect(18,-15,1,14);a.fillRect(11,-15,8,1);
- a.shadowColor='#ffb25e';a.shadowBlur=8;a.fillStyle=night?'#ffc687':'#b53823';a.fillRect(11,-13,3,5);
- for(let i=0;i<20;i++){a.globalAlpha=r()*.63;a.fillRect(7+r()*10,2+r()*12,r()*6,.7)}
- a.restore();
- p.width=w;p.height=h;let fibers=pc.createImageData(w,h);
- for(let i=0;i<fibers.data.length;i+=4){let t=r()*255;fibers.data[i]=t;fibers.data[i+1]=t;fibers.data[i+2]=t;fibers.data[i+3]=255}
- pc.putImageData(fibers,0,0);
- document.body.classList.toggle('night',night);
+ for(let j=0;j<130;j++){
+  const x=brush()*150,y=brush()**2*5;
+  line(x,y,x+brush()*31,y+.3,.32+brush()*.56,.11+brush()*.29);
+  if(x<108)line(x,-(117-x)*.12,x+brush()*10,-(117-x)*.19-brush()*9,.65,brush()*.66)
+ }
+ pine(14,-15,width>1.13*height?1.5:1.24);pine(49,-13,.91);pine(86,-8,.54);
+ g.restore();
+ // 水中蓑笠。唯一一笔朱砂是舱外的灯，倒影断为三段。
+ g.save();g.translate(width*(small?.877:.827),height*(small?.87:.916));g.scale(unit,unit);
+ g.globalAlpha=.94*tone;g.fillStyle=ink;
+ g.beginPath();g.moveTo(-33,-5);g.quadraticCurveTo(-2,.7,31,-4);g.lineTo(23,1);g.quadraticCurveTo(-5,2,-23,1);g.fill();
+ g.beginPath();g.moveTo(-4,-2);g.quadraticCurveTo(-2,-16,13,-12);g.quadraticCurveTo(19,-10,20,-2);g.fill();
+ for(let i=0;i<6;i++)line(1+i*3,-3,3+i*2.55,-10-brush(),.55,.48,base);
+ line(-14,-12,-16,-4,3.5,.93);line(-13,-11,-7,-6,1.15,.89);line(-14,-12,-18,-4,2.1,.92);
+ line(-17,-14,-10,-14,1.4,.96);line(-15,-15,-13,-16,1.7,.9);
+ line(-39,4,-5,-8,.89,.93);line(24,-4,24,-18,.85,.84);line(19,-18,25,-18,.81,.82);
+ line(20,-16,20,-12,2.8,1,verm);
+ for(let i=0;i<44;i++){const x=brush()*63-30,y=1+brush()**1.7*10;line(x,y,x+brush()*13,y+.35,.46+brush()*.41,brush()*.31)}
+ for(let i=0;i<3;i++)line(17+brush()*3,3+i*2,21+brush()*2,3+i*2,.8,.68-i*.16,verm);
+ g.restore();g.restore();
+ // 纸纹独立于卷面缩放，限制纹理预算，避免大屏反复分配巨幅位图。
+ const grain=rand(183),pw=paper.width=Math.min(1920,w),ph=paper.height=Math.min(1220,h),sheet=pc.createImageData(pw,ph),pixels=sheet.data;
+ for(let j=0;j<ph;j++){
+  const bias=grain()*17+(j%4===0?-24:0);
+  for(let i=0,k=4*j*pw;i<pw;i++,k+=4){
+   const q=122+grain()*119+bias;
+   pixels[k]=pixels[k+1]=pixels[k+2]=q;pixels[k+3]=255
+  }
+ }
+ pc.putImageData(sheet,0,0);pc.strokeStyle='#5a493a';
+ for(let i=0;i<pw*ph/410;i++){
+  const x=grain()*pw,y=grain()*ph;
+  pc.lineWidth=.28+grain()*.87;pc.globalAlpha=.27+grain()*.6;pc.beginPath();pc.moveTo(x,y);pc.quadraticCurveTo(x+grain()*7,y+grain()*5,x+grain()*16-6,y+grain()*16-8);pc.stroke()
+ }
+ if(render)return;document.body.classList.toggle('night',night);
  $('tone').textContent=night?'昼卷':'夜图';
 }
 
@@ -669,8 +921,8 @@ const svg=$('chart'),map=$('map'),tau=Math.PI*2;
 let placedAt="",smallStars=[];
 let zoom=1,pan=[0,0],pos={},anim=true,orbs=new Map(),skyEdges=[],labelBoxes=[];
 const palette=()=>night?
- {star:'#e6efea',gold:'#efca89',line:'#a7c9cd',arc:'#a9bebe',type:'#f7e5bf',back:'#11242d',bright:'#fff5da',red:'#ff8e67'}:
- {star:'#293d41',gold:'#885524',line:'#365657',arc:'#3d5854',type:'#403a2b',back:'#f1eee1',bright:'#8b3626',red:'#ae4025'};
+ {star:'#ece7da',gold:'#d78c78',line:'#b7b1a5',arc:'#c3bfb2',type:'#f3ead7',back:'#242620',bright:'#edc8ad',red:'#e7947d'}:
+ {star:'#23231e',gold:'#963d2c',line:'#48483f',arc:'#625e52',type:'#282923',back:'#f6f2e8',bright:'#973422',red:'#963d2c'};
 const pair=(g,i)=>prefixes[g]+i;
 function positions(w,h){
  // 斗柄引入十二辰。九宫从斗魁下方斜出，十魔的上瓣探入辰轨。
@@ -879,17 +1131,15 @@ function draw(intro=false){
   let radius=(major?5.45:exit?3.99:2.72+(i%3)*.27)*s;
   let col=active||done?tone.red:major||exit?tone.gold:tone.star;
   let length=(major?17:exit?10:6.2)*s;
-  const glow=night?dot(x,y,length*1.84,'url(#'+(active||done?'cinnabar':major||exit?'amber':'pearl')+')',major?.86:.61):'';
-  let shape=glow;
+  let shape='';
   if(major||exit||active){
-   shape+=path('M'+point(x-length*1.33,y)+' h'+length*2.66+' M'+point(x,y-length*1.33)+' v'+length*2.66,col,.77,.71*s);
    shape+=dot(x,y,length*.665,'none',.88,col,.86);
    if(active)shape+=dot(x,y,length,'none',.78,col,.93,'class="pulse"')
   }
   if(g===3)shape+=path('M'+point(x,y-length*1.12)+' L'+point(x+length*1.12,y)+' L'+point(x,y+length*1.12)+' L'+point(x-length*1.12,y)+'Z',col,.71,.67);
   if(g===1||g===4&&i%2===0)shape+=dot(x,y,radius*1.86,'none',.69,col,.76);
   shape+=dot(x,y,radius,col,1,tone.back,.7);
-  if(major||exit)shape+=dot(x,y,radius*.55,night?'#fffced':tone.back);
+  if(major||exit)shape+=dot(x,y,radius*.55,tone.back);
   if(available(n)&&exit)shape+=dot(x,y,length*1.28,'none',.92,tone.red,1);
   let hit=Math.max(4.1,Math.min(major?21:14,...anchors.filter(a=>a[0]!==id).map(a=>Math.hypot(x-a[1][0],y-a[1][1])*.465)));
   stars+='<g class="point" tabindex="0" role="button" aria-label="'+n.name+'" data-key="'+id+'">'+shape+dot(x,y,hit,'none',1,col,1,'class="halo"')+dot(x,y,hit,'transparent')+'</g>'
@@ -897,8 +1147,7 @@ function draw(intro=false){
  for(let b of boxes.filter(b=>!b.id.startsWith('cap'))){
   interact+='<rect data-name="'+b.id+'" class="'+(b.level?'farName ':'')+'hitName" x="'+(b.x-b.bx)+'" y="'+(b.y-b.by)+'" width="'+(b.bx*2)+'" height="'+(b.by*2)+'" fill="transparent"/>'
  }
- const defs='<defs>'+[['cinnabar','#ff7846'],['amber','#ffd078'],['pearl','#c9e6ed']].map(([id,c])=>'<radialGradient id="'+id+'"><stop stop-color="'+c+'" stop-opacity=".91"/><stop offset=".33" stop-color="'+c+'" stop-opacity=".29"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>').join('')+'</defs>';
- svg.innerHTML=defs+'<g id="drawing"><g class="graticule">'+grid+'</g><g class="dust">'+dust+'</g><g class="relations">'+web+'</g><g class="library">'+ribbons+mss+'</g>'+titles+interact+stars+'<g id="guide" pointer-events="none"></g></g>';
+ svg.innerHTML='<g id="drawing"><g class="graticule">'+grid+'</g><g class="dust">'+dust+'</g><g class="relations">'+web+'</g><g class="library">'+ribbons+mss+'</g>'+titles+interact+stars+'<g id="guide" pointer-events="none"></g></g>';
  transform()
 }
 function transform(){
@@ -1124,7 +1373,7 @@ const branches=[
 /* @end */
 /* @module atlas-map.js */
 const PI=Math.PI,T=2*PI,unit=T/8;
-let ivory='#f5e7c9',gold='#e5bf80',bright='#ffda94',dim='#a5bbbb',ice='#d5e6df',red='#ff9873',blue='#87aab0',paper='#0f2229';
+let ivory='#282923',gold='#594e41',bright='#a4361c',dim='#6c695e',ice='#282923',red='#a4361c',blue='#746e61',paper='#f6f2e8';
 let zoom=1,pan=[0,0],hit=[],active='F4',hover='';
 const circle=(x,y,r,a)=>[x+Math.sin(a)*r,y-Math.cos(a)*r];
 const spot=(r,a)=>circle(530,530,r,a);
@@ -1140,23 +1389,51 @@ function label(g,t,x,y,f,c=ivory,where='center',weight=400,halo=0){
  if(halo){g.lineJoin='round';g.lineWidth=halo;g.strokeStyle=paper;g.strokeText(t,x,y)}
  g.fillText(t,x,y);g.restore()
 }
+// 笔画不是等粗直线。依两端坐标决定入笔的轻重，使平移与重画时纸上笔迹不闪。
 function line(g,a,b,c,l=1,o=1,dash=[]){
- g.save();g.strokeStyle=c;g.lineWidth=l;g.globalAlpha*=o;g.setLineDash(dash);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();g.restore()
+ const x=a[0],y=a[1],u=b[0],v=b[1],dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
+ if(len<.01)return;
+ g.save();g.globalAlpha*=o;g.beginPath();
+ if(dash.length||l<.72||len<3){
+  g.strokeStyle=c;g.lineWidth=l;g.setLineDash(dash);g.moveTo(x,y);g.lineTo(u,v);g.stroke()
+ }else{
+  const h=Math.sin(x*1.79+y*1.87+dx*.39),w=l*.58/len,nx=-dy*w,ny=dx*w,press=1.48+.15*h;
+  g.fillStyle=c;
+  g.moveTo(x-.24*nx,y-.24*ny);
+  g.quadraticCurveTo(x+.35*dx+nx*press,y+.35*dy+ny*press,u+.65*nx,v+.65*ny);
+  g.lineTo(u-.66*nx,v-.66*ny);
+  g.quadraticCurveTo(x+.59*dx-nx*(1.5-.47*h),y+.59*dy-ny*(1.5-.47*h),x-.24*nx,y-.24*ny);
+  g.fill()
+ }
+ g.restore()
 }
 function ring(g,x,y,r,c,l=1,o=1,fill=false){
  g.save();g.globalAlpha*=o;g.lineWidth=l;g.beginPath();g.arc(x,y,r,0,T);
  if(fill){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.stroke()}
  g.restore()
 }
+// 枯湿两道环笔。只在当前题眼或点选的字印落笔。
 function bloom(g,x,y,r,c,power=.6){
- let s=g.createRadialGradient(x,y,.1,x,y,r);s.addColorStop(0,c);s.addColorStop(.31,c+'65');s.addColorStop(1,c+'00');
- ring(g,x,y,r,s,1,power,true)
+ g.save();g.strokeStyle=c;g.lineCap='round';
+ for(let k=0;k<3;k++){
+  const a=.22+2.09*k;
+  g.beginPath();g.globalAlpha=power*(k===1?.68:1);g.lineWidth=r*(k===1?.046:.068);
+  g.ellipse(x+.017*r*k,y-.015*r*k,r*(1-.014*k),r*(1+.013*k),.2*k,a,a+1.94);g.stroke()
+ }
+ g.restore()
 }
 function star(g,x,y,r,c,where=false){
- if(r>3||zoom>1.7)bloom(g,x,y,r*4.5,c,.47);
- if(where){line(g,[x-r*3,y],[x+r*3,y],c,.9,.94);line(g,[x,y-r*3],[x,y+r*3],c,.9,.94)}
- ring(g,x,y,r+1.45,paper,1,1,true);ring(g,x,y,r,c,1,1,true);
- if(where)ring(g,x,y,r*.54,'#fff9e9',1,1,true)
+ const slant=Math.sin(x*1.29+y*.83),s=r*(1+slant*.054);
+ g.save();
+ if(where){
+  // 阴星留出纸白，与实心的阳星分读。
+  ring(g,x,y,s*1.15,paper,1,1,true);g.lineWidth=.39*s;g.strokeStyle=c;g.beginPath();
+  g.ellipse(x,y,s*.96,s*.91,slant,0,T);g.stroke()
+ }else{
+  g.beginPath();g.fillStyle=c;g.ellipse(x,y,s*1.04,s*.96,slant,0,T);g.fill();
+  if(r>3){g.globalAlpha*=.28;g.beginPath();g.ellipse(x+s*.08,y+s*.06,s*1.112,s*1.052,slant,0,T);g.fill()}
+ }
+ g.restore()
 }
 function diagram(i){
  let pts=[],paths=[],arcs=[],add=(x,y)=>pts.push([x,y]),rad=(n,r=1,a=0)=>Array.from({length:n},(_,k)=>circle(0,0,r,T*k/n+a));
@@ -1214,23 +1491,23 @@ function diagram(i){
  return {pts,paths,arcs}
 }
 function glyph(g,i,x,y,r,c,on=false,big=false,rot=0){
- const {pts,paths,arcs}=diagram(i),size=big?4.5:on?2.9:2.28;
+ const compact=!big&&g.canvas===sky&&sky.clientWidth<=520&&zoom<1.68;
+ const {pts,paths,arcs}=diagram(i),size=big?4.76:compact?4.1:on?3.45:3.04;
  const conv=([u,v])=>[x+(u*Math.cos(rot)-v*Math.sin(rot))*r,y+(v*Math.cos(rot)+u*Math.sin(rot))*r];
  const ps=pts.map(conv);
- if(on)bloom(g,x,y,r*1.45,c,.12);
- ring(g,x,y,r*.37,c,.84,.55);
+ const fine=big||zoom>=2.55;
  for(let [a,b,s,start,end] of arcs){
-  g.save();g.lineWidth=big?1.25:.8;g.globalAlpha*=.59;g.strokeStyle=c;g.beginPath();g.arc(x,y,r*s,start+rot,end+rot);g.stroke();g.restore()
+  g.save();g.lineWidth=big?1.25:1;g.globalAlpha*=fine?.54:.42;g.strokeStyle=c;g.beginPath();g.arc(x,y,r*s,start+rot,end+rot);g.stroke();g.restore()
  }
- for(let path of paths)for(let j=1;j<path.length;j++)line(g,ps[path[j-1]],ps[path[j]],c,big?1.9:on?1.65:1.17,on?.91:.78);
- if([3,5,7,9,14].includes(i))ps.forEach(a=>line(g,[x,y],a,c,1,.54));
- if(i===5)for(let [u,v] of ps){g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));g.strokeStyle=c;g.lineWidth=1.08;g.beginPath();g.ellipse(.52*r,0,.49*r,.19*r,0,0,T);g.stroke();g.restore()}
+ for(let path of paths)for(let j=1;j<path.length;j++)line(g,ps[path[j-1]],ps[path[j]],c,big?2:compact?3.1:on?2.45:fine?1.48:1.98,on?.97:.9);
+ if(fine&&[3,5,7,9,14].includes(i))ps.forEach(a=>line(g,[x,y],a,c,1,.54));
+ if(i===5&&fine)for(let [u,v] of ps){g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));g.strokeStyle=c;g.lineWidth=1.08;g.beginPath();g.ellipse(.52*r,0,.49*r,.19*r,0,0,T);g.stroke();g.restore()}
  if(i===1){
   let gap=conv([0,1]);ring(g,...gap,big?8:3.5,c,1,.92);
   if(big&&x!==115)label(g,'虚 席',x,y+r+22,15,red)
  }
- ps.forEach(([u,v],j)=>{star(g,u,v,size,c);});
- star(g,x,y,big?8:on?5.35:3.7,on?bright:c,true);return ps
+ ps.forEach(([u,v],j)=>{star(g,u,v,size,c,fine&&j===0)});
+ star(g,x,y,big?7.42:compact?5.36:i===29?3.63:on?4.8:4.23,on?bright:c,true);return ps
 }
 const sectors=['北斗','缺席','分流','三表','七元','五蕴','纸门','三忘'];
 
@@ -1497,37 +1774,69 @@ function segment(u,v){
  const at=t=>a.map((k,i)=>k+(b[i]-k)*t/d);
  return [at(sizeOf(u)+2),at(d-sizeOf(v)-2)]
 }
-function mapDraw(g){
+// 每重只留一道淡墨，星群两侧提笔，保留题字和行路的空隙。
+const inkBands=tiers.slice(1).map((row,i)=>{
+ const r=orbit[i+1],sorted=row.map(id=>[turn(angles[id],T),(sizeOf(id)+2.4)/r]).sort((a,b)=>a[0]-b[0]);
+ return sorted.map(([a,s],j)=>{
+  const [b,t]=sorted[(j+1)%sorted.length];
+  return [r,a+s,b-t+(j===sorted.length-1?T:0)]
+ })
+});
+function inkOutline(g){
+ g.save();g.strokeStyle=blue;
+ for(const [i,band] of inkBands.entries()){
+  const hot=i+1===rank[active];
+  g.beginPath();g.lineWidth=hot?1.22:1;g.globalAlpha=hot?.65:.42;
+  for(const [r,a,b] of band)if(b>a){g.moveTo(...spot(r,a));g.arc(530,530,r,a-PI/2,b-PI/2)}
+  g.stroke()
+ }
+ g.restore()
+}
+// 卷心钤朱文小印。四边各自略有缺口，中心取一横书出遗一。
+function inkSeal(g){
+ g.save();g.translate(530,530);g.rotate(-.09);
+ g.beginPath();g.moveTo(-13,-13.5);
+ g.lineTo(12,-13);g.lineTo(14,-11);g.lineTo(13,12.8);g.lineTo(-12.7,13);
+ g.lineTo(-14,-9);g.closePath();g.fillStyle=red;g.fill();
+ g.lineWidth=1.08;g.globalAlpha=.84;g.strokeStyle=red;g.strokeRect(-15,-15,30,30);
+ g.fillStyle=paper;
+ for(let k=0;k<120;k++){
+  const a=13.4*Math.sin(k*5.23),b=12.98*Math.cos(k*3.26);
+  g.globalAlpha=.15+.5*Math.abs(Math.sin(k*5.57));
+  g.fillRect(a,b,k%4?.48:1.25,k%6?.64:1.4)
+ }
+ g.globalAlpha=1;g.beginPath();g.moveTo(-10,.2);g.lineTo(-7,-.2);
+ g.quadraticCurveTo(2,-.9,7.5,-2.7);g.quadraticCurveTo(12,-1,9.5,.5);
+ g.quadraticCurveTo(2,-.4,-8,3);g.lineTo(-10,.2);g.fill();
+ g.restore()
+}
+function mapDraw(g,suppressLabels=false){
+ // 小屏缩至全图只题当前点和合例，导出按原尺幅排题。
+ const tiny=!suppressLabels&&g.canvas===sky&&sky.clientWidth>0&&sky.clientWidth<=520;
+ const compact=tiny&&zoom<1.68;
+ const phoneSize=tiny?Math.min(1.13,390/sky.clientWidth):1;
  const path=focusPath(),chosen=new Set(parents(path)),next=children(active),deep=zoom>=1.68,detail=zoom>=2.55;
  hit=[];picks=[];folioDots=[];
  g.save();g.translate(530+pan[0],530+pan[1]);g.scale(zoom,zoom);g.translate(-530,-530);
  const visible=([x,y])=>Math.abs((x-530)*zoom+pan[0])<=530+zoom*55&&Math.abs((y-530)*zoom+pan[1])<=530+zoom*55;
- for(let i=1;i<=8;i++){
-  const r=orbit[i],hot=i===rank[active];
-  ring(g,530,530,r,i===8?gold:blue,hot?1.3:1,hot?.75:.53);
-  if(i===8||i===5||i===2)ring(g,530,530,r-4,i===8?gold:blue,.7,.29)
- }
- for(let [r,o] of [[33,.5],[493,.46],[497,.89],[512,.6]])ring(g,530,530,r,gold,.85,o);
- for(let i=0;i<343;i++){
-  const a=T*(i-1.25*7)/343,major=i%7===0;
-  line(g,spot(497,a),spot(i%49===0?518:major?512:502,a),gold,major?1.2:.65,major?.91:.61)
- }
- for(let j=0;j<7;j++){
-  let a=T*(j*7-1.25)/49;star(g,...spot(512,a),2,gold,true)
- }
- for(let j=0;j<8;j++)line(g,spot(82,unit*(j+.5)),spot(434,unit*(j+.5)),blue,.7,.24,[2,6]);
- // 连接只画实际前置。金线最后绘制，避免被邻近的支路盖住。
+ inkOutline(g);
+ // 朱砂主脉置于普通支路之上。
  const brightEdges=[],background=[];
  for(const edge of edges)(edge.every(n=>chosen.has(n))?brightEdges:background).push(edge);
  for(let [u,v] of [...background,...brightEdges]){
   const live=chosen.has(u)&&chosen.has(v),out=active===u,kept=done(u)&&done(v);
-  const [m,n]=segment(u,v),col=live?bright:out?red:kept?gold:night?'#9ec6cb':'#31524f';
-  if(live)line(g,m,n,bright,7,.12);
-  line(g,m,n,col,live?2.65:out?2:1.22,live?1:out?.97:.79);
-  const [x,y]=m.map((t,i)=>(t+n[i])/2);
-  if(live||out||detail){
-   g.save();g.translate(x,y);g.rotate(Math.atan2(n[1]-m[1],n[0]-m[0]));g.fillStyle=col;
-   g.beginPath();g.moveTo(4,0);g.lineTo(-2,2.15);g.lineTo(-2,-2.15);g.fill();g.restore()
+  const [m,n]=segment(u,v),col=live?bright:out?red:kept?gold:ice;
+  if((live||out)&&zoom<1.68){
+   const len=Math.hypot(n[0]-m[0],n[1]-m[1]),lead=compact?6:3.4;
+   if(len>0)for(let j=0;j<2;j++){const delta=(n[j]-m[j])*lead/len;m[j]-=delta;n[j]+=delta}
+  }
+  const opacity=live?1:out?.97:activeFilter()&&(!inView(u)||!inView(v))?.1:kept?.94:.74;
+  line(g,m,n,col,(live?(compact?4.65:3.36):out?2.55:compact?2.46:1.72)/Math.pow(zoom,.36),opacity);
+  if(live||out||detail&&opacity>.4){
+   const dx=n[0]-m[0],dy=n[1]-m[1],x=m[0]+dx*.59,y=m[1]+dy*.59;
+   const f=Math.min(1,Math.hypot(dx,dy)/11)*(live||out?1:.65)/Math.pow(zoom,.29);
+   g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));g.scale(f,f);g.fillStyle=col;g.globalAlpha*=opacity;
+   g.beginPath();g.moveTo(5,0);g.lineTo(-3.5,3.6);g.lineTo(-1,0);g.lineTo(-3.5,-3.6);g.fill();g.restore()
   }
  }
  if(anim){$('land').style.setProperty?.('--shoreX',Math.tanh(pan[0]/460)*1.35+'%');$('land').style.setProperty?.('--shoreY',Math.tanh(pan[1]/460)*1.35+'%')}paintThreads(g);const titles=[];
@@ -1535,19 +1844,15 @@ function mapDraw(g){
   if(!visible(xy))continue;
   const [k,i]=parse(id),[x,y]=xy,lit=chosen.has(id),cur=active===id,near=next.includes(id),a=angles[id],R=sizeOf(id),r=rank[id];
   const faded=activeFilter()&&!inView(id)&&!cur;if(faded){g.save();g.globalAlpha=.13}
-  const col=lit?bright:near?red:done(id)?gold:!night?'#264846':r===8?'#bfd8d8':r===2||r===5?ice:r===1?'#e2c49a':'#94b7c0';
+  const col=lit?bright:near?red:done(id)?gold:r===1||r===2?ivory:ice;
   if(k==='O'){
-   for(let z of [11,17,21])ring(g,x,y,z,gold,1,.95);
-   star(g,x,y,5.8,red,true);label(g,'一',x,y+27,12,ivory,'center',600,3)
+   inkSeal(g)
   }else{
-   if(cur){ring(g,x,y,R+4,red,1.55);ring(g,x,y,R+6,gold,.7,.88)}
-   if(k==='F'||k==='D'||k==='W')ring(g,x,y,R+1.8,col,.84,lit?.94:.59);
-   if(k==='H')ring(g,x,y,R*.78,col,.7,.65);
-   if(k==='S')ring(g,x,y,R+1,col,.75,.57);
-   if(lit)bloom(g,x,y,R*1.55,gold,.18);
+   if(cur)bloom(g,x,y,R+5,red,.92);
    g.save();g.translate(x,y);g.scale(R/29,R/29);
+   if(!cur&&!lit&&!near&&!done(id))g.globalAlpha*=r===6||r===7?.95:1;
    const ps=glyph(g,meaning(id)[0],0,0,29,col,lit||near,false,k==='A'?0:a);
-   if(cur&&zoom>=4.1)paintPages(g,id,x,y,R,a);
+   if(cur&&zoom>=4.1)paintPages(g,id,x,y,R,k==='A'?0:a);
    if(life.seen.includes('delay')&&id==='C0')line(g,ps[7],ps[0],red,1.7,.9);
    if(life.finished===4&&id==='S35')star(g,...circle(0,0,28,a+T*4/5),4,red,true);
    if(cur&&detail)for(let [j,[u,v]] of ps.entries()){
@@ -1555,8 +1860,10 @@ function mapDraw(g){
     if(draft[id]?.includes(term))ring(g,u,v,6,red,2)
    }
    g.restore();
-   if(!faded&&(cur||lit||near||detail||deep&&[2,4,5,7,8].includes(r)||r===2||r===1||k==='C'||k==='F'&&i%7===0)){
-    const text=meta[id][0],f=detail?9.2:deep?11.4:lit||cur?15:r===2?14:12.5;
+   const titleWanted=compact ? cur||(r===1&&active==='O')||(lit&&k==='C')
+    : cur||lit||near||detail||(deep&&[2,4,5,7,8].includes(r))||r===2||r===1||(k==='F'&&i%7===0);
+   if(!suppressLabels&&!faded&&titleWanted){
+    const text=meta[id][0],f=tiny?Math.max((cur?31:26)*phoneSize/zoom,7):detail?Math.max(6.8,17/zoom):deep?11.4:cur?19:lit||near?15:r===2?15:14;
     titles.push({id,x,y,text,f,lit,cur,near,r,a,R,priority:cur?7:lit?6:near?5:r===2?4:k==='C'?3:2})
    }
   }
@@ -1564,25 +1871,28 @@ function mapDraw(g){
   if(faded)g.restore();hit.push([id,x,y,R+6])
  }
  // 每行文字都让开实体星群。低倍率优先显示选中路径。
- const occupied=[{x:530,y:554,w:11,h:8}];
+ const occupied=[];
+ const spine=brightEdges.map(([p,q])=>segment(p,q));
  for(let e of titles.sort((a,b)=>b.priority-a.priority)){
   const {id,x,y,text,f,lit,cur,near,r,a,R}=e,w=f*text.length*.5+1,h=f*.52+1;
   let places=r===8?[a,a+.18,a-.18,PI,0,PI/2,-PI/2]:[PI,0,a,a+PI,a+PI/2,a-PI/2,PI/2,-PI/2];
   const options=places.map((angle,j)=>{
-   let [u,v]=circle(x,y,R+2+Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h,angle);
+   let [u,v]=circle(x,y,R+(cur?10:4)+Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h,angle);
    const overlap=hit.some(([n,p,q,radius])=>n!==id&&Math.hypot(Math.max(0,Math.abs(p-u)-w),Math.max(0,Math.abs(q-v)-h))<radius-6);
    const blocked=occupied.some(k=>Math.abs(k.x-u)<w+k.w+1&&Math.abs(k.y-v)<h+k.h+1);
    let pathPenalty=0;
-   for(const [p,q] of brightEdges){
-    const [m,n]=segment(p,q);
-    for(const k of [.16,.5,.84])if(Math.abs(m[0]*(1-k)+n[0]*k-u)<w+1&&Math.abs(m[1]*(1-k)+n[1]*k-v)<h+1)pathPenalty+=1
+   // 题字避让朱脉时也计入笔锋，防止笔画被纸色描边截断。
+   for(const [m,n] of spine){
+    const dx=n[0]-m[0],dy=n[1]-m[1];
+    const t=Math.max(0,Math.min(1,((u-m[0])*dx+(v-m[1])*dy)/(dx*dx+dy*dy)));
+    if(Math.abs(m[0]+dx*t-u)<w+4&&Math.abs(m[1]+dy*t-v)<h+4)pathPenalty+=1
    }
-   return [u,v,(blocked?200:0)+(overlap?60:0)+pathPenalty*6+j*.34]
+   return [u,v,((u<w||u>1060-w||v<h||v>1060-h)?160:0)+(blocked?200:0)+(overlap?60:0)+pathPenalty*25+j*.34]
   }).sort((a,b)=>a[2]-b[2]);
   let [u,v,cost]=options[0];
   if(cost>50&&!lit&&!cur&&!near||cost>=200)continue;
   occupied.push({x:u,y:v,w,h});
-  label(g,text,u,v,f,lit?bright:near?red:ivory,'center',lit?700:500,detail?2.6:4);
+  label(g,text,u,v,f,lit?bright:near?red:ivory,'center',lit?600:500,detail?2.6:4);
   hit.push([id,u,v,Math.min(14,w)])
  }
  g.restore()
@@ -1595,7 +1905,7 @@ const sky=$('sky'),reading=$('reading'),ids=Object.keys(node),keyName='dayan-fan
 const name=id=>meta[id][0],terms=id=>meaning(id)[1].split(' '),isLaw=id=>['D','C'].includes(id[0]);
 const layer=id=>'第'+ord[rank[id]]+'重　／　'+cycles[rank[id]];
 const words=(id)=>{if(events[id])return events[id];const [k,i]=parse(id);
- if(k==='O')return [[], '从桥心向外走。你可以先看任一条新例，再循金线回溯。','桥心的灯亮了。照着灯，才看清你的名字写在水上。'];
+ if(k==='O')return [[], '从桥心向外走。你可以先看任一条新例，再循朱线回溯。','桥心的灯亮了。照着灯，才看清你的名字写在水上。'];
  let [pick,cue,out]=(k==='A'?riddles:k==='B'?acts:k==='D'?solo:joined)[i];
  return isLaw(id)?[[pick],'点亮「'+pick+'」，亲自承担这条新例。',cue]:[pick.split(' '),cue,out]
 };
@@ -1636,10 +1946,105 @@ function backOne(){
  if(rank[id]>0)goal=id;
  draft={};choose(id)
 }
+// 卷首四字按笔势铺毫。坐标的第三项是该处按下的笔宽。
+function writeFrontispiece(canvas,scale=4){
+ canvas.width=110*scale;canvas.height=454*scale;
+ const g=canvas.getContext('2d'),r=rand(7679);
+ g.scale(scale,scale);g.translate(5,7);
+ const ink=night?'#eee7d6':'#22241e';
+ function stroke(...p){
+  const path=[];
+  for(let i=0;i<p.length-1;i++){
+   const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(p.length-1,i+2)];
+   const length=Math.max(3,Math.round(Math.hypot(b[0]-c[0],b[1]-c[1])*.85));
+   for(let j=0;j<length;j++){let t=j/length;
+    path.push(b.map((x,k)=>x+.5*t*((c[k]-a[k])+t*((2*a[k]-5*x+4*c[k]-d[k])+t*(3*(x-c[k])+d[k]-a[k])))))
+   }
+  }
+  path.push(p[p.length-1]);
+  for(let j=0;j<path.length;j++){
+   let [x,y,w]=path[j],a=path[Math.max(0,j-1)],b=path[Math.min(path.length-1,j+1)],v=Math.atan2(b[1]-a[1],b[0]-a[0]);
+   path[j].push(Math.sin(v)*w*.5,-Math.cos(v)*w*.5)
+  }
+  g.strokeStyle=ink;
+  for(let k=0;k<29;k++){
+   const f=(k-14)/14,offset=(r()-.5)*.6;g.beginPath();
+   g.lineWidth=.36+r()*.45;g.globalAlpha=(.65+r()*.35)*(Math.abs(f)>.92?.44:1);
+   for(let [x,y,w,n,m] of path){
+    const u=f+(r()-.5)*.088;
+    g.lineTo(x+u*n+offset,y+u*m+offset)
+   }
+   g.stroke()
+  }
+  g.globalAlpha=1
+ }
+ stroke([8,41,1],[19,44,10],[56,37,7],[78,32,11],[91,35,.1]);
+ stroke([43,1,1],[52,9,14],[49,23,10],[40,58,11],[23,78,8],[4,92,.1]);
+ stroke([45,40,2],[61,61,7],[77,78,14],[98,85,.2]);
+ g.translate(1,125);
+ stroke([25,6,.8],[28,13,9],[15,25,7],[1,33,.2]);
+ stroke([26,33,.1],[26,40,10],[14,52,6],[0,61,.2]);
+ stroke([19,49,.4],[20,57,8],[17,81,8],[18,94,1]);
+ stroke([41,12,.2],[48,19,9],[51,24,1]);
+ stroke([32,33,.2],[39,36,9],[42,41,.5]);
+ stroke([30,69,.1],[36,74,12],[45,58,5],[59,33,.1]);
+ stroke([60,15,1],[67,17,7],[83,12,8],[89,13,.1]);
+ stroke([53,42,.3],[61,45,8],[84,38,8],[97,40,.3]);
+ stroke([71,42,1],[76,46,10],[75,77,9],[72,91,8],[54,79,.1]);
+ g.translate(-1,125);
+ stroke([11,13,.1],[23,20,12],[23,27,2]);
+ stroke([32,15,.1],[37,20,6],[40,32,.7]);
+ stroke([37,18,1],[55,16,3],[80,13,6],[75,25,4],[42,29,2]);
+ stroke([52,0,1],[57,6,8],[55,37,4]);
+ stroke([23,40,1],[36,41,6],[78,34,4],[94,34,1]);
+ stroke([37,46,1],[39,49,6],[39,73,4]);
+ stroke([40,48,2],[65,44,4],[75,44,7],[72,71,6],[68,73,1]);
+ stroke([42,56,1],[67,52,3]);stroke([41,63,1],[66,60,3]);stroke([40,71,2],[69,68,4]);
+ stroke([49,73,1],[46,78,6],[32,85,.2]);stroke([61,73,.1],[75,79,7],[80,82,.2]);
+ stroke([4,47,.1],[12,48,5],[24,44,8],[14,60,5],[21,67,6],[8,84,2]);
+ stroke([2,87,1],[17,81,5],[48,91,8],[80,91,11],[100,87,.2]);
+ g.translate(-2,118);
+ stroke([3,31,.3],[15,36,11],[42,31,8],[73,25,9],[86,24,14],[97,29,.1])
+}
+let signedTone;
+function signScroll(){const t=$('frontispiece');if(t.getContext&&signedTone!==night){writeFrontispiece(t);signedTone=night}}
+let quiet=false,bare=false;
+function quietView(on){
+ quiet=on;bare=false;const a=$('atlas');
+ a.classList.toggle('quiet',on);$('rquiet').textContent=on?'展跋':'收跋';$('rquiet').setAttribute('aria-pressed',String(on));
+ $('rletters').textContent='藏名';$('rletters').hidden=!on;
+ if(expanded)$('expand').onclick();landscape();resize();$('rquiet').title=on?'展开星图题跋':'收起题跋，展开星图'
+}
+$('rquiet').onclick=()=>quietView(!quiet);
+$('rletters').onclick=()=>{bare=!bare;$('rletters').textContent=bare?'题名':'藏名';paint()};
+function composePainting(){
+ const out=el('canvas'),h=2400,w=3200,d=h/1140;
+ out.width=w;out.height=h;
+ const g=out.getContext('2d'),fiber=el('canvas');
+ g.fillStyle=paper;g.fillRect(0,0,w,h);
+ // 保留岸与舟原有的相对位置，画轴另留题款。导出不改变玩家的相机或星群命中区。
+ landscape({out,fiber});g.setTransform(1,0,0,1,0,0);
+ g.save();g.globalAlpha=night?.095:.065;g.globalCompositeOperation=night?'soft-light':'multiply';g.drawImage(fiber,0,0,w,h);g.restore();
+ const old=[hit,picks,folioDots,zoom,pan,anim];
+ try{
+  zoom=1;pan=[0,0];anim=false;g.save();g.translate(575,49);g.scale(d,d);mapDraw(g,bare)
+ }finally{g.restore();[hit,picks,folioDots,zoom,pan,anim]=old}
+ const title=el('canvas');writeFrontispiece(title);g.drawImage(title,165,145,178,735);
+ g.fillStyle=ivory;g.font='38px "STKaiti","KaiTi","Songti SC",serif';g.textAlign='center';
+ [...'樊橋九重星圖'].forEach((t,i)=>g.fillText(t,114,208+i*53));
+ g.fillStyle=red;g.fillRect(80,528,68,108);
+ g.fillStyle='#faf4e5';g.font='44px "Songti SC",serif';g.fillText('遺',114,574);g.fillText('一',114,620);
+ return out
+}
+function savePainting(){
+ const out=composePainting();out.toBlob(blob=>{if(!blob)return;const a=el('a');a.download='大衍遗一·'+name(active)+'·'+(night?'墨拓':'纸本')+'.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)},'image/png')
+}
+$('rprint').onclick=savePainting;
+
 function colors(){
  [ivory,gold,bright,dim,ice,red,blue,paper]=night?
- ['#f5e7c9','#e5bf80','#ffda94','#a5bbbb','#d5e6df','#ff9873','#87aab0','#0f2229']:
- ['#312f25','#845624','#9b391c','#625647','#283e3e','#b1341b','#466964','#f6f1e4']
+ ['#f1ead9','#c6b99e','#ed9179','#bbb5a7','#ede7d9','#de806d','#beb8a8','#242620']:
+ ['#282923','#594e41','#a43220','#646358','#2c2c26','#963d2c','#726d60','#f6f2e8']
 }
 function cursorRing(id){
  hover=id;const halo=$('orbitCursor');
@@ -1675,11 +2080,16 @@ function paint(){
  if(!shown)return;
  colors();cursorRing('');
  const g=sky.getContext('2d'),ratio=sky.width/1060;
- g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,1060,1060);mapDraw(g);
+ g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,1060,1060);mapDraw(g,bare);
  $('rscale').textContent=Math.round(zoom*100)+'%';glow();saveView();$('rlens').textContent=activeFilter()?'观象 ·':'观象'
 }
 function resize(repaint=true){
- const size=Math.min($('firmament').clientWidth,$('firmament').clientHeight);
+ const field=$('firmament'),fw=field.clientWidth,fh=field.clientHeight;
+ const slim=innerWidth<=620||innerWidth<=820&&innerWidth<=innerHeight;
+ const right=slim?0:Math.min(fw*.1,114);
+ const size=Math.max(1,Math.min(fw-right,fh-(slim?42:Math.min(65,fh*.12))));
+ $('disc').style.left=(fw-size+right*.64)*.5+'px';$('disc').style.top=(fh-size-(slim?36:30))*.5+'px';
+ signScroll();
  $('disc').style.width=$('disc').style.height=size+'px';
  sky.width=sky.height=Math.max(1060,Math.min(3000,Math.round(size*Math.max(1.6,devicePixelRatio))));if(repaint)paint()
 }
@@ -1707,14 +2117,14 @@ function open(id){
  dialog.close();tip.hidden=true;
  if(!shown){restoreRings();zoom=1;pan=[0,0]}
  shown=true;document.body.classList.toggle('open',false);document.body.classList.toggle('ringing',true);
- $('rtone').textContent=night?'昼卷':'夜图';$('rmotion').textContent=anim?'停光':'流光';
+ $('rtone').textContent=night?'昼卷':'夜图';$('rmotion').textContent=anim?'静观':'运笔';
  resize(false);let prior;try{prior=JSON.parse(localStorage.getItem(viewKey)||'null')}catch{}
  choose(ids.includes(id)?id:active);if(prior&&prior.active===active)rewind(prior)
 }
-function leave(){shown=false;document.body.classList.toggle('ringing',false);$('glints').innerHTML=''}
+function leave(){if(quiet)quietView(false);shown=false;document.body.classList.toggle('ringing',false);$('glints').innerHTML=''}
 function link(id,c=''){let b=btn(name(id),()=>choose(id,true),c);b.dataset.star=id;b.title=status(id)+' · '+meta[id][1];return b}
 function routeRows(id){
- const path=pathTo(id),d=el('div','','kin');
+ const path=pathTo(id),d=el('div','','kin');if(rank[id]===8)d.dataset.outer='1';
  function row(label,items){
   let a=el('div','','krow');a.append(el('small',label));
   for(let n of items)a.append(link(n,(n===active||n===goal?'traced ':'')+(done(n)?'sealed':'')));
@@ -1884,7 +2294,12 @@ function fine(box,id){
   }
   if(n[0]==='A')origin(body,indexOf(n));
   if(n==='O')body.append(p('樊桥居中，三世分出。外面第九重的四十九座星群，各有一件等人落笔的事。'));
-  else if(n[0]!=='A'&&!ready(n)&&!done(n))body.append(p(words(n)[1]));
+  else if(!ready(n)&&!done(n)){
+   const missing=previous(n).filter(k=>!done(k)).map(name);
+   const alt=Object.values(resolutions).some(out=>out[2]===n);
+   const hint='此处可先认星。'+(missing.length?'待「'+missing.join('」「')+'」入记':'待前事入记')+(alt?'，或由五案取得实证':'')+'，再来落笔。';
+   body.append(note(hint))
+  }
   neighbors(body,n)
  }
  show(ready(id)||done(id)?id:choices[1]||id)
@@ -1911,10 +2326,11 @@ function read(){
   else if(children(id).length)proceed('看下一重',()=>directory(rank[id]+1));
   else proceed('再择一策',()=>directory(8))
  }
- offer.append(btn('全程',()=>trail(),'minor'),btn('近观',()=>focusCluster(id),'minor'));
+ const route=btn('全程',()=>trail(),'minor'),near=btn('近观',()=>focusCluster(id),'minor');
+ route.title='按九重列出这条星路的全部前置';near.title='放大这条星路及其邻近星群';offer.append(route,near);
  if(!canSave)box.append(note('当前浏览器未能保存行记。离开本页会丢失进度。'));
  if(ready(id)&&id!=='O'){fine(box,id);box.append(offer,routeRows(id))}
- else{box.append(routeRows(id),offer);fine(box,id)}
+ else{box.append(offer,routeRows(id));fine(box,id)}
  reading.replaceChildren(box);
  $('rdesk').textContent=life.pending?'行仪 · 候更':life.finished>=0?'五案 · 终卷':'五案 · 行仪';
  $('rlog').textContent='行记'+(record.length?' · '+tiers[8].filter(done).length:'');
@@ -1926,7 +2342,8 @@ function help(){
  head('从一双筷子开始'),p('点五案行仪。先摆一副长短箸，再去翻县志，改一改时令。换证人或换一世，同一桌饭可能会有另一位客人。实证可直接写入星图。'),
  head('一人居中，四十九策在外'),
  p('桥心算第一重。第二重入三世，第三重见异，第四重辨时，第五重行仪。到了第六重，才知道两场不同的仪可以合成一条例。再请宿星照见遗痕，走到神席前，最后将新例付诸人间。'),
- p('四十九策是第九重的四十九座独立星群。每座都有自己的子星。点「近观」看一条例如何连成几座星群，点「全程」反查每一重。金线指向目标，朱线指向下一步。'),
+ p('四十九策是第九重的四十九座独立星群。每座都有自己的子星。点「近观」看一条例如何连成几座星群，点「全程」反查每一重。朱线标出所选星路，淡墨连接其他前置。'),
+ note('收跋可铺开整幅星图，再按藏名可隐去题名。存图将按当前星路导出完整画卷。静观可关闭动效。'),
  note('点重次数字翻目录。单击选星，双击近观，滚轮与双指缩放，拖动移图。方向键移星，Home 回樊桥，Esc 复位。按 / 搜全文。放大至 410% 可点星群里的朱圈翻阅卷宗。点选右侧细图的子星，或放大至 255% 后直接点选当前星群的小星。'),
  note('九重和四十九策的排布均属游戏创作。行记保存在此浏览器，旧卷与九重各自记载。'),
  btn('看「隔门」的来路',()=>choose('F4',true),'primary'),btn('查典源',sources,'link'))
@@ -2008,7 +2425,7 @@ sky.onpointerleave=()=>{if(hover){cursorRing('');tip.hidden=true}};
 window.addEventListener('keydown',e=>{
  if(!shown||dialog.open)return;
  if(e.key==='/'){e.preventDefault();search();return}
- if(e.key==='Escape'){if(expanded)$('expand').onclick();adjust(1);return}
+ if(e.key==='Escape'){if(quiet){quietView(false);return}if(expanded)$('expand').onclick();adjust(1);return}
  if(e.target!==sky)return;
  if(e.key==='Home'){e.preventDefault();choose('O',true);return}
  if(['+','=','-'].includes(e.key)){adjust(zoom*(e.key==='-'?.8:1.25));return}
@@ -2022,10 +2439,10 @@ $('rhome').onclick=()=>choose('O',true);$('rfit').onclick=()=>adjust(1);
 $('rmore').onclick=()=>adjust(zoom*1.3);$('rless').onclick=()=>adjust(zoom/1.3);
 $('rtone').onclick=()=>{
  night=!night;try{localStorage.setItem('fanqiao-sky',night?'night':'paper')}catch{}
- $('rtone').textContent=night?'昼卷':'夜图';landscape();paint();read()
+ $('rtone').textContent=night?'昼卷':'夜图';landscape();signScroll();paint();read()
 };
-$('rmotion').onclick=()=>{motion(!anim);$('rmotion').textContent=anim?'停光':'流光';glow()};
-$('expand').onclick=()=>{expanded=!expanded;$('atlas').classList.toggle('focusRead',expanded);$('expand').textContent=expanded?'观图':'展卷';if(!expanded)resize()};
+$('rmotion').onclick=()=>{motion(!anim);$('rmotion').textContent=anim?'静观':'运笔';glow()};
+$('expand').onclick=()=>{expanded=!expanded;$('atlas').classList.toggle('focusRead',expanded);$('expand').textContent=expanded?'观图':'展卷';if(!expanded){landscape();resize()}};
 $('rhelp').onclick=help;$('rbook').onclick=()=>directory();$('rlog').onclick=diary;
 $('rsearch').onclick=search;$('rcourt').onclick=()=>court();$('rarchive').onclick=()=>archive();$('rsource').onclick=sources;
 $('rold').onclick=()=>{current=null;homeView=null;openNode(null,true);history.replaceState(null,'','#way')};
@@ -2219,13 +2636,82 @@ loadLife();
 /* @module desk.js */
 // 五案共用一张案几。卡片可跨案，不要求先读到仪名。
 const strip=(items,choice,go)=>{const r=el('div','','brush');items.forEach((t,i)=>{const b=btn(t,()=>go(i),i===choice?'on':'');b.setAttribute('aria-pressed',String(i===choice));r.append(b)});return r};
-function sealCard(id,title,text){
- const q=el('div','','wood'),c=el('canvas');c.width=c.height=460;
- const g=c.getContext('2d');g.scale(2,2);colors();
- for(let j=0;j<60;j++)line(g,circle(115,115,j%5?99:94,j*T/60),circle(115,115,103,j*T/60),gold,.9,.66);
- ring(g,115,115,88,blue,1,.7);ring(g,115,115,91,gold,.6,.75);
- glyph(g,meaning(id)[0],115,115,60,ivory,true,true);
- q.append(c,el('strong',title),p(text));return q
+// 题签下的五幅小景。以带笔压的散锋线和多层薄墨写器物。
+function sealCard(i,title,text){
+ const q=el('div','','wood'),c=el('canvas'),cap=el('div','','bookLabel');
+ c.width=600;c.height=450;c.setAttribute('aria-hidden','true');
+ const g=c.getContext('2d');g.scale(2.5,2.5);colors();
+ let seed=10911+i;
+ const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ function wash(x,y,w,h,alpha,col=ivory,rot=0){
+  for(let n=0;n<10;n++){
+   g.fillStyle=col;g.globalAlpha=alpha/10;g.beginPath();
+   g.ellipse(x+w*(rnd()-.5)*.13,y+h*(rnd()-.5)*.15,w*(.65+.5*rnd()),h*(.65+.5*rnd()),rot,0,T);g.fill()
+  }
+ }
+ function stroke(p,w=2,a=.9,col=ivory){
+  g.strokeStyle=col;g.lineCap='round';
+  for(let n=0;n<7;n++){
+   g.globalAlpha=a*(n?.2:.45);g.lineWidth=(n?.07:.4)*w+.26;
+   const d=n?w*.47:0,vertices=p.map(v=>v+(rnd()-.5)*d*2);
+   g.beginPath();g.moveTo(vertices[0],vertices[1]);
+   for(let j=2;j<vertices.length;j+=4)g.quadraticCurveTo(...vertices.slice(j,j+4));
+   g.stroke()
+  }
+ }
+ const table=()=>{wash(118,147,76,6,.16);stroke([21,149,72,147,214,151],1,.36)};
+ if(i===0){
+  table();
+  wash(77,127,25,8,.09,ivory,.6);wash(107,97,65,9,.13);
+  stroke([39,95,46,132,87,139,109,144,132,136,164,125,176,96],2.5);
+  stroke([87,138,88,142,88,146,112,151,131,145,131,141,132,136],2);
+  stroke([176,96,178,107,105,106,32,105,39,95,49,84,119,86,176,88,176,96],1.4);
+  stroke([43,101,60,131,93,134],7,.26);
+  stroke([54,103,78,127,108,130],4,.16);
+  stroke([105,99,140,64,197,17],3.4);
+  stroke([112,101,148,70,202,30],3.4);
+  stroke([120,87,144,65,198,18],1.3,.3);
+  stroke([80,77,99,65,83,48,72,31,96,15],2,.18);
+  stroke([66,82,47,68,65,48],3,.08)
+ }else if(i===1){
+  table();wash(103,123,69,22,.08,ivory,-.22);
+  stroke([43,105,97,93,152,81,173,98,195,125,139,136,87,148,64,128,43,105],1.8);
+  for(let n=0;n<7;n++){let x=61+13*n,y=108-2.8*n;stroke([x,y,x+6,y+6,x+19+rnd()*9,y+22],1+rnd(),.59)}
+  for(let x of [154,161,168])stroke([x,112,x+3,115,x+5,118],3,.9,red);
+  const pts=[[45,24],[39,48],[66,56],[77,31],[118,29],[148,40],[174,68]];
+  for(let n=0;n<pts.length;n++){
+   const [x,y]=pts[n],p=pts[n-1];if(n)stroke([...p,(p[0]+x)/2,(p[1]+y)/2,x,y],1,.7);
+   wash(x,y,3.6,3.6,2,n===6?red:ivory)
+  }
+  stroke([45,24,66,26,77,31],1,.7)
+ }else if(i===2){
+  wash(129,86,95,28,.09);wash(167,41,15,15,.83,red);
+  for(let n=0;n<28;n++){const x=25+n*5;wash(x,84,8,12+Math.sin(.1*x)*8+rnd()*17,.09,ivory,-.28)}
+  for(let n=0;n<16;n++){const x=rnd()*169+16,y=107+rnd()*43;stroke([x,y,x+9,y-1,x+16+rnd()*27,y],.8,.33)}
+  stroke([49,115,68,135,126,126,148,124,166,108],5);
+  stroke([52,118,103,121,164,111],2);
+  stroke([85,118,85,97,100,96,111,93,116,116],3);wash(100,108,14,12,.71);
+  stroke([113,99,132,99,135,116],2);stroke([100,96,113,97,114,99],2);
+  stroke([77,144,62,118,58,108],2);stroke([62,114,64,100,72,94],4);wash(72,91,4,5,2)
+ }else if(i===3){
+  table();wash(111,81,62,61,.07);
+  for(let n=0;n<3;n++){g.beginPath();g.globalAlpha=.9-n*.2;g.lineWidth=n?1:3;g.strokeStyle=ivory;g.arc(111,81,61-n*4,.35+n*.5,T+.13);g.stroke()}
+  stroke([62,143,65,110,78,131,91,136,145,130,165,123,160,143],3);
+  for(let n=0;n<3;n++)stroke([87+n*7,85+n*5,109+n*9,65+n*3,136+n*6,52+n*7],1.5,.3);
+  wash(146,103,12,4,.6,ivory,-.6);wash(136,94,4,13,.5,ivory,-.3);
+  wash(162,110,15,8,.65,ivory,-.14);wash(154,94,9,17,.65,ivory,.34)
+ }else{
+  table();stroke([58,149,59,77,60,22,104,16,152,21,153,62,153,93],5);
+  stroke([65,33,101,36,147,32,128,26,65,33],2);
+  stroke([63,89,109,93,152,89,169,97,184,107,128,110,90,111,76,102,61,89],3);
+  stroke([91,113,137,113,182,110],4);
+  for(let x of [93,182])stroke([x,111,x,136,x-1,148],4);
+  stroke([151,108,151,129,150,139],2.3);
+  wash(137,127,18,4,.28);wash(204,146,6,4,.61)
+ }
+ g.globalAlpha=1;
+ cap.append(el('small','案'+ord[i]),el('strong',title),el('span',leaves[i].place+leaves[i].action));
+ q.append(cap,c,p(text));return q
 }
 const getSlip=id=>supplies.find(d=>d.id===id);
 function handText(h){return [omens[h.part],worlds[h.world][0],termsOfYear[h.phase][0],victims[h.target][0],furnishings[h.witness][0],pledges[h.price][0],...h.cards.map(k=>getSlip(k).title),...(schools[h.school]?[schools[h.school].title]:[])].join(' · ')}
@@ -2249,10 +2735,18 @@ function beat(){
  pulseTimer=setTimeout(beat,130)
 }
 function takeSlip(d){
- const a=life.hand.cards;
+ const a=life.hand.cards,old=a.indexOf(d.id);
  if(a.includes(d.id))a.splice(a.indexOf(d.id),1);else if(a.length<3)a.push(d.id);else return;
  if(!life.read.includes(d.id))life.read.push(d.id);storeLife();desk();
- const row=panel.querySelector?.('.stands');if(row&&innerWidth<710)row.scrollIntoView({block:'nearest'})
+ const row=panel.querySelector?.('.stands');
+ if(!row)return;
+ const target=row.children[old<0?a.length-1:old];
+ if(old===-1)target.classList.add('arrive');
+ else if(anim){
+  const ghost=el('span',d.title,'lifted');ghost.setAttribute('aria-hidden','true');target.append(ghost);
+  ghost.addEventListener('animationend',()=>ghost.remove(),{once:true})
+ }
+ target.focus({preventScroll:true});row.scrollIntoView({block:'nearest'})
 }
 function attempt(){
  if(life.pending||life.finished>=0)return;
@@ -2270,30 +2764,35 @@ function desk(tab=0,part){
  if(!deskSafe)panel.append(note('浏览器未能保存。离开本页前请保留记录。'));
  const scene=el('div','','workbench'),side=el('div'),body=el('div');
  scene.append(side,body);panel.append(scene);
- side.append(sealCard(['A1','A0','A2','A5','S35'][h.part],c.site,c.intro),note((life.lost?'乳名已舍':'乳名尚在')+'　欠渡 '+life.debt+'　借更 '+life.hours));
+ side.append(sealCard(h.part,c.site,c.intro),note((life.lost?'乳名已舍':'乳名尚在')+'　欠渡 '+life.debt+'　借更 '+life.hours));
  if(tab===0){
   if(life.pending){
-   let bar=el('progress'),sand=head('候更');bar.id='ritualTime';bar.max=4200;sand.id='sand';
-   body.append(sand,p(handText(life.pending.hand)),bar,note('事已付托。离席或合卷，漏刻照走。'));beat();return
+   let bar=el('progress'),sand=head('候更');bar.setAttribute('aria-label','行仪漏刻');body.className='dripping';bar.id='ritualTime';bar.max=4200;sand.id='sand';
+   body.append(head(omens[h.part]+'　·　'+c.site),el('div','','rippleInk'),sand,bar,p(handText(life.pending.hand)),note('事已付托。离席或合卷，漏刻照走。'));beat();return
   }
-  body.append(strip(leaves.map(d=>d.title),h.part,i=>desk(0,i)),head(omens[h.part]+'　·　'+victims[h.target][0]),note('你亲自行仪。点选下方书证入槽，再点槽位抽出。可空手试，也可跨案借物。'));
+  const heading=el('div','','caseTitle');
+  const ritualLabel=head(omens[h.part]);ritualLabel.prepend(el('small','行仪'));
+  heading.append(ritualLabel,strip(leaves.map(d=>d.title),h.part,i=>desk(0,i)));body.append(heading);
   const row=el('div','','settings');
   for(const [label,key,group] of [['所处','world',worlds],['时令','phase',termsOfYear],['为谁','target',victims],['见证','witness',furnishings],['代价','price',pledges]]){
-   let b=el('label',label),sel=el('select');sel.id='pick'+key;
+   let b=el('label'),sel=el('select');sel.id='pick'+key;sel.setAttribute('aria-label',label);
+   b.append(el('small',label),el('span',group[h[key]][0]));
    group.forEach(([t,a],i)=>{let o=el('option',t+(a?' · '+a:''));o.value=i;o.selected=h[key]===i;sel.append(o)});
-   sel.onchange=()=>{h[key]=+sel.value;storeLife();desk()};b.append(sel);row.append(b)
+   sel.onchange=()=>{h[key]=+sel.value;storeLife();desk();$('pick'+key).focus({preventScroll:true})};b.append(sel);row.append(b)
   }
   body.append(row);
   const slots=el('div','','stands');
   for(let i=0;i<3;i++){
-   const d=getSlip(h.cards[i]),b=btn('',()=>d?takeSlip(d):desk(1),d?'laid':'empty');b.append(el('small',d?d.a:'空 · '+ord[i]),el('span',d?d.title:'择一物'));slots.append(b)
+   const d=getSlip(h.cards[i]),b=btn('',()=>d?takeSlip(d):desk(1),d?'laid':'empty');b.setAttribute('aria-label',d?'抽出'+d.title:'第'+ord[i]+'位，择一物');b.append(el('small',d?d.a:'其'+ord[i]),el('span',d?d.title:'择一物'));slots.append(b)
   }
   body.append(slots);
   if(schools[h.school])body.append(btn('依 '+schools[h.school].title+' · '+schools[h.school].a+'　×',()=>{h.school=-1;storeLife();desk()},'link'));
   const {count,debt}=reckon(h,life),ink=Object.keys(count).filter(x=>count[x]).map(x=>x+count[x]).join('　');
-  body.append(el('div',ink,'inksum'),note(worlds[h.world][2]+(debt>0?' 本次欠渡一。':debt<0?' 本次偿一渡。':'')+['',' 先借一更，载入余生。',' 此生不可再取回乳名。',''][h.price]+' 留住旧时会另记借更，已押的一更可抵。'));
+  body.append(el('div','性相　'+ink,'inksum'),note(worlds[h.world][2]+(debt>0?' 本次欠渡一。':debt<0?' 本次偿一渡。':'')+['',' 先借一更，载入余生。',' 此生不可再取回乳名。',''][h.price]+' 留住旧时会另记借更，已押的一更可抵。'));
   const run=btn(h.price===2&&!life.lost?'舍去乳名并行仪':'行仪　·　'+omens[h.part],attempt,'primary');run.id='cast';
-  body.append(run,btn('读案卷 ›',()=>desk(1),'outline'),btn('清槽',()=>{h.cards=[];storeLife();desk()},'muted'));
+  const actions=el('div','','actRow');
+  actions.append(run,btn('读案卷',()=>desk(1),'outline'),btn('清槽',()=>{h.cards=[];storeLife();desk()},'muted'));
+  body.append(actions);
   if(h.witness>=4){const god=lives[h.witness-4];body.append(btn(god.title+' 忌与「'+name(god.rival)+'」同证 ›',()=>deity(h.witness-4),'link'))}
   if(h.price===3&&!life.debt)body.append(note('尚无旧债，此时只算一愿。'));
  }else if(tab===5){
@@ -2325,8 +2824,11 @@ function desk(tab=0,part){
   for(const [k,s] of Object.entries(elements))body.append(p(k+'　'+s));
   body.append(head('试着改一处'),p('用旧物留住回忆。把平日改成岁除，添一条记时的凭据，再听一遍更鼓。若门外的人不记得父亲叫什么呢？'),btn('查四纪异辞 ›',()=>lens(), 'link'));return
  }
- const shelf=el('div','','shelf');body.append(shelf);
- shelf.append(strip([...leaves.map(x=>x.title),'遗器'],folioTab,i=>{folioTab=i;desk(tab);panel.querySelector?.('.shelf').scrollIntoView({block:'nearest'})}));
+ const shelf=el('div','',tab===0?'shelf quick':'shelf');body.append(shelf);
+ if(tab===0)shelf.append(note('下方可跨案借物，点槽位取回。'));
+ const bookNav=el('div','','bookNav');
+ bookNav.append(el('small',tab===0?'借物':'案卷'),strip([...leaves.map(x=>x.title),'遗器'],folioTab,i=>{folioTab=i;desk(tab);panel.querySelector?.('.shelf').scrollIntoView({block:'nearest'})}));
+ shelf.append(bookNav);
  let collection=folioTab===5?bag.map(i=>treasures[i]):leaves[folioTab].rows;
  if(folioTab===5)shelf.append(btn('去四纪拾物 ›',()=>rituals(),'link'));
  for(const d of collection){
@@ -2334,7 +2836,7 @@ function desk(tab=0,part){
   const card=el('div','','slip'),b=btn('',()=>{if(!life.read.includes(d.id))life.read.push(d.id);storeLife();slipRead(d,tab)},'slipTitle');
   b.append(el('b',d.title),el('small',d.a+(life.read.includes(d.id)?' · 已阅':'')));
   if(tab===1)b.append(p(d.text));card.append(b);
-  if(!life.pending&&life.finished<0){const put=btn(chosen?'抽出':blocked?'已满':'入槽',()=>takeSlip(d),chosen?'on':'');put.disabled=blocked;put.dataset.slip=d.id;card.append(put)}
+  if(!life.pending&&life.finished<0){const put=btn(chosen?'抽出':blocked?'已满':'入槽',()=>takeSlip(d),chosen?'on':'');put.title=d.title+'　'+put.textContent;put.disabled=blocked;put.dataset.slip=d.id;card.append(put)}
   shelf.append(card)
  }
 }
@@ -2413,7 +2915,7 @@ function paintThreads(g){
   const b=otherEnd(e,active);if(seenLines.has(b)||!inView(b))continue;seenLines.add(b);
   const [a,t]=segment(e.u,e.v),friend=e.kind!=='相争',c=e.gate?bright:!friend?red:e.kind==='承法'?gold:blue;
   const m=[(a[0]+t[0])*.5+.14*(a[1]-t[1]),(a[1]+t[1])*.5+.14*(t[0]-a[0])];
-  g.save();g.globalAlpha=e.gate?.94:.78;g.strokeStyle=c;g.lineWidth=e.gate?2.2:1.45;
+  g.save();g.globalAlpha=e.gate?.94:.78;g.strokeStyle=c;g.lineWidth=(e.gate?2.2:1.45)/Math.pow(zoom,.36);
   g.setLineDash(!friend?[8,3,1,3]:!done(b)&&!e.gate?[9,4]:[]);
   g.beginPath();g.moveTo(...a);g.quadraticCurveTo(...m,...t);g.stroke();
   if(e.kind==='承法')star(g,...t,3,gold,true);
@@ -2428,7 +2930,7 @@ function annotate(box,id){
 
  const show=leaves.findIndex(c=>c.host===id||c.rows.some(d=>d.host===id));
  const band=el('div','','sash');
- if(id!=='O')band.append(btn('深观',()=>{const old=view();memo();zoom=5.2;pan=node[id].map(v=>clamp((530-v)*zoom));paint();slide(old);tip.hidden=true;let msg=$('viewNote');msg.textContent='点星间朱圈查案卷';msg.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>msg.hidden=true,3600)}));
+ if(id!=='O'){const deepRead=btn('深观',()=>{const old=view();memo();zoom=5.2;pan=node[id].map(v=>clamp((530-v)*zoom));paint();slide(old);tip.hidden=true;let msg=$('viewNote');msg.textContent='点星间朱圈查案卷';msg.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>msg.hidden=true,3600)});deepRead.title='放大至 520%，点朱圈查卷';deepRead.className='deepRead';band.append(deepRead)}
  if(show>=0)band.append(btn('入案 · '+leaves[show].title,()=>desk(0,show)));
  if(id[0]==='S')band.append(btn('席传 ›',()=>deity(+id.slice(1))));
  band.append(btn((entry.a||'遗一')+'　·　旁证 '+links.length,()=>compare(id)));
@@ -2445,7 +2947,7 @@ function lens(){
  pick('性相','a',Object.keys(elements),Object.keys(elements));
  if(filters.a)panel.append(note(elements[filters.a]));
  const kinds=['互证','同卷','相争','同盟','承法','暗线'];pick('连线','kind',kinds,kinds);
- const list=ids.filter(inView);panel.append(hr(),btn('观图　'+list.length+' 星',()=>{dialog.close();paint();read()},'primary'),btn('重置',()=>{filters={world:-1,era:-1,a:'',kind:''};lens()},'outline'),note('金线追溯前置，曲线联动旁证，朱色断线记相争。选中任一星，才显出它的旁线。'));
+ const list=ids.filter(inView);panel.append(hr(),btn('观图　'+list.length+' 星',()=>{dialog.close();paint();read()},'primary'),btn('重置',()=>{filters={world:-1,era:-1,a:'',kind:''};lens()},'outline'),note('朱线追溯前置，曲线联动旁证，朱色断线记相争。选中任一星，才显出它的旁线。'));
  const wrap=el('div','','chips');for(const n of list)wrap.append(link(n));panel.append(wrap);paint();saveView()
 }
 function compare(id=active){
@@ -2489,7 +2991,7 @@ function paintPages(g,id,x,y,r,rot){
   }
   if(best<.24)break;
   avoid.push(p);const [u,v]=p.map(x=>x*29);
-  line(g,[0,0],[u,v],gold,.7,.9,[2,2]);ring(g,u,v,3.6,paper,1,1,true);ring(g,u,v,3,red,.9);ring(g,u,v,1,red,.7,1,true);
+  line(g,[u*.28,v*.28],[u,v],gold,.7,.9,[2,2]);ring(g,u,v,3.6,paper,1,1,true);ring(g,u,v,3,red,.9);ring(g,u,v,1,red,.7,1,true);
   folioDots.push({...a,x:x+u*r/29,y:y+v*r/29})
  }
 }
@@ -2551,8 +3053,8 @@ function satellites(n){
 }
 function legend(){
  modal('读星图');
- panel.append(p('以筑基为起点，循金线逐关而下。每一关都可从坐忘或丹法入手，再应一难、辨一魔。'),
- note('大星记修持，环星记归处。青线连成星官，金线上有一点微光的短弧和金色虚线标出跨篇的共同线索。互证可自由阅读，不增加过关条件。'),
+ panel.append(p('以筑基为起点，循朱线逐关而下。每一关都可从坐忘或丹法入手，再应一难、辨一魔。'),
+ note('大星记修持，环星记归处。墨线连成星官，朱线上有一点微光的短弧和金色虚线标出跨篇的共同线索。互证可自由阅读，不增加过关条件。'),
  note('在星点停留或用方向键移焦，查看前后关联。点开后，卷内的「循星互证」可以直达另一篇。'),
  note('放大后显星名。至 235% 时，可点读八卷的 478 颗微星，星间细虚线为 50 组原稿互见。微星依同条、互见、同篇等关系，择一颗相关的主星安置。'),
  note('盘周二十八宿作装饰，图中的形位为樊桥故事所设。拖动移图，双指或滚轮缩放，按 Esc 收卷。'),
