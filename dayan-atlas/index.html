@@ -11,7 +11,7 @@ try{if(localStorage.getItem('fanqiao-sky')==='night')rootPaper.classList.add('ni
 body,button,input{font-family:var(--font)}button,input{font:inherit;color:inherit}
 button{background:none;cursor:pointer;border:none;padding:7px 10px;letter-spacing:.07em}
 button:hover,button:focus-visible,a,.red{color:var(--red)}button:focus-visible,a:focus-visible{outline:1px dashed var(--red);outline-offset:2px}
-#land,#paper,header,footer,main,aside,#tip{position:fixed}#land,#paper{top:0;left:0;right:0;bottom:0;inset:0;width:100%;height:100%;pointer-events:none}#paper{z-index:6;mix-blend-mode:multiply;opacity:.35}
+#land,#paper,header,footer,main,aside,#tip{position:fixed}#land,#paper{top:0;left:0;right:0;bottom:0;inset:0;width:100%;height:100%;pointer-events:none}
 header,footer{display:flex;align-items:center;justify-content:space-between;z-index:3;left:3.5vw;right:3.5vw}header{height:88px;top:0}footer{height:72px;bottom:0}
 #brand{display:flex;align-items:center;padding:0;gap:14px}#brand b{display:block;font-size:clamp(22px,2.25vw,38px);letter-spacing:.22em;line-height:1.35;font-weight:800}#brand small{font-size:12px;letter-spacing:.42em}
 .seal{writing-mode:vertical-rl;display:inline-block;background:var(--red);color:#fcf1da;border:1px solid #f2c4a6;outline:2px solid var(--red);font-size:17px;line-height:1.45;letter-spacing:.17em;padding:5px 0 3px;transform:rotate(-5deg);box-shadow:inset 1px -1px 2px #832818}
@@ -58,7 +58,7 @@ input{padding:10px;border:none;border-bottom:1px solid #9a7b59;background:transp
 @media(max-height:520px) and (max-width:820px){aside{top:0;bottom:0;right:0;left:auto;width:60vw}.open main{right:61vw}.open header nav{display:none}}
 .seats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}.seats button{border:1px solid var(--line);padding:8px 2px}.seats small{display:block;font-size:12px;color:var(--red)} .seats span{font-size:14px}
 @media(max-width:370px){nav button,nav button:last-child{font-size:13px;padding-inline:2px}.row{gap:0}.tools button{padding:5px}}
-#paper{mix-blend-mode:multiply;opacity:.062}.night #paper{mix-blend-mode:soft-light;opacity:.115}
+
 .night{--ink:#eee8d9;--dim:#b9c4bf;--red:#efbb81;--line:#b5c3b438;--paper:#11252c;background:#101e27}
 .night #brand b{color:#f7e9ce}.night .seal{outline-color:#ae513d;background:#a84531}
 .night header,.night footer{text-shadow:0 1px 6px #071a20}.night footer small{color:#b3c0b9}
@@ -244,10 +244,6 @@ input{padding:10px;border:none;border-bottom:1px solid #9a7b59;background:transp
 #dialog[open]{position:fixed;top:50%!important;bottom:auto;left:50%;right:auto;margin:0;transform:translate(-50%,-50%)}
 #dialog #body{min-height:0}
 #dialog .workbench .shelf{padding-bottom:12px}
-.succession{position:absolute;width:100%;height:100%;animation:slipLight 5s linear infinite}
-.succession:before{content:'';position:absolute;background:var(--accent);width:4px;height:4px;border-radius:50%;box-shadow:0 0 6px var(--accent)}
-@keyframes slipLight{0%{opacity:0}8%{opacity:1}50%{transform:translate(var(--mx),var(--my))}88%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
-#land{transition:transform .7s ease-out}
 #viewNote{position:absolute;bottom:1.3vw;right:2vw;color:var(--accent);background:var(--wash);padding:7px 12px;font-size:14px;pointer-events:none}
 @media(max-width:410px){#reading .sash button{font-size:13px}#casebar button{padding:6px 3px}}
 @media(min-width:711px){.workbench>div:first-child{position:sticky;top:0;align-self:start}}
@@ -353,7 +349,7 @@ body.ringing>header,body.ringing>main,body.ringing>aside,body.ringing>footer,#at
  #reading .offer{margin:10px 0}#reading .fine{padding-top:12px;margin-top:12px}
 }
 
-#orbitCursor{position:absolute;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;border:1px solid var(--accent);box-shadow:0 0 14px #e5bf8044,inset 0 0 12px #e5bf8024}
+#orbitCursor{position:absolute;top:0;left:0;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;border:1px solid var(--accent);box-shadow:0 0 14px #e5bf8044,inset 0 0 12px #e5bf8024}
 #reading .nineSteps{display:flex;align-items:center;justify-content:space-between;position:relative;margin:0 0 16px}
 .nineSteps:before{content:"";position:absolute;left:3%;right:3%;height:1px;background:var(--rule)}
 .nineSteps button{position:relative;min-width:28px;height:28px;padding:1px 2px;color:var(--dim);font-size:14px;text-shadow:0 0 5px var(--paper);background:var(--paper);border:1px solid transparent;border-radius:50%}
@@ -370,11 +366,9 @@ body.ringing>header,body.ringing>main,body.ringing>aside,body.ringing>footer,#at
 @media(max-width:400px){.nineSteps button{font-size:13px;min-width:24px;height:24px}#reading .act{padding:8px 12px}}
 
 #glints{overflow:hidden}
-#glints i{position:absolute;height:1px;transform-origin:0 0}
-#glints b{display:block;width:100%;height:1px;animation:bridgeLight 5.44s linear infinite;will-change:transform,opacity}
-#glints b:before{content:"";position:absolute;left:-2px;top:-2px;background:var(--red);width:4px;height:4px;border-radius:50%;box-shadow:0 0 7px 2px var(--accent)}
-.night #glints b:before{background:#fff5c9}
-@keyframes bridgeLight{0%{opacity:0;transform:translateX(0)}2%{opacity:1}10%{opacity:1}12.5%,100%{transform:translateX(100%);opacity:0}}
+#glints i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:60% 44% 51% 45%;background:var(--red)}
+.night #glints i{background:#ffbe91}
+#paper{display:none}
 .ringing #paper{z-index:0}.ringing #atlas{isolation:isolate}
 /* 版心与边款 */
 :root{--paper:#f6f2e8;--ink:#282923;--dim:#635f54;--line:#50443346;--red:#963d2c}
@@ -385,7 +379,8 @@ body.night header,body.night footer{text-shadow:none}
 body #tip{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none;font-size:14px;letter-spacing:.04em;padding:6px 11px}
 .ringing #atlas,.ringing.night #atlas{--name:var(--ink);--rule:var(--line);--accent:var(--red);--wash:var(--paper)}
 .ringing #atlas{grid-template-columns:minmax(0,1fr) clamp(378px,32.3vw,590px)}
-#atlas #disc{position:absolute}
+#atlas #disc{position:absolute;overflow:hidden}
+#sky{transform-origin:center}
 #inscription{position:absolute;top:6%;left:4%;display:flex;align-items:flex-start;pointer-events:none;color:var(--ink)}
 #inscription>div{font:15px/1.25 var(--font);letter-spacing:.24em;writing-mode:vertical-rl;padding-top:6px;white-space:nowrap}
 #inscription span{background:#a13a26;color:#fbf5e9;display:inline-block;border:1px solid #f8e9d0;outline:1px solid #a13a26;padding:4px 0 2px;letter-spacing:.08em;font-size:14px;transform:rotate(-4deg);margin-top:13px}
@@ -452,8 +447,6 @@ body #tip{background:var(--paper);color:var(--ink);border:1px solid var(--line);
 #reading .fine:before{content:'';position:absolute;width:100%;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--rule),var(--rule) 66%,transparent)}
 #reading .emblem{max-width:345px;margin:6px auto 12px}
 #reading .fine .switch.chosen{border:0}
-#atlas #glints b:before,#atlas .succession:before{background:var(--red);box-shadow:none;width:3px;height:3px}
-#glints b{animation:bridgeLight 10s linear infinite}
 @media(min-width:821px) and (max-height:810px){
  #atlas #codex{margin:3.4vh 0 2vh}#atlas #casebar{padding-bottom:9px}#reading{padding-top:11px}
  #reading .nineSteps{margin-bottom:15px}#reading .name{margin:8px 0}#reading .offer,#reading .kin{margin:12px 0}
@@ -511,17 +504,17 @@ body #tip{background:var(--paper);color:var(--ink);border:1px solid var(--line);
 html.preparing body>*:not(noscript){visibility:hidden}
 html.night-base,html.night-base body{background-color:#242620}
 .ink-remnant,#inkShade{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:8;--accent:var(--red);--rule:var(--line);--name:var(--ink)}
-#inkShade{opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s .22s;background:#2e302754;backdrop-filter:blur(2px);z-index:10}
+#inkShade{opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s .22s;background:#2e302760;z-index:10}
 .night #inkShade{background:#080a0966}
 #inkShade.open{opacity:1;visibility:visible;transition-delay:0s}
 body.noanim #inkShade{transition:opacity .1s ease,visibility 0s .1s!important}
 #dialog[open],#reading .sheet,#leaf .sheet{animation:none}
 #dialog[open]::backdrop{background:transparent;backdrop-filter:none}
-body.ringing #land{transform:scale(1.037) translate(var(--shoreX,0),var(--shoreY,0))}
+body.reading-modal #chart *{animation-play-state:paused!important}
 #atlas button,button,.settings label{transition:color .16s ease,background-color .18s ease,border-color .2s ease,box-shadow .2s ease}
-#orbitCursor{transition:left .13s ease,top .13s ease,width .15s ease,height .15s ease}
+#orbitCursor{transition:transform .13s ease,width .15s ease,height .15s ease}
 #tip:not([hidden]),#viewNote:not([hidden]){animation:ink-tip .17s ease-out}
-@keyframes ink-tip{from{opacity:.1;transform:translateY(3px)}}
+@keyframes ink-tip{from{opacity:.1}}
 body.noanim #inkShade.open{transition-delay:0s!important}
 #body .brush button.on:after{animation:ink-stroke .22s ease-out;transform-origin:left}
 @keyframes ink-stroke{from{transform:scaleX(.14);opacity:.1}}
@@ -535,6 +528,8 @@ body.noanim #inkShade.open{transition-delay:0s!important}
  mask:var(--bleed) center / var(--wet-edge) var(--wet-edge) no-repeat
 }
 
+#body .chips .current-path{color:var(--red);border-color:currentColor}
+#body .chips .current-path.on{color:var(--paper);background:var(--red)}
 /* @end */</style></head>
 <body class="ringing"><canvas id="land"></canvas><canvas id="paper"></canvas>
 <header><button id="brand" title="回到全图"><span class="seal">遺一</span><span><b>大衍遗一</b><small>樊桥记 · 求道星图</small></span></button><nav id="nav"></nav></header>
@@ -819,7 +814,7 @@ function index(tab=6){
 const inkFlow=(()=>{
  const enabled=typeof Element!=='undefined'&&!!Element.prototype.animate;
  const active=new Map(),copies=new Map(),curve='cubic-bezier(.22,.68,.25,1)';
- let ready=false;
+ let ready=false,sharedStyle;
  function stop(key){
   const a=active.get(key);
   if(a){active.delete(key);a.cancel()}
@@ -848,13 +843,20 @@ const inkFlow=(()=>{
   if(!ready||!enabled||!document.body.attachShadow)return;
   const host=el('div','','ink-remnant'),root=host.attachShadow({mode:'closed'});
   host.setAttribute('aria-hidden','true');host.setAttribute('inert','');
-  const sheet=$('paperStyle').cloneNode(true);
-  sheet.textContent+='\n*{pointer-events:none!important;animation:none!important;transition:none!important}';
+  if(!sharedStyle){
+   const css=$('paperStyle').textContent+'\n*{pointer-events:none!important;animation:none!important;transition:none!important}';
+   if('adoptedStyleSheets' in root&&typeof CSSStyleSheet!=='undefined'&&CSSStyleSheet.prototype.replaceSync){
+    try{sharedStyle=new CSSStyleSheet();sharedStyle.replaceSync(css)}catch{sharedStyle=null}
+   }
+   if(!sharedStyle)sharedStyle=el('style',css)
+  }
+  if(sharedStyle.nodeType)root.append(sharedStyle.cloneNode(true));
+  else root.adoptedStyleSheets=[sharedStyle];
   const wrapper=el('div','',document.body.className);
   wrapper.style.cssText='position:absolute;top:0;bottom:0;left:0;right:0;overflow:hidden;background:none;pointer-events:none';
   if(inside){wrapper.id='dialog';wrapper.dataset.scene=dialog.dataset.scene;wrapper.style.border='0';wrapper.style.boxShadow='none'}
   const pending=[],base=inside?dialog.getBoundingClientRect():{left:0,top:0};
-  root.append(sheet,wrapper);
+  root.append(wrapper);
   for(const n of sources){
    if(!n||!n.getClientRects().length)continue;
    const r=n.getBoundingClientRect(),v=n.cloneNode(true);
@@ -889,14 +891,14 @@ const inkFlow=(()=>{
   if(!ready)return;
   clear('page');clear('chart');clear('old');
   const layers=document.body.classList.contains('ringing')?[$('atlas')]:[document.querySelector('header'),map,$('slip'),document.querySelector('footer')];
-  keep('scene',[$('land'),...layers,$('paper')],ms)
+  keep('scene',[$('land'),...layers],ms)
  }
  function close(){
   if(!dialog.open)return;
   clear('turn');
   keep('close',[dialog],215);
   $('inkShade').classList.remove('open');
-  dialog.close()
+  dialog.close();document.body.classList.remove('reading-modal')
  }
  function page(title){
   const change=dialog.open;
@@ -905,7 +907,7 @@ const inkFlow=(()=>{
   dialog.classList.remove('wide');dialog.dataset.scene='';
   $('title').textContent=title;panel.replaceChildren();
   if(!change){
-   dialog.showModal();$('inkShade').classList.add('open');
+   document.body.classList.add('reading-modal');dialog.showModal();$('inkShade').classList.add('open');
    const rest='translate(-50%,-50%)';
    run('modal',dialog,anim?[{opacity:0,transform:rest+' translateY(10px) scale(.985)'},{opacity:1,transform:rest+' translateY(0) scale(1)'}]:[{opacity:0},{opacity:1}],anim?280:100)
   }else{
@@ -937,31 +939,86 @@ const inkFlow=(()=>{
 
 /* @end */
 /* @module land.js */
-// 纸、远岫、近岸。山势与纸帘纹由固定种子确定，屏幕移动只改变望见它们的位置。
+// 纸、远岫、近岸。山势与纸帘纹由固定种子确定，移镜时保留纸面原位。
 function rand(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
 let night=false;
 try{night=localStorage.getItem('fanqiao-sky')==='night'}catch{}
+// 山水仅在尺寸、装帧或色调改变时重绘。题跋重开、旧卷返回复用现有像素。
+const riceStock={papers:[],washes:[],key:'',current:null,previous:null};
+const mistField=(()=>{const r=rand(781),f=new Float32Array(16384);for(let i=0;i<f.length;i++)f[i]=r()-.5;return f})();
+// 只在同一视口换色或收跋时截存上一幅的下半部，回程不用重画几千笔皴纹。
+// 桌面 1440×900 常见留存约 2 MB。过大、旋转或窗口变更时直接舍弃。
+function turnShore(canvas,current,key){
+ const old=riceStock.current,restore=riceStock.previous;
+ riceStock.previous=null;
+ if(!old||old.w!==current.w||old.h!==current.h||old.d!==current.d)return null;
+ const y=Math.floor(old.height*old.d*.44),w=Math.min(canvas.width,Math.ceil((old.width+3)*old.d)),h=Math.min(canvas.height,Math.ceil(old.height*old.d))-y;
+ if(w*h<=2000000&&w>0&&h>0){
+  const band=document.createElement('canvas');band.width=w;band.height=h;
+  band.getContext('2d').drawImage(canvas,0,y,w,h,0,0,w,h);
+  riceStock.previous={key:riceStock.key,band,y}
+ }
+ return restore&&restore.key===key?restore:null
+}
 function landscape(render=null){
  const w=render?1600:innerWidth,h=render?1200:innerHeight,d=render?2:Math.min(2,devicePixelRatio),a=render?render.out:$('land'),paper=render?render.fiber:$('paper');
- const g=a.getContext('2d'),pc=paper.getContext('2d');
+ const small=w<=620||w<=820&&h>w;
+ const width=render?w:Math.min(w,$('firmament').clientWidth||w);
+ const height=render?h:Math.min(h,$('firmament').clientHeight||(small?Math.min(h*.49,w*1.02):h));
+ const key=[w,h,width,height,d,night].join('/');
+ if(!render){
+  if(riceStock.key===key&&a.width===Math.round(w*d)&&a.height===Math.round(h*d))return;
+  document.body.classList.toggle('night',night);
+  $('tone').textContent=night?'昼卷':'夜图';
+ }
+ const current={w,h,d,width,height},restore=render?null:turnShore(a,current,key);
+ const g=a.getContext('2d');
  const base=night?'#242620':'#f6f2e8',ink=night?'#f2e8d0':'#292b25',verm=night?'#c87253':'#a03524';
- a.width=Math.round(w*d);a.height=Math.round(h*d);g.scale(d,d);g.fillStyle=base;g.fillRect(0,0,w,h);
- const r=rand(781),f=Float32Array.from({length:16384},()=>r()-.5);
+ if(a.width!==Math.round(w*d))a.width=Math.round(w*d);
+ if(a.height!==Math.round(h*d))a.height=Math.round(h*d);
+ g.setTransform(d,0,0,d,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ const f=mistField;
  function noise(x,y=0){
   const u=Math.floor(x),v=Math.floor(y),i=(u+128*v)&16383;
   let s=x-u,t=y-v;s*=s*(3-2*s);t*=t*(3-2*t);
   return (f[i]*(1-s)+s*f[(i+1)&16383])*(1-t)+t*(f[(i+128)&16383]*(1-s)+s*f[(i+129)&16383])
  }
- // 宣纸的浅色云斑以低分辨率绘入底纸，最上层再压帘纹与散纤维。
- const W=paper.width=Math.max(1,Math.ceil(w/8)),H=paper.height=Math.max(1,Math.ceil(h/8)),wash=pc.createImageData(W,H);
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  const j=(x+y*W)*4,bleed=.51+noise(x/24,y/26)+.41*noise(x/4,y/7)+.17*noise(x/2,y);
-  wash.data[j]=night?195:129;wash.data[j+1]=night?188:99;wash.data[j+2]=night?149:55;wash.data[j+3]=bleed*(night?9:8)
+ // 把纤维和帘纹一次压到小幅纸样。仍使用原昼夜叠色，省去每帧整屏混合。
+ // 云斑、松枝、灯舟不在纸样中，山水依旧按整张画的实际尺寸绘制。
+ const W=Math.max(1,Math.ceil(w/8)),H=Math.max(1,Math.ceil(h/8));
+ const stock=riceStock;
+ if(!render&&!stock.papers.length)drawFibers(paper,Math.min(397,w),Math.min(396,h));
+ if(!render&&(stock.w!==W||stock.h!==H)){
+  stock.w=W;stock.h=H;stock.washes=[]
  }
- pc.putImageData(wash,0,0);g.drawImage(paper,0,0,w,h);
- const small=w<=620||w<=820&&h>w;
- const width=render?w:Math.min(w,$('firmament').clientWidth||w);
- const height=render?h:Math.min(h,$('firmament').clientHeight||(small?Math.min(h*.49,w*1.02):h));
+ const index=Number(night);
+ if(!render&&!stock.papers[index]){
+  const tile=document.createElement('canvas'),ctx=tile.getContext('2d');
+  tile.width=paper.width;tile.height=paper.height;
+  ctx.fillStyle=base;ctx.fillRect(0,0,tile.width,tile.height);
+  ctx.globalCompositeOperation=night?'soft-light':'multiply';
+  ctx.globalAlpha=night?.115:.062;ctx.drawImage(paper,0,0);
+  stock.papers[index]=tile
+ }
+ g.fillStyle=render?base:g.createPattern(stock.papers[index],'repeat')||base;
+ g.fillRect(0,0,w,h);
+ let tint=render?paper:stock.washes[index];
+ if(render||!tint){
+  if(!render)tint=stock.washes[index]=document.createElement('canvas');
+  tint.width=W;tint.height=H;
+  const pc=tint.getContext('2d'),wash=pc.createImageData(W,H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+   const j=(x+y*W)*4,bleed=.51+noise(x/24,y/26)+.41*noise(x/4,y/7)+.17*noise(x/2,y);
+   wash.data[j]=night?195:129;wash.data[j+1]=night?188:99;wash.data[j+2]=night?149:55;wash.data[j+3]=bleed*(night?9:8)
+  }
+  pc.putImageData(wash,0,0)
+ }
+ g.save();g.imageSmoothingEnabled=!!render;g.drawImage(tint,0,0,w,h);g.restore();
+ if(!render){stock.key=key;stock.current=current}
+ if(restore){
+  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(restore.band,0,restore.y);g.restore();
+  return
+ }
  const unit=Math.min(width,height)/850;
  const tone=night?.78:1;
  // 使山的上缘出没在雾中，山腰留出水口。整座山的主峰避开盘面。
@@ -976,17 +1033,22 @@ function landscape(render=null){
    return water-high*veil*Math.max(.001,(1-u)**1.7*(.97+n)+.20*Math.exp(-85*(u-.29)**2)+n*.46*(1-u));
   };
   g.save();if(side){g.translate(width,0);g.scale(-1,1)}
-  g.beginPath();g.moveTo(-2,water);for(let x=0;x<len;x+=step)g.lineTo(x,ridge(x));g.lineTo(len,water);g.closePath();
+  const crest=[];
+  g.beginPath();g.moveTo(-2,water);
+  for(let x=0;x<len;x+=step){const y=ridge(x);crest.push(y);g.lineTo(x,y)}
+  crest.push(water);g.lineTo(len,water);g.closePath();
   const grad=g.createLinearGradient(0,water-high,0,water);
   for(const [t,v] of [[0,.93],[.29,.87],[.72,.44],[.88,.11],[1,0]])grad.addColorStop(t,ink+Math.round(255*v*shade*tone).toString(16).padStart(2,'0'));
   g.fillStyle=grad;g.fill();g.clip();
   // 短皴以峰背为起点，笔锋微偏，扔开近水的空白。
   const k=rand(phase*467);g.lineCap='round';
   for(let i=0;i<len*3;i++){
-   const x=k()*len,y=ridge(x),length=(water-y)*(.08+k()*.7);
+   const x=k()*len,u=x/step,j=Math.min(crest.length-2,Math.floor(u));
+   const y=render?ridge(x):crest[j]+(crest[j+1]-crest[j])*(u-j);
+   const length=(water-y)*(.08+k()*.7),opacity=tone*shade*(.07+k()*.19)*(1-x/len),color=k()<.56?base:ink,lineWidth=.22+k()**3*2.7;
+   if(!render&&(opacity<.5/255||length<.2))continue;
    g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x-length*.09,y+length*.5,x+length*(.14+noise(x/18)*.31),y+length);
-   g.globalAlpha=tone*shade*(.07+k()*.19)*(1-x/len);g.strokeStyle=k()<.56?base:ink;
-   g.lineWidth=.22+k()**3*2.7;g.stroke()
+   g.globalAlpha=opacity;g.strokeStyle=color;g.lineWidth=lineWidth;g.stroke()
   }
   g.restore()
  }
@@ -1055,8 +1117,11 @@ function landscape(render=null){
  for(let i=0;i<44;i++){const x=brush()*63-30,y=1+brush()**1.7*10;line(x,y,x+brush()*13,y+.35,.46+brush()*.41,brush()*.31)}
  for(let i=0;i<3;i++)line(17+brush()*3,3+i*2,21+brush()*2,3+i*2,.8,.68-i*.16,verm);
  g.restore();g.restore();
- // 纸纹独立于卷面缩放，限制纹理预算，避免大屏反复分配巨幅位图。
- const grain=rand(183),pw=paper.width=Math.min(1920,w),ph=paper.height=Math.min(1220,h),sheet=pc.createImageData(pw,ph),pixels=sheet.data;
+ if(render)drawFibers(paper,w,h)
+}
+function drawFibers(paper,pw,ph){
+ paper.width=pw;paper.height=ph;
+ const grain=rand(183),pc=paper.getContext('2d'),sheet=pc.createImageData(pw,ph),pixels=sheet.data;
  for(let j=0;j<ph;j++){
   const bias=grain()*17+(j%4===0?-24:0);
   for(let i=0,k=4*j*pw;i<pw;i++,k+=4){
@@ -1069,8 +1134,6 @@ function landscape(render=null){
   const x=grain()*pw,y=grain()*ph;
   pc.lineWidth=.28+grain()*.87;pc.globalAlpha=.27+grain()*.6;pc.beginPath();pc.moveTo(x,y);pc.quadraticCurveTo(x+grain()*7,y+grain()*5,x+grain()*16-6,y+grain()*16-8);pc.stroke()
  }
- if(render)return;document.body.classList.toggle('night',night);
- $('tone').textContent=night?'昼卷':'夜图';
 }
 
 /* @end */
@@ -1538,9 +1601,25 @@ const spot=(r,a)=>circle(530,530,r,a);
 const turn=(i,n)=>((i%n)+n)%n;
 const parse=id=>[id[0],+id.slice(1)];
 const node={},edges=[],meta={};
-function previous(id){return edges.filter(e=>e[1]===id).map(e=>e[0])}
-function parents(id){return [id,...previous(id).flatMap(parents)]}
-function children(id){return edges.filter(e=>e[0]===id).map(e=>e[1])}
+// 完成布星后图谱只读，首次查询时按原边序建立双向索引。合流的多条来路保留重复项。
+let towardCore,towardRim;
+const trails=new Map(),noStars=Object.freeze([]);
+function indexStars(){
+ towardCore=new Map();towardRim=new Map();
+ for(const [u,v] of edges){
+  if(!towardCore.has(v))towardCore.set(v,[]);
+  if(!towardRim.has(u))towardRim.set(u,[]);
+  towardCore.get(v).push(u);towardRim.get(u).push(v)
+ }
+ for(const row of towardCore.values())Object.freeze(row);
+ for(const row of towardRim.values())Object.freeze(row)
+}
+function previous(id){if(!towardCore)indexStars();return towardCore.get(id)||noStars}
+function children(id){if(!towardRim)indexStars();return towardRim.get(id)||noStars}
+function parents(id){
+ if(!trails.has(id))trails.set(id,Object.freeze([id,...previous(id).flatMap(parents)]));
+ return trails.get(id)
+}
 function indexOf(id){let [k,i]=parse(id);return k==='A'||k==='C'?i:Math.floor(i/2)}
 function label(g,t,x,y,f,c=ivory,where='center',weight=400,halo=0){
  g.save();g.fillStyle=c;g.font=weight+' '+f+'px "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif';g.textAlign=where;g.textBaseline='middle';
@@ -1549,21 +1628,23 @@ function label(g,t,x,y,f,c=ivory,where='center',weight=400,halo=0){
 }
 // 笔画不是等粗直线。依两端坐标决定入笔的轻重，使平移与重画时纸上笔迹不闪。
 function line(g,a,b,c,l=1,o=1,dash=[]){
+ g.save();g.globalAlpha*=o;g.fillStyle=c;
+ inkStroke(g,a,b,l,dash);g.restore()
+}
+function inkStroke(g,a,b,l,dash){
  const x=a[0],y=a[1],u=b[0],v=b[1],dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
  if(len<.01)return;
- g.save();g.globalAlpha*=o;g.beginPath();
- if(dash.length||l<.72||len<3){
-  g.strokeStyle=c;g.lineWidth=l;g.setLineDash(dash);g.moveTo(x,y);g.lineTo(u,v);g.stroke()
+ g.beginPath();
+ if((dash&&dash.length)||l<.72||len<3){
+  g.strokeStyle=g.fillStyle;g.lineWidth=l;g.setLineDash(dash||[]);g.moveTo(x,y);g.lineTo(u,v);g.stroke()
  }else{
   const h=Math.sin(x*1.79+y*1.87+dx*.39),w=l*.58/len,nx=-dy*w,ny=dx*w,press=1.48+.15*h;
-  g.fillStyle=c;
   g.moveTo(x-.24*nx,y-.24*ny);
   g.quadraticCurveTo(x+.35*dx+nx*press,y+.35*dy+ny*press,u+.65*nx,v+.65*ny);
   g.lineTo(u-.66*nx,v-.66*ny);
   g.quadraticCurveTo(x+.59*dx-nx*(1.5-.47*h),y+.59*dy-ny*(1.5-.47*h),x-.24*nx,y-.24*ny);
   g.fill()
  }
- g.restore()
 }
 function ring(g,x,y,r,c,l=1,o=1,fill=false){
  g.save();g.globalAlpha*=o;g.lineWidth=l;g.beginPath();g.arc(x,y,r,0,T);
@@ -1588,13 +1669,23 @@ function star(g,x,y,r,c,where=false){
   ring(g,x,y,s*1.15,paper,1,1,true);g.lineWidth=.39*s;g.strokeStyle=c;g.beginPath();
   g.ellipse(x,y,s*.96,s*.91,slant,0,T);g.stroke()
  }else{
-  g.beginPath();g.fillStyle=c;g.ellipse(x,y,s*1.04,s*.96,slant,0,T);g.fill();
-  if(r>3){g.globalAlpha*=.28;g.beginPath();g.ellipse(x+s*.08,y+s*.06,s*1.112,s*1.052,slant,0,T);g.fill()}
+  g.fillStyle=c;inkPoint(g,x,y,s,slant,r>3)
  }
  g.restore()
 }
+function inkPoint(g,x,y,s,a,wash){
+ g.beginPath();g.ellipse(x,y,s*1.04,s*.96,a,0,T);g.fill();
+ if(wash){
+  const alpha=g.globalAlpha;g.globalAlpha=alpha*.28;
+  g.beginPath();g.ellipse(x+s*.08,y+s*.06,s*1.112,s*1.052,a,0,T);g.fill();
+  g.globalAlpha=alpha
+ }
+}
+// 三十二种星形共享只读坐标。导出与案几可复用，禁止把当次选择写回模板。
+const inkTemplates=[],inkPoses=[];
 function diagram(i){
- let pts=[],paths=[],arcs=[],add=(x,y)=>pts.push([x,y]),rad=(n,r=1,a=0)=>Array.from({length:n},(_,k)=>circle(0,0,r,T*k/n+a));
+ if(inkTemplates[i])return inkTemplates[i];
+ let pts=[],paths=[],arcs=[],rad=(n,r=1,a=0)=>Array.from({length:n},(_,k)=>circle(0,0,r,T*k/n+a));
  if(i===0){pts=[[-.88,-.39],[-.87,.47],[-.21,.44],[-.23,-.31],[.27,-.53],[.76,-.37],[1,.07]];paths=[[0,1,2,3,0],[3,4,5,6]]}
  if(i===1){pts=rad(6).slice(0,3).concat(rad(6).slice(4));paths=[[2,1,0,3,4]];arcs=[[0,0,1.02,PI*.30,PI*2.7]]}
  if(i===2){pts=[[-.72,-.83],[-.38,-.48],[-.81,-.06],[-.29,.27],[-.5,.88],[.37,.79],[.88,.18]];paths=[[0,1,2,3,4],[3,5],[3,6]]}
@@ -1646,25 +1737,46 @@ function diagram(i){
  if(i===29){pts=Array.from({length:8},(_,j)=>circle(0,0,.29+.10*j,.25+j*1.19));paths=[[0,1,2,3,4,5,6,7]]}
  if(i===30){pts=[[-.8,-.68],[-.38,-.34],[-.38,.34],[-.8,.68],[.8,-.68],[.38,-.34],[.38,.34],[.8,.68]];paths=[[0,1,2,3],[4,5,6,7],[1,5],[2,6]]}
  if(i===31){pts=rad(8);paths=[[0,1,2],[3,4,5],[6,7]];arcs=[[0,0,.61,-.7,4.5]]}
- return {pts,paths,arcs}
+ for(const rows of [pts,paths,arcs]){for(const row of rows)Object.freeze(row);Object.freeze(rows)}
+ return inkTemplates[i]=Object.freeze({pts,paths,arcs})
 }
 function glyph(g,i,x,y,r,c,on=false,big=false,rot=0){
  const compact=!big&&g.canvas===sky&&sky.clientWidth<=520&&zoom<1.68;
  const {pts,paths,arcs}=diagram(i),size=big?4.76:compact?4.1:on?3.45:3.04;
- const conv=([u,v])=>[x+(u*Math.cos(rot)-v*Math.sin(rot))*r,y+(v*Math.cos(rot)+u*Math.sin(rot))*r];
- const ps=pts.map(conv);
+ // 主图先把每群归一到局部半径 29，再用画布变换平移、缩放。
+ // 只缓存角度对应的坐标，不缓存大小、选中态、题字、昼夜墨色。
+ const local=!big&&x===0&&y===0&&r===29;
+ const poses=local&&(inkPoses[i]||(inkPoses[i]=new Map()));
+ let pose=poses&&poses.get(rot);
+ if(!pose){
+  const cos=Math.cos(rot),sin=Math.sin(rot);
+  const project=([u,v])=>[x+(u*cos-v*sin)*r,y+(v*cos+u*sin)*r];
+  pose={ps:pts.map(project),gap:i===1?project([0,1]):null};
+  if(poses&&poses.size<64){for(const p of pose.ps)Object.freeze(p);Object.freeze(pose.ps);poses.set(rot,pose)}
+ }
+ const ps=pose.ps;
  const fine=big||zoom>=2.55;
  for(let [a,b,s,start,end] of arcs){
   g.save();g.lineWidth=big?1.25:1;g.globalAlpha*=fine?.54:.42;g.strokeStyle=c;g.beginPath();g.arc(x,y,r*s,start+rot,end+rot);g.stroke();g.restore()
  }
- for(let path of paths)for(let j=1;j<path.length;j++)line(g,ps[path[j-1]],ps[path[j]],c,big?2:compact?3.1:on?2.45:fine?1.48:1.98,on?.97:.9);
+ // 同色的一组线共用一次画笔状态。仍逐笔落墨，使相交处的浓淡保持不变。
+ const width=big?2:compact?3.1:on?2.45:fine?1.48:1.98;
+ g.save();g.globalAlpha*=on?.97:.9;g.fillStyle=c;
+ for(const path of paths)for(let j=1;j<path.length;j++)inkStroke(g,ps[path[j-1]],ps[path[j]],width);
+ g.restore();
  if(fine&&[3,5,7,9,14].includes(i))ps.forEach(a=>line(g,[x,y],a,c,1,.54));
  if(i===5&&fine)for(let [u,v] of ps){g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));g.strokeStyle=c;g.lineWidth=1.08;g.beginPath();g.ellipse(.52*r,0,.49*r,.19*r,0,0,T);g.stroke();g.restore()}
  if(i===1){
-  let gap=conv([0,1]);ring(g,...gap,big?8:3.5,c,1,.92);
+  ring(g,...pose.gap,big?8:3.5,c,1,.92);
   if(big&&x!==115)label(g,'虚 席',x,y+r+22,15,red)
  }
- ps.forEach(([u,v],j)=>{star(g,u,v,size,c,fine&&j===0)});
+ if(fine)star(g,ps[0][0],ps[0][1],size,c,true);
+ g.save();g.fillStyle=c;
+ for(let j=fine?1:0;j<ps.length;j++){
+  const [u,v]=ps[j],a=Math.sin(u*1.29+v*.83);
+  inkPoint(g,u,v,size*(1+a*.054),a,size>3)
+ }
+ g.restore();
  star(g,x,y,big?7.42:compact?5.36:i===29?3.63:on?4.8:4.23,on?bright:c,true);return ps
 }
 const sectors=['北斗','缺席','分流','三表','七元','五蕴','纸门','三忘'];
@@ -1927,6 +2039,20 @@ const sizes=[18,17,22,14,18,17,13,15,20];
 let picks=[];
 const sizeOf=id=>sizes[rank[id]];
 const focusPath=()=>goal&&parents(goal).includes(active)?goal:active;
+// 主图同一时刻只循一支。全程、落笔和验录仍查完整的前置图。
+// 逆行遇到合流先保留玩家所在支，再循尚未完成的前置，平手沿用卷内次序。
+function inkPath(target=focusPath(),via=active){
+ const path=[target];
+ let id=target;
+ while(rank[id]>0){
+  const forks=previous(id);
+  const through=forks.length>1?forks.filter(n=>rank[n]>=rank[via]&&parents(n).includes(via)):forks;
+  const choices=through.length?through:forks;
+  const next=choices.find(n=>!done(n))||choices[0];
+  path.push(next);id=next
+ }
+ return path.reverse()
+}
 function segment(u,v){
  const a=node[u],b=node[v],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
  const at=t=>a.map((k,i)=>k+(b[i]-k)*t/d);
@@ -1968,48 +2094,61 @@ function inkSeal(g){
  g.quadraticCurveTo(2,-.4,-8,3);g.lineTo(-10,.2);g.fill();
  g.restore()
 }
-function mapDraw(g,suppressLabels=false){
+// 星位不动。普通线段沿用两端已裁去星群半径的静态坐标。
+const strokes=edges.map(([u,v])=>[u,v,...segment(u,v)]);
+function mapDraw(g,suppressLabels=false,pad=1){
  // 小屏缩至全图只题当前点和合例，导出按原尺幅排题。
  const tiny=!suppressLabels&&g.canvas===sky&&sky.clientWidth>0&&sky.clientWidth<=520;
  const compact=tiny&&zoom<1.68;
  const phoneSize=tiny?Math.min(1.13,390/sky.clientWidth):1;
- const path=focusPath(),chosen=new Set(parents(path)),next=children(active),deep=zoom>=1.68,detail=zoom>=2.55;
+ const path=inkPath(),chosen=new Set(path),next=children(active),deep=zoom>=1.68,detail=zoom>=2.55;
+ const filter=activeFilter(),margin=530*pad+zoom*55,originX=530-pan[0]/zoom,originY=530-pan[1]/zoom,reach=margin/zoom;
+ const lineScale=zoom**-.36,arrowScale=zoom**-.29;
  hit=[];picks=[];folioDots=[];
  g.save();g.translate(530+pan[0],530+pan[1]);g.scale(zoom,zoom);g.translate(-530,-530);
- const visible=([x,y])=>Math.abs((x-530)*zoom+pan[0])<=530+zoom*55&&Math.abs((y-530)*zoom+pan[1])<=530+zoom*55;
+ const visible=([x,y])=>Math.abs(x-originX)<=reach&&Math.abs(y-originY)<=reach;
  inkOutline(g);
  // 朱砂主脉置于普通支路之上。
- const brightEdges=[],background=[];
- for(const edge of edges)(edge.every(n=>chosen.has(n))?brightEdges:background).push(edge);
- for(let [u,v] of [...background,...brightEdges]){
-  const live=chosen.has(u)&&chosen.has(v),out=active===u,kept=done(u)&&done(v);
-  const [m,n]=segment(u,v),col=live?bright:out?red:kept?gold:ice;
-  if((live||out)&&zoom<1.68){
+ const brightEdges=[];
+ for(const edge of strokes){
+  const [u,v,m,n]=edge;
+  if(chosen.has(u)&&chosen.has(v)){brightEdges.push(edge);continue}
+  if(Math.min(m[0],n[0])>originX+reach||Math.max(m[0],n[0])<originX-reach||
+     Math.min(m[1],n[1])>originY+reach||Math.max(m[1],n[1])<originY-reach)continue;
+  const kept=done(u)&&done(v);
+  const opacity=filter&&(!inView(u)||!inView(v))?.1:kept?.94:.74;
+  edgeStroke(m,n,kept?gold:ice,false,opacity)
+ }
+ for(const [,,m,n] of brightEdges)edgeStroke(m,n,bright,true,1);
+ function edgeStroke(m,n,col,live,opacity){
+  if(live&&!deep){
    const len=Math.hypot(n[0]-m[0],n[1]-m[1]),lead=compact?6:3.4;
-   if(len>0)for(let j=0;j<2;j++){const delta=(n[j]-m[j])*lead/len;m[j]-=delta;n[j]+=delta}
+   if(len>0){
+    const dx=(n[0]-m[0])*lead/len,dy=(n[1]-m[1])*lead/len;
+    m=[m[0]-dx,m[1]-dy];n=[n[0]+dx,n[1]+dy]
+   }
   }
-  const opacity=live?1:out?.97:activeFilter()&&(!inView(u)||!inView(v))?.1:kept?.94:.74;
-  line(g,m,n,col,(live?(compact?4.65:3.36):out?2.55:compact?2.46:1.72)/Math.pow(zoom,.36),opacity);
-  if(live||out||detail&&opacity>.4){
+  line(g,m,n,col,(live?(compact?4.65:3.36):compact?2.46:1.72)*lineScale,opacity);
+  if(live||detail&&opacity>.4){
    const dx=n[0]-m[0],dy=n[1]-m[1],x=m[0]+dx*.59,y=m[1]+dy*.59;
-   const f=Math.min(1,Math.hypot(dx,dy)/11)*(live||out?1:.65)/Math.pow(zoom,.29);
+   const f=Math.min(1,Math.sqrt(dx*dx+dy*dy)/11)*(live?1:.65)*arrowScale;
    g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));g.scale(f,f);g.fillStyle=col;g.globalAlpha*=opacity;
    g.beginPath();g.moveTo(5,0);g.lineTo(-3.5,3.6);g.lineTo(-1,0);g.lineTo(-3.5,-3.6);g.fill();g.restore()
   }
  }
- if(anim){$('land').style.setProperty?.('--shoreX',Math.tanh(pan[0]/460)*1.35+'%');$('land').style.setProperty?.('--shoreY',Math.tanh(pan[1]/460)*1.35+'%')}paintThreads(g);const titles=[];
+ paintThreads(g);const titles=[];
  for(const [id,xy] of Object.entries(node)){
   if(!visible(xy))continue;
   const [k,i]=parse(id),[x,y]=xy,lit=chosen.has(id),cur=active===id,near=next.includes(id),a=angles[id],R=sizeOf(id),r=rank[id];
-  const faded=activeFilter()&&!inView(id)&&!cur;if(faded){g.save();g.globalAlpha=.13}
-  const col=lit?bright:near?red:done(id)?gold:r===1||r===2?ivory:ice;
+  const faded=filter&&!inView(id)&&!lit;if(faded){g.save();g.globalAlpha=.13}
+  const col=lit?bright:near?ivory:done(id)?gold:r===1||r===2?ivory:ice;
   if(k==='O'){
    inkSeal(g)
   }else{
    if(cur)bloom(g,x,y,R+5,red,.92);
    g.save();g.translate(x,y);g.scale(R/29,R/29);
    if(!cur&&!lit&&!near&&!done(id))g.globalAlpha*=r===6||r===7?.95:1;
-   const ps=glyph(g,meaning(id)[0],0,0,29,col,lit||near,false,k==='A'?0:a);
+   const ps=glyph(g,meaning(id)[0],0,0,29,col,lit,false,k==='A'?0:a);
    if(cur&&zoom>=4.1)paintPages(g,id,x,y,R,k==='A'?0:a);
    if(life.seen.includes('delay')&&id==='C0')line(g,ps[7],ps[0],red,1.7,.9);
    if(life.finished===4&&id==='S35')star(g,...circle(0,0,28,a+T*4/5),4,red,true);
@@ -2030,125 +2169,72 @@ function mapDraw(g,suppressLabels=false){
  }
  // 每行文字都让开实体星群。低倍率优先显示选中路径。
  const occupied=[];
- const spine=brightEdges.map(([p,q])=>segment(p,q));
+ const spine=brightEdges.map(([,,m,n])=>[m,n]);
  for(let e of titles.sort((a,b)=>b.priority-a.priority)){
   const {id,x,y,text,f,lit,cur,near,r,a,R}=e,w=f*text.length*.5+1,h=f*.52+1;
   let places=r===8?[a,a+.18,a-.18,PI,0,PI/2,-PI/2]:[PI,0,a,a+PI,a+PI/2,a-PI/2,PI/2,-PI/2];
-  const options=places.map((angle,j)=>{
-   let [u,v]=circle(x,y,R+(cur?10:4)+Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h,angle);
-   const overlap=hit.some(([n,p,q,radius])=>n!==id&&Math.hypot(Math.max(0,Math.abs(p-u)-w),Math.max(0,Math.abs(q-v)-h))<radius-6);
-   const blocked=occupied.some(k=>Math.abs(k.x-u)<w+k.w+1&&Math.abs(k.y-v)<h+k.h+1);
-   let pathPenalty=0;
-   // 题字避让朱脉时也计入笔锋，防止笔画被纸色描边截断。
+  let u,v,cost=Infinity;
+  // 顺序即偏好。首个无碰撞位置已经最优，后续位置不再计算。
+  for(let j=0;j<places.length;j++){
+   const angle=places[j],sn=Math.sin(angle),cs=Math.cos(angle);
+   const distance=R+(cur?10:4)+Math.abs(sn)*w+Math.abs(cs)*h;
+   const px=x+sn*distance,py=y-cs*distance;
+   let penalty=((px<w||px>1060-w||py<h||py>1060-h)?160:0)+j*.34;
+   if(penalty>=cost||occupied.some(k=>Math.abs(k.x-px)<w+k.w+1&&Math.abs(k.y-py)<h+k.h+1))continue;
+   for(let j=0;j<hit.length;j++){
+    const entry=hit[j],r=entry[3]-6;
+    const dx=Math.abs(entry[1]-px)-w;
+    if(dx>=r||entry[0]===id)continue;
+    const dy=Math.abs(entry[2]-py)-h;
+    if(dy<r&&Math.max(dx,0)**2+Math.max(dy,0)**2<r*r){penalty+=60;break}
+   }
+   if(penalty>=cost)continue;
    for(const [m,n] of spine){
     const dx=n[0]-m[0],dy=n[1]-m[1];
-    const t=Math.max(0,Math.min(1,((u-m[0])*dx+(v-m[1])*dy)/(dx*dx+dy*dy)));
-    if(Math.abs(m[0]+dx*t-u)<w+4&&Math.abs(m[1]+dy*t-v)<h+4)pathPenalty+=1
+    const t=Math.max(0,Math.min(1,((px-m[0])*dx+(py-m[1])*dy)/(dx*dx+dy*dy)));
+    if(Math.abs(m[0]+dx*t-px)<w+4&&Math.abs(m[1]+dy*t-py)<h+4)penalty+=25
    }
-   return [u,v,((u<w||u>1060-w||v<h||v>1060-h)?160:0)+(blocked?200:0)+(overlap?60:0)+pathPenalty*25+j*.34]
-  }).sort((a,b)=>a[2]-b[2]);
-  let [u,v,cost]=options[0];
+   if(penalty<cost){u=px;v=py;cost=penalty}
+   if(penalty<3)break
+  }
   if(cost>50&&!lit&&!cur&&!near||cost>=200)continue;
   occupied.push({x:u,y:v,w,h});
-  label(g,text,u,v,f,lit?bright:near?red:ivory,'center',lit?600:500,detail?2.6:4);
+  label(g,text,u,v,f,lit?bright:ivory,'center',lit?600:500,detail?2.6:4);
   hit.push([id,u,v,Math.min(14,w)])
  }
  g.restore()
 }
 
-// 走朱只在星盘上临摹一遍实际行路。卷心先落墨，同重并起，合流处只点一次。
+// 珠锋沿已画好的单线走一遍，不重复勾线，也不在停笔后循环合成。
 let routeInk=null;
 function clearRoute(){
  if(!routeInk)return;
  const old=routeInk;routeInk=null;
- if(old.frame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(old.frame);
- old.sheet.remove()
+ old.cancel();$('glints').replaceChildren()
 }
 function traceRoute(opening=false){
  clearRoute();
- if(!shown||!anim||typeof requestAnimationFrame!=='function'||typeof document.createElementNS!=='function')return;
- const disc=$('disc'),width=sky.clientWidth;
- if(!disc||!width)return;
- const make=(tag,attrs,parent)=>{
-  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
-  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));
-  if(parent)parent.appendChild(el);
-  return el
- };
- const sheet=make('svg',{viewBox:'0 0 1060 1060','aria-hidden':'true',focusable:'false','pointer-events':'none'});
- sheet.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden';
- sheet.setAttribute('data-ink-trace','');
- const stage=make('g',{transform:'translate('+(530+pan[0])+' '+(530+pan[1])+') scale('+zoom+') translate(-530 -530)'},sheet);
- const lineage=new Set(parents(focusPath())),arcs=edges.filter(([u,v])=>lineage.has(u)&&lineage.has(v)||u===active);
- const tiny=width<=520,compact=tiny&&zoom<1.68;
- // 文字碰撞表中，题名的命中半径至多为 14，核心至少为 19。题字处留出纸白。
- const labels=hit.filter(e=>e[3]<=14);
- if(labels.length){
-  const clip=make('clipPath',{id:'routeReserve',clipPathUnits:'userSpaceOnUse'},make('defs',{},sheet));
-  let bounds='M0 0H1060V1060H0Z';
-  for(const [id,x,y] of labels){
-   const f=tiny?Math.max((id===active?31:26)*Math.min(1.13,390/width)/zoom,7):zoom>=2.55?Math.max(6.8,17/zoom):zoom>=1.68?11.4:id===active?19:15;
-   const w=f*name(id).length*.5+1,h=f*.53+1;
-   bounds+='M'+(x-w)+' '+(y-h)+'h'+(2*w)+'v'+(2*h)+'h'+(-2*w)+'Z'
-  }
-  make('path',{d:bounds,'clip-rule':'evenodd'},clip);stage.setAttribute('clip-path','url(#routeReserve)')
+ if(!shown||!anim||!sky.animate||dialog.open)return;
+ const path=inkPath(),width=sky.clientWidth,frames=[];
+ if(!width||path.length<2)return;
+ const tip=el('i');tip.setAttribute('data-ink-trace','');
+ function key(p,offset,opacity,scale){
+  const x=(530+pan[0]+zoom*(p[0]-530))*width/1060;
+  const y=(530+pan[1]+zoom*(p[1]-530))*width/1060;
+  frames.push({transform:'translate3d('+x+'px,'+y+'px,0) scale('+scale+')',offset,opacity})
  }
- const length=opening?1090:443,start=opening?65:0,flow=opening?808:268;
- const depth=Math.max(1,...arcs.map(([,v])=>rank[v])),beat=flow/depth;
- const brush=(compact?5.6:4.1)/Math.pow(zoom,.38),wet=night?'#ffbf8a':'#8d2014';
- const points=new Set(['O']),jobs=[];
- const timed=(el,at,span,render)=>{el.setAttribute('opacity','0');jobs.push({el,at,span,render})};
- for(const [u,v] of arcs){
-  points.add(v);
-  const [a,b]=segment(u,v),dx=b[0]-a[0],dy=b[1]-a[1],size=Math.hypot(dx,dy);
-  if(!size)continue;
-  const lead=zoom<1.68?(compact?6:3.4):0,L=size+2*lead;
-  const axis=make('g',{transform:'translate('+a.join(' ')+') rotate('+(Math.atan2(dy,dx)*180/PI)+') translate('+(-lead)+' 0)'},stage);
-  const w=brush*(lineage.has(v)?1:.78);
-  // 一道窄锋带出两缕枯笔，笔腹在中段稍宽，收笔后退回纸上原线。
-  const tip=make('path',{fill:wet},axis);
-  const hair=make('path',{stroke:bright,'stroke-width':w*.16,fill:'none'},axis);
-  const at=start+rank[u]*beat;
-  timed(axis,at,beat+90,(t,ms)=>{
-   const k=Math.min(1,ms/beat),x=L*k,s=w*(.62+.53*Math.sin(PI*k));
-   tip.setAttribute('d','M0 0Q'+(x*.36)+' '+(-s)+' '+x+' '+(-s*.4)+'q'+s+' '+(s*.45)+' 0 '+s+'Q'+(x*.43)+' '+s+' 0 0Z');
-   hair.setAttribute('d','M'+(x*.14)+' '+(-s*.53)+'L'+(x*.89)+' '+(-s*.84));
-   return .92*Math.min(1,k*5,(beat+90-ms)/90)
-  })
+ const last=path.length-1;
+ for(let i=0;i<last;i++){
+  const [a,b]=segment(path[i],path[i+1]);
+  key(node[path[i]],i/last,0,.38);
+  key(a,(i+.24)/last,.85,1);
+  key(b,(i+.77)/last,.86,.8)
  }
- for(const id of points){
-  const [x,y]=node[id],selected=id===active,r=selected?sizeOf(id)+5:sizeOf(id)*.75;
-  const stamp=make('g',{transform:'translate('+x+' '+y+') rotate(-23)'},stage);
-  const arc=make('path',{fill:'none',stroke:bright,'stroke-linecap':'round',d:'M-1 0A1 .98 0 0 1 .94 -.32M.99 -.11A1 1 0 0 1 -.98 .17'},stamp);
-  const seed=make('ellipse',{fill:wet},stamp);
-  const at=start+rank[id]*beat;
-  timed(stamp,at,selected?(opening?216:174):Math.min(140,beat+75),t=>{
-   const ease=1-Math.pow(1-t,3),s=r*(.2+.8*ease),k=brush*(selected?1:.77)*(.28+ease);
-   arc.setAttribute('transform','scale('+s+')');
-   arc.setAttribute('stroke-width',brush*(1-.75*t)/s);
-   arc.setAttribute('stroke-dasharray',(3.05*ease)+' 8');
-   seed.setAttribute('rx',k);seed.setAttribute('ry',k*.88);
-   return (selected?.9:.57)*Math.min(1,t*6)*(1-t*t)
-  })
- }
- disc.appendChild(sheet);
- const state=routeInk={sheet,frame:0};let zero;
- function frame(now){
-  if(routeInk!==state)return;
-  if(zero===undefined)zero=now;
-  const time=now-zero;
-  if(!shown||!anim||time>=length){clearRoute();return}
-  for(const job of jobs){
-   const ms=time-job.at;
-   if(ms<0||job.ended)continue;
-   job.ended=ms>=job.span;
-   job.el.setAttribute('opacity',job.ended?0:job.render(ms/job.span,ms))
-  }
-  state.frame=requestAnimationFrame(frame)
- }
- state.frame=requestAnimationFrame(frame)
+ key(node[path[last]],1,0,1.3);
+ $('glints').append(tip);
+ const a=routeInk=tip.animate(frames,{duration:opening?845:Math.max(220,last*54),delay:opening?55:0,fill:'both'});
+ a.onfinish=()=>{if(a===routeInk)clearRoute()}
 }
-
 /* @end */
 /* @module rings.js */
 // 九重图。所阅、所向与亲历分存。浏览任意一例不会替玩家落笔。
@@ -2185,8 +2271,13 @@ function restoreRings(){
 function saveRings(){
  try{localStorage.setItem(keyName,JSON.stringify({record,goal,active}));canSave=true}catch{canSave=false}
 }
-function pathTo(id){return [...new Set([...previous(id).flatMap(pathTo),id])]}
-const nextFor=id=>ready(id)?id:pathTo(id).find(ready);
+const pathsByStar=new Map();
+function pathTo(id){
+ if(!pathsByStar.has(id))pathsByStar.set(id,[...new Set([...previous(id).flatMap(pathTo),id])]);
+ return pathsByStar.get(id)
+}
+// 实证可直达。否则先走当前所选一支，遇到合证缺口再转往另一支。
+const nextFor=id=>ready(id)?id:inkPath(id).find(ready)||pathTo(id).find(ready);
 function mark(id,list){
  const [answer]=words(id);
  if(!ready(id)||list.length!==answer.length||!answer.every(t=>list.includes(t)))return false;
@@ -2259,7 +2350,10 @@ function writeFrontispiece(canvas,scale=4){
  stroke([3,31,.3],[15,36,11],[42,31,8],[73,25,9],[86,24,14],[97,29,.1])
 }
 let signedTone;
-function signScroll(){const t=$('frontispiece');if(t.getContext&&signedTone!==night){writeFrontispiece(t);signedTone=night}}
+function signScroll(){
+ const t=$('frontispiece');
+ if(t.getContext&&signedTone!==night){writeFrontispiece(t,Math.min(3,Math.max(1,devicePixelRatio)));signedTone=night}
+}
 let quiet=false,bare=false;
 function quietView(on){
  interrupt();const a=$('atlas'),disc=$('disc'),before=disc.getBoundingClientRect?.();
@@ -2318,44 +2412,70 @@ function cursorRing(id){
  hover=id;const halo=$('orbitCursor');
  halo.hidden=!id;
  if(!id)return;
- const [x,y]=node[id];halo.style.left=(530+pan[0]+(x-530)*zoom)/10.6+'%';
- halo.style.top=(530+pan[1]+(y-530)*zoom)/10.6+'%';
+ const [x,y]=node[id],scale=discWidth/1060;
+ halo.style.transform='translate(-50%,-50%) translate('+(530+pan[0]+(x-530)*zoom)*scale+'px,'+(530+pan[1]+(y-530)*zoom)*scale+'px)';
  halo.style.width=halo.style.height=(sizeOf(id)+5)/5.3*zoom+'%'
-}
-function glow(){
- $('glints').style.opacity='1';
- const arcs=new Set(parents(goal&&parents(goal).includes(active)?goal:active));
- const tracks=edges.filter(([u,v])=>arcs.has(u)&&arcs.has(v)||u===active);
- let dots='';
- if(anim)for(let [u,v] of tracks){
-  const [m0,m1]=segment(u,v),timing=8-rank[u];
-  const [x,y]=m0.map((q,j)=>(530+pan[j]+zoom*(q-530))/10.6);
-  const dx=m1[0]-m0[0],dy=m1[1]-m0[1];
-  const len=Math.hypot(dx,dy)*zoom/10.6;
-  dots+='<i style="left:'+x+'%;top:'+y+'%;width:'+len+'%;transform:rotate('+Math.atan2(dy,dx)+'rad)"><b style="animation-delay:-'+(timing*.68)+'s"></b></i>'
- }
- if(anim){
-  for(const e of localOf(active).filter(e=>e.kind==='承法'||e.gate)){
-   const [m,n]=segment(e.u,e.v),[a,b]=m.map((z,i)=>(530+pan[i]+zoom*(z-530))/10.6);
-   const u=(n[0]-m[0])*zoom/10.6,v=(n[1]-m[1])*zoom/10.6;
-   dots+='<span class="succession" style="left:'+a+'%;top:'+b+'%;--x:'+u+'%;--y:'+v+'%;--mx:'+(u/2-.07*v)+'%;--my:'+(v/2+.07*u)+'%"></span>'
-  }
- }
- $('glints').innerHTML=dots
 }
 function softChart(){
  if(!inkFlow.ready||!shown)return;
- inkFlow.keep('chart',[sky],220);
- inkFlow.enter('chart',sky,0,245,0,.16)
+ // 轻收墨色即可。整盘复制会把旧路线与新路线重叠在一起。
+ inkFlow.enter('chart',sky,0,195,0,.65)
 }
-function drawSky(){
- const g=sky.getContext('2d'),ratio=sky.width/1060;
- g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,1060,1060);mapDraw(g,bare)
+// 星盘保留一圈视野外的余量。推镜和拖动只移动同一张画布。
+// 越出余量或放大过多时再落墨，完整画卷始终以独立的原始矢量绘制。
+let plate=null,discWidth=1;
+function project(z,p){
+ const ratio=z/plate.z,x=(p[0]-plate.p[0]*ratio)/10.6,y=(p[1]-plate.p[1]*ratio)/10.6;
+ sky.style.transform=x||y||ratio*plate.pad!==1?'translate('+x+'%,'+y+'%) scale('+(ratio*plate.pad)+')':''
+}
+function drawSky(pad=zoom>1?Math.max(1.3,Math.min(1.65,sky.width/(discWidth*devicePixelRatio))):1){
+ const g=sky.getContext('2d'),ratio=sky.width/(1060*pad);
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,sky.width,sky.height);
+ const offset=sky.width*(1-1/pad)*.5;
+ g.setTransform(ratio,0,0,ratio,offset,offset);
+ mapDraw(g,bare,pad);
+ plate={z:zoom,p:pan,pad};
+ project(zoom,pan)
+}
+// 回望时提前覆盖回程视野。镜头中心沿直线移动，途中可见的半径不会越出
+// 两端视野的包围盒。预取下一段，限制中途放大栅格的倍数。
+function stageReturn(z,p){
+ const step=Math.min(1,Math.log(1.85)/Math.log(z/zoom));
+ const aim=z*Math.pow(zoom/z,step);
+ const center=p.map(v=>-v/z),end=pan.map((v,i)=>center[i]*(1-step)-v/zoom*step);
+ const lo=center.map((v,i)=>Math.min(v-530/z,end[i]-530/aim));
+ const hi=center.map((v,i)=>Math.max(v+530/z,end[i]+530/aim));
+ const span=Math.max(hi[0]-lo[0],hi[1]-lo[1]);
+ const targetZ=zoom,targetPan=pan;
+ try{
+  zoom=aim;pan=lo.map((v,i)=>-(v+hi[i])*aim*.5);
+  drawSky(Math.max(1,span*aim/1060)+.035);
+  plate.preview=true
+ }finally{zoom=targetZ;pan=targetPan}
+}
+function projectFrame(z,p){
+ const ratio=z/plate.z;
+ const drift=Math.max(Math.abs(p[0]-ratio*plate.p[0]),Math.abs(p[1]-ratio*plate.p[1]));
+ if(drift>530*(ratio*plate.pad-1)+1e-5&&flight&&z>zoom*1.02){
+  stageReturn(z,p);project(z,p)
+ }else if(ratio>1.95||drift>530*(ratio*plate.pad-1)+1e-5){
+  const targetZ=zoom,targetPan=pan;
+  try{zoom=z;pan=p;drawSky()}finally{zoom=targetZ;pan=targetPan}
+ }else project(z,p)
+}
+function setScale(){
+ const value=Math.round(zoom*100)+'%';
+ if($('rscale').textContent!==value)$('rscale').textContent=value
+}
+function finishView(){
+ if(!plate||plate.z!==zoom||plate.preview)drawSky();
+ else projectFrame(zoom,pan);
+ setScale();saveView()
 }
 function paint(){
  if(!shown)return;
- stopFlight();clearRoute();colors();cursorRing('');drawSky();
- $('rscale').textContent=Math.round(zoom*100)+'%';glow();saveView();$('rlens').textContent=activeFilter()?'观象 ·':'观象'
+ stopFlight();stopWheel();clearRoute();colors();cursorRing('');drawSky();
+ setScale();saveView();$('rlens').textContent=activeFilter()?'观象 ·':'观象'
 }
 function resize(repaint=true){
  const field=$('firmament'),fw=field.clientWidth,fh=field.clientHeight;
@@ -2365,21 +2485,27 @@ function resize(repaint=true){
  $('disc').style.left=(fw-size+right*.64)*.5+'px';$('disc').style.top=(fh-size-(slim?36:30))*.5+'px';
  signScroll();
  $('disc').style.width=$('disc').style.height=size+'px';
- sky.width=sky.height=Math.max(1060,Math.min(3000,Math.round(size*Math.max(1.6,devicePixelRatio))));if(repaint)paint()
+ eventRect=null;discWidth=size;
+ const pixels=Math.max(840,Math.min(2400,Math.round(size*Math.max(1.6,devicePixelRatio))));
+ if(sky.width!==pixels){sky.width=sky.height=pixels;plate=null}
+ if(repaint)paint()
 }
 function clamp(v){return Math.max(-520*(zoom-1),Math.min(520*(zoom-1),v))}
-function adjust(z,x=530,y=530){
- clearNotice();
- const old=visibleView();if(arguments.length===1){if(!anim)softChart();memo();if(wheelTarget){cancelAnimationFrame(wheelFrame);wheelTarget=0}}const v=Math.max(1,Math.min(7,z)),ratio=v/zoom;zoom=v;
- pan=[clamp(x-530-(x-530-pan[0])*ratio),clamp(y-530-(y-530-pan[1])*ratio)];paint();if(arguments.length===1)slide(old)
+function scaleAround(z,x,y){
+ const v=Math.max(1,Math.min(7,z)),ratio=v/zoom;zoom=v;
+ pan=[clamp(x-530-(x-530-pan[0])*ratio),clamp(y-530-(y-530-pan[1])*ratio)]
 }
-function selectStar(id,center){
- clearNotice();
- if(wheelTarget){cancelAnimationFrame(wheelFrame);wheelTarget=0}inspect(id);hover='';tip.hidden=true;
- let [a,b]=node[id].map((v,i)=>(v-530)*zoom+pan[i]);
- if(center||Math.max(Math.abs(a),Math.abs(b))>490)pan=node[id].map(v=>clamp((530-v)*zoom));
+function adjust(z,x=530,y=530){
+ settleOpening();clearNotice();const old=visibleView();
+ if(arguments.length===1){if(!anim)softChart();memo();stopWheel()}
+ scaleAround(z,x,y);slide(old)
+}
+function selectStar(id,center,keepPan=false){
+ clearNotice();stopWheel();inspect(id);hover='';tip.hidden=true;
+ const [a,b]=node[id].map((v,i)=>(v-530)*zoom+pan[i]);
+ if(!keepPan&&(center||Math.max(Math.abs(a),Math.abs(b))>490))pan=node[id].map(v=>clamp((530-v)*zoom));
  history.replaceState(null,'','#rings/'+id);
- paint();read();reading.scrollTop=0
+ colors();read();reading.scrollTop=0
 }
 function choose(id,center=false){
  if(!ids.includes(id))return;
@@ -2387,8 +2513,8 @@ function choose(id,center=false){
  const old=visibleView();if(id!==active)memo();inkFlow.close();
  if(goal&&!parents(goal).includes(id))goal='';
  if(!goal&&rank[id]>0&&!done(id))goal=id;
- if(!restoring)softChart();
- selectStar(id,center);saveRings();saveView();if(!restoring)slide(old,true)
+ if(!restoring){settleOpening();softChart()}
+ selectStar(id,center);saveRings();if(restoring)paint();else slide(old,true)
 }
 let restoring=false;
 function open(id){
@@ -2397,18 +2523,23 @@ function open(id){
  restoring=!inkFlow.ready||switched;
  inkFlow.close();tip.hidden=true;
  if(!shown){restoreRings();zoom=1;pan=[0,0]}
+ tip.style.top='0px';tip.style.left='0px';
  shown=true;document.body.classList.toggle('open',false);document.body.classList.toggle('ringing',true);
  $('rtone').textContent=night?'昼卷':'夜图';$('rmotion').textContent=anim?'静观':'运笔';
  if(switched)landscape();resize(false);let prior;try{prior=JSON.parse(localStorage.getItem(viewKey)||'null')}catch{}
- choose(ids.includes(id)?id:active);if(prior&&prior.active===active)rewind(prior);
+ const target=ids.includes(id)?id:active;
+ if(prior&&prior.active===target&&Number.isFinite(prior.zoom)&&Array.isArray(prior.pan)&&prior.pan.length===2&&prior.pan.every(Number.isFinite))rewind(prior);
+ else choose(target);
  restoring=false;
  if(switched)traceRoute()
 }
 function leave(){
  if(!shown)return;
+ saveView();
  clearNotice();interrupt();inkFlow.stop('layout');$('atlas').classList.remove('sliding');
  if(expanded){expanded=false;$('atlas').classList.remove('focusRead');$('expand').textContent='展卷'}
  if(quiet){quiet=false;bare=false;$('atlas').classList.remove('quiet');$('rletters').hidden=true;$('rquiet').textContent='收跋';$('rquiet').setAttribute('aria-pressed','false')}
+ tip.style.transform='';tip.style.top='';tip.style.left='';
  shown=false;document.body.classList.toggle('ringing',false);$('glints').innerHTML=''}
 function link(id,c=''){let b=btn(name(id),()=>choose(id,true),c);b.dataset.star=id;b.title=status(id)+' · '+meta[id][1];return b}
 function routeRows(id){
@@ -2433,8 +2564,8 @@ function roots(id){return Array.from(new Set(parents(id).filter(n=>n[0]==='A')))
 function refs(id){return citations[id]}
 function trail(id=focusPath()){
  modal('循线 · '+name(id));
- const path=pathTo(id);
- panel.append(note('同一重并列的星群须共同见证此事。每个名字都可直接点开。'));
+ const path=pathTo(id),redPath=inkPath(id);
+ panel.append(note('朱线只引一程。并列的星群须共同作证，点名字可改循另一支。'));
  for(let i=0;i<9;i++){
   const keys=path.filter(k=>rank[k]===i);
   if(!keys.length)continue;
@@ -2442,12 +2573,12 @@ function trail(id=focusPath()){
   const box=el('div','','chips');
   for(let n of keys){
    const b=btn((done(n)?'◆ ':'')+name(n),()=>{if(!done(id)&&rank[id]>0)goal=id;choose(n,true)},n===active?'on':'');
-   b.title=meta[n][1];box.append(b)
+   if(redPath.includes(n))b.classList.add('current-path');b.title=meta[n][1];box.append(b)
   }
   panel.append(box)
  }
  const next=nextFor(id);
- if(next)panel.append(btn('从「'+name(next)+'」续行',()=>{if(rank[id])goal=id;choose(next,true)},'primary'))
+ if(next)panel.append(btn((redPath.includes(next)?'从「':'转至「')+name(next)+'」续行',()=>{if(rank[id])goal=id;choose(next,true)},'primary'))
 }
 function focusCluster(id){clearNotice();const old=uncoverMap();
  const law=pathTo(id).find(isLaw),root=law||id;
@@ -2462,7 +2593,7 @@ function focusCluster(id){clearNotice();const old=uncoverMap();
  const coords=[...family].map(n=>node[n]);
  const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]),mx=Math.max(...xs),my=Math.max(...ys),lx=Math.min(...xs),ly=Math.min(...ys);
  zoom=Math.max(1.8,Math.min(5,900/(Math.max(mx-lx,my-ly)+110)));
- pan=[clamp((530-(mx+lx)/2)*zoom),clamp((530-(my+ly)/2)*zoom)];paint();slide(old)
+ pan=[clamp((530-(mx+lx)/2)*zoom),clamp((530-(my+ly)/2)*zoom)];slide(old)
 }
 function badge(id){
  const [k,i]=parse(id);
@@ -2547,7 +2678,7 @@ function task(box,id){
   choose(id)
  },'act');act.dataset.action='resolve';
  function refresh(){
-  drawGlyph();if(zoom>=2.55)paint();buttons.forEach((b,i)=>b.setAttribute('aria-pressed',picked.includes(terms(id)[i])));
+  drawGlyph();if(zoom>=2.55&&box.isConnected)paint();buttons.forEach((b,i)=>b.setAttribute('aria-pressed',picked.includes(terms(id)[i])));
   msg.textContent='已选 '+picked.length+' / '+answer.length+(picked.length?'　'+picked.join(' · '):'　点星或选下方文字')
  }
  function toggle(t){
@@ -2612,7 +2743,7 @@ function read(){
  if(!done('O')&&!record.length&&!proofs.includes(id))proceed('从樊桥启程',begin);
  else if(!ready(id)){
   const dest=goal&&children(id).find(n=>parents(goal).includes(n)&&ready(n))||goal&&nextFor(goal)||nextFor(id)||children(id).find(ready);
-  if(dest)proceed('循线 · '+name(dest),()=>{if(!goal&&!done(id))goal=id;choose(dest,true)});
+  if(dest)proceed((goal&&!inkPath().includes(dest)?'转支 · ':'循线 · ')+name(dest),()=>{if(!goal&&!done(id))goal=id;choose(dest,true)});
   else if(children(id).length)proceed('看下一重',()=>directory(rank[id]+1));
   else proceed('再择一策',()=>directory(8))
  }
@@ -2634,7 +2765,7 @@ function help(){
  head('从一双筷子开始'),p('点五案行仪。先摆一副长短箸，再去翻县志，改一改时令。换证人或换一世，同一桌饭可能会有另一位客人。实证可直接写入星图。'),
  head('一人居中，四十九策在外'),
  p('桥心算第一重。第二重入三世，第三重见异，第四重辨时，第五重行仪。到了第六重，才知道两场不同的仪可以合成一条例。再请宿星照见遗痕，走到神席前，最后将新例付诸人间。'),
- p('四十九策是第九重的四十九座独立星群。每座都有自己的子星。点「近观」看一条例如何连成几座星群，点「全程」反查每一重。朱线标出所选星路，淡墨连接其他前置。'),
+ p('四十九策是第九重的四十九座独立星群。每座都有自己的子星。点「近观」看一条例如何连成几座星群，点「全程」反查每一重。朱线只引一条路，合流所需的其他见证仍以墨线相连。点另一支可改循那条路。'),
  note('收跋可铺开整幅星图，再按藏名可隐去题名。存图将按当前星路导出完整画卷。静观可关闭动效。'),
  note('点重次数字翻目录。单击选星，双击近观，滚轮与双指缩放，拖动移图。方向键移星，Home 回樊桥，Esc 复位。按 / 搜全文。放大至 410% 可点星群里的朱圈翻阅卷宗。点选右侧细图的子星，或放大至 255% 后直接点选当前星群的小星。'),
  note('九重和四十九策的排布均属游戏创作。行记保存在此浏览器，旧卷与九重各自记载。'),
@@ -2668,54 +2799,129 @@ function sources(){
  panel.append(note('下列典籍各取一意。星位、仪式、代价和人物皆为樊桥故事重排。第七重以二十八宿为名，见证的事物由本作虚构。书名可联网读原文。'));
  branches.forEach((b,i)=>{panel.append(hr(),btn(b[1]+'　·　'+b[0]+'　›',()=>choose('A'+i,true),'link'));origin(panel,i)})
 }
+const disc=$('disc');
+let eventRect;
 function point(e){
- let r=sky.getBoundingClientRect();return [(e.clientX-r.left)*1060/r.width,(e.clientY-r.top)*1060/r.height]
+ // 同一帧的高频移动共用一次几何读取，缩放影响画布，不改变外框。
+ if(!eventRect&&disc.getBoundingClientRect&&typeof requestAnimationFrame==='function'){
+  eventRect=disc.getBoundingClientRect();
+  requestAnimationFrame(()=>{eventRect=null})
+ }
+ const r=eventRect||sky.getBoundingClientRect();
+ return [(e.clientX-r.left)*1060/r.width,(e.clientY-r.top)*1060/r.height]
 }
 function smallAt(x,y){
  const a=530+(x-530-pan[0])/zoom,b=530+(y-530-pan[1])/zoom;
- return picks.map(([t,u,v])=>[t,Math.hypot(u-a,v-b)]).filter(([,d])=>d<Math.min(5.5,21/zoom)).sort((a,b)=>a[1]-b[1])[0]?.[0]
+ let found,best=Math.min(5.5,21/zoom)**2;
+ for(const [term,u,v] of picks){
+  const d=(a-u)**2+(b-v)**2;
+  if(d<best){best=d;found=term}
+ }
+ return found
 }
 function which(x,y){
- let a=530+(x-530-pan[0])/zoom,b=530+(y-530-pan[1])/zoom;
- return hit.map(([id,u,v,r])=>[id,Math.hypot(a-u,b-v),r]).filter(([,d,r])=>d<=r).sort((a,b)=>a[1]-b[1])[0]?.[0]||''
+ const a=530+(x-530-pan[0])/zoom,b=530+(y-530-pan[1])/zoom;
+ let best=Infinity,found='';
+ for(let i=0;i<hit.length;i++){
+  const entry=hit[i],dx=a-entry[1],r=entry[3];
+  if(dx>r||dx< -r)continue;
+  const d=dx*dx+(b-entry[2])**2;
+  if(d<=r*r&&d<best){best=d;found=entry[0]}
+ }
+ return found
 }
-let grab=null,moved=false,pointers=new Map(),dist=0,pending=false;
+let grab=null,moved=false,pointers=new Map(),dist=0,pending=0;
 function pinch(){let [[a,b],[u,v]]=pointers.values();return Math.hypot(a-u,b-v)}
-function queued(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;paint()})}}
+function moveView(){
+ if(hover)cursorRing('');
+ projectFrame(zoom,pan);setScale()
+}
+function queued(){
+ if(!pending)pending=requestAnimationFrame(()=>{pending=0;if(shown)moveView()})
+}
+function flushPan(){
+ if(pending){cancelAnimationFrame(pending);pending=0}
+ if(shown)finishView()
+}
 sky.ondblclick=e=>{const id=which(...point(e));if(id)focusCluster(id)};
-let lastWheel=0,wheelFrame=0,wheelTarget=0;sky.onwheel=e=>{stopFlight(true);if(Date.now()-lastWheel>500)memo();lastWheel=Date.now();e.preventDefault();tip.hidden=true;
- const [x,y]=point(e),target=Math.max(1,Math.min(7,(wheelTarget||zoom)*Math.exp(-e.deltaY*.0016)));
- if(!anim||!sky.animate){adjust(target,x,y);return}
- wheelTarget=target;cancelAnimationFrame(wheelFrame);
- function step(){const d=wheelTarget-zoom;if(Math.abs(d)<.014){adjust(wheelTarget,x,y);wheelTarget=0;return}
- adjust(zoom+d*.4,x,y);wheelFrame=requestAnimationFrame(step)}
- wheelFrame=requestAnimationFrame(step)};
-sky.onpointerdown=e=>{
- interrupt(false);
- let [x,y]=point(e);tip.hidden=true;pointers.set(e.pointerId,[x,y]);sky.setPointerCapture(e.pointerId);
- moved=false;grab=[x,y,...pan];if(pointers.size>=2){dist=pinch();moved=true;grab=null}
+let lastWheel=0,wheelFrame=0,wheelTarget=0,wheelX,wheelY;
+function stopWheel(){
+ if(wheelFrame)cancelAnimationFrame(wheelFrame);
+ wheelFrame=wheelTarget=0
+}
+function wheelStep(){
+ wheelFrame=0;
+ const d=wheelTarget-zoom,end=!anim||Math.abs(d)<.014;
+ scaleAround(end?wheelTarget:zoom+d*.4,wheelX,wheelY);
+ if(end){wheelTarget=0;finishView();return}
+ moveView();wheelFrame=requestAnimationFrame(wheelStep)
+}
+sky.onwheel=e=>{
+ e.preventDefault();
+ if(!wheelFrame){
+  stopFlight(true);settleOpening();clearNotice();clearRoute();cursorRing('');tip.hidden=true
+ }
+ if(Date.now()-lastWheel>500)memo();lastWheel=Date.now();
+ [wheelX,wheelY]=point(e);
+ const factor=e.deltaMode===1?16:e.deltaMode===2?discWidth:1;
+ wheelTarget=Math.max(1,Math.min(7,(wheelTarget||zoom)*Math.exp(-e.deltaY*factor*.0016)));
+ if(!wheelFrame){
+  if(wheelTarget===zoom){wheelTarget=0;return}
+  if(!sky.animate){scaleAround(wheelTarget,wheelX,wheelY);wheelTarget=0;paint()}
+  else wheelFrame=requestAnimationFrame(wheelStep)
+ }
 };
+sky.onpointerdown=e=>{
+ interrupt(false);eventRect=null;
+ let [x,y]=point(e);tip.hidden=true;pointers.set(e.pointerId,[x,y]);sky.setPointerCapture(e.pointerId);
+ moved=false;grab=[x,y,...pan];if(pointers.size>=2){settleOpening();dist=pinch();moved=true;grab=null;memo()}
+};
+let tooltipKey='';
+function hoverAt(x,y,px,py){
+ const fl=pageAt(x,y),id=fl?'':which(x,y);
+ if(hover!==id)cursorRing(id);
+ const style=fl||id?'pointer':zoom>1?'grab':'default';
+ if(sky.style.cursor!==style)sky.style.cursor=style;
+ if(!fl&&!id){if(!tip.hidden)tip.hidden=true;return}
+ const term=id&&smallAt(x,y);
+ const key=fl||id+':'+term;
+ if(tooltipKey!==key||tip.hidden){
+  tip.textContent=fl?fl.label:term?name(id)+'　·　'+term:name(id)+'　·　'+status(id)+'　'+previous(id).map(name).join(' ＋ ');
+  tooltipKey=key
+ }
+ if(tip.hidden)tip.hidden=false;
+ const left=Math.max(4,Math.min(innerWidth-245,px+16)),top=fl?Math.max(5,py-40):Math.min(innerHeight-72,py+15);
+ tip.style.transform='translate('+left+'px,'+top+'px)'
+}
 sky.onpointermove=e=>{
  const [x,y]=point(e);
  if(pointers.has(e.pointerId)){
   pointers.set(e.pointerId,[x,y]);
-  if(pointers.size===2){let [[a,b],[u,v]]=pointers.values(),d=pinch();if(dist)adjust(zoom*d/dist,(a+u)/2,(b+v)/2);dist=d;return}
+  if(pointers.size===2){
+   let [[a,b],[u,v]]=pointers.values(),d=pinch();
+   if(dist){scaleAround(zoom*d/dist,(a+u)/2,(b+v)/2);queued()}
+   dist=d;return
+  }
   if(grab&&Math.hypot(x-grab[0],y-grab[1])>6){
-   if(!moved)memo();moved=true;pan=[clamp(grab[2]+x-grab[0]),clamp(grab[3]+y-grab[1])];queued()
+   if(!moved){memo();settleOpening()}moved=true;
+   const left=clamp(grab[2]+x-grab[0]),top=clamp(grab[3]+y-grab[1]);
+   if(left!==pan[0]||top!==pan[1]){pan=[left,top];queued()}
   }return
  }
- if(flight)return;
- const fl=pageAt(x,y);if(fl){tip.hidden=false;tip.textContent=fl.label;tip.style.left=Math.min(innerWidth-200,e.clientX+10)+'px';tip.style.top=Math.max(5,e.clientY-40)+'px';sky.style.cursor='pointer';return}
- let id=which(x,y);if(hover!==id)cursorRing(id);
- sky.style.cursor=id?'pointer':zoom>1?'grab':'default';tip.hidden=!id;
- if(id){const term=smallAt(x,y);tip.textContent=term?name(id)+'　·　'+term:name(id)+'　·　'+status(id)+'　'+previous(id).map(name).join(' ＋ ');tip.style.left=Math.max(4,Math.min(innerWidth-245,e.clientX+16))+'px';tip.style.top=Math.min(innerHeight-72,e.clientY+15)+'px'}
+ if(!flight&&!wheelFrame)hoverAt(x,y,e.clientX,e.clientY)
 };
+function releasePointer(e){
+ if(!pointers.delete(e.pointerId))return;
+ grab=null;
+ if(!pointers.size&&moved){moved=false;flushPan()}
+}
 sky.onpointerup=e=>{
- if(!moved&&grab){const p=point(e),folio=pageAt(...p),t=smallAt(...p),id=which(...p);if(folio)folio.open();else if(t&&toggleOnMap)toggleOnMap(t);else if(id)choose(id)}
- pointers.delete(e.pointerId);grab=null
+ if(!pointers.has(e.pointerId))return;
+ eventRect=null;const click=!moved&&grab;releasePointer(e);
+ if(click){const p=point(e),folio=pageAt(...p),t=smallAt(...p),id=which(...p);if(folio)folio.open();else if(t&&toggleOnMap)toggleOnMap(t);else if(id)choose(id)}
 };
-sky.onpointercancel=e=>{pointers.delete(e.pointerId);grab=null};
-sky.onpointerleave=()=>{if(hover){cursorRing('');tip.hidden=true}};
+sky.onpointercancel=sky.onlostpointercapture=releasePointer;
+sky.onpointerleave=()=>{if(hover)cursorRing('');tip.hidden=true};
 window.addEventListener('keydown',e=>{
  if(!shown||dialog.open)return;
  if(e.key==='/'){e.preventDefault();search();return}
@@ -2735,7 +2941,7 @@ $('rtone').onclick=()=>{
  interrupt();inkFlow.scene(425);night=!night;try{localStorage.setItem('fanqiao-sky',night?'night':'paper')}catch{}
  $('rtone').textContent=night?'昼卷':'夜图';landscape();signScroll();paint();const top=reading.scrollTop;restoring=true;read();restoring=false;reading.scrollTop=top
 };
-$('rmotion').onclick=()=>{motion(!anim);$('rmotion').textContent=anim?'静观':'运笔';glow()};
+$('rmotion').onclick=()=>{motion(!anim);$('rmotion').textContent=anim?'静观':'运笔'};
 $('expand').onclick=()=>{interrupt();inkFlow.scene();expanded=!expanded;$('atlas').classList.toggle('focusRead',expanded);$('expand').textContent=expanded?'观图':'展卷';if(!expanded){landscape();resize()}else clearNotice();inkFlow.enter('codex',$('codex'),0,285,0,.38)};
 $('rhelp').onclick=help;$('rbook').onclick=()=>directory();$('rlog').onclick=diary;
 $('rsearch').onclick=search;$('rcourt').onclick=()=>court();$('rarchive').onclick=()=>archive();$('rsource').onclick=sources;
@@ -3134,6 +3340,17 @@ function takeSlip(d,button){
  if(!life.read.includes(d.id))life.read.push(d.id);storeLife();
  desk(0,undefined,{item:d.id,index:old<0?a.length-1:old,put:old<0,from:button?.getBoundingClientRect?.()})
 }
+const deskFields=[['所处','world',worlds],['时令','phase',termsOfYear],['为谁','target',victims],['见证','witness',furnishings],['代价','price',pledges]];
+function deskSettings(h){
+ const row=el('div','','settings');
+ for(const [label,key,group] of deskFields){
+  const b=el('label'),sel=el('select');sel.id='pick'+key;sel.setAttribute('aria-label',label);
+  b.append(el('small',label),el('span',group[h[key]][0]));
+  group.forEach(([t,a],i)=>{const o=el('option',t+(a?' · '+a:''));o.value=i;o.selected=h[key]===i;sel.append(o)});
+  sel.onchange=()=>{life.hand[key]=+sel.value;storeLife();desk(0,undefined,{key})};b.append(sel);row.append(b)
+ }
+ return row
+}
 // 只为真实页面捕获位置。保留左页图画与原生选择框，避免连按时重播整页。
 function rebindDesk(old,scene,change){
  const get=s=>scene.querySelector(s),prev=s=>old.querySelector(s);
@@ -3149,14 +3366,16 @@ function rebindDesk(old,scene,change){
  const scroll=panel.scrollTop;
  const inShelf=focus?.dataset?.slip===item&&!!item;
  if(!changeCase)get('.wood').replaceWith(paper);
- if(prev('.settings')&&get('.settings')){
-  const options=prev('.settings');
-  for(const b of options.children){
-   const sel=b.querySelector('select'),target=get('#'+sel.id);
-   sel.value=target.value;
-   b.querySelector('span').textContent=target.parentNode.querySelector('span').textContent
+ const options=prev('.settings'),slot=get('.settings');
+ if(options&&slot){
+  // 同步全部五项。案情可联动改变，不只核对本次手动选择的字段。
+  for(const [,key,group] of deskFields){
+   const sel=options.querySelector('#pick'+key),caption=sel.parentNode.querySelector('span');
+   const index=life.hand[key],value=group[index][0];
+   if(sel.value!==String(index))sel.value=String(index);
+   if(caption.textContent!==value)caption.textContent=value
   }
-  get('.settings').replaceWith(options)
+  slot.replaceWith(options)
  }
  old.replaceWith(scene);panel.scrollTop=scroll;
  const row=get('.stands');
@@ -3232,9 +3451,11 @@ function desk(tab=0,part,change={}){
  const scene=el('div','','workbench'),side=el('div'),body=el('div');
  scene.dataset.part=String(h.part);scene.dataset.book=String(folioTab);
  scene.append(side,body);
- side.append(sealCard(h.part,c.site,c.intro),note((life.lost?'乳名已舍':'乳名尚在')+'　欠渡 '+life.debt+'　借更 '+life.hours));
+ // 先留位置，等 rebindDesk 量完旧页面后再移入原题签和选框。
+ const sameCase=reuse&&old.dataset.part===scene.dataset.part;
+ side.append(sameCase?el('div','','wood'):sealCard(h.part,c.site,c.intro),note((life.lost?'乳名已舍':'乳名尚在')+'　欠渡 '+life.debt+'　借更 '+life.hours));
  if(!reuse)panel.append(scene);
- drawDeskPage(tab,h,c,body);
+ drawDeskPage(tab,h,c,body,reuse&&old.querySelector('.settings'));
  if(reuse)rebindDesk(old,scene,change);
  else if(fromDesk||change.from){
   const next=change.item&&change.put?scene.querySelector?.('.stands')?.children[change.index]:panel.querySelector?.('.brush .on');
@@ -3252,7 +3473,7 @@ function desk(tab=0,part,change={}){
   }
  }
 }
-function drawDeskPage(tab,h,c,body){
+function drawDeskPage(tab,h,c,body,reuseSettings){
  if(tab===0){
   if(life.pending){
    let bar=el('progress'),sand=head('候更');bar.setAttribute('aria-label','行仪漏刻');body.className='dripping';bar.id='ritualTime';bar.max=4200;sand.id='sand';
@@ -3261,14 +3482,7 @@ function drawDeskPage(tab,h,c,body){
   const heading=el('div','','caseTitle');
   const ritualLabel=head(omens[h.part]);ritualLabel.prepend(el('small','行仪'));
   heading.append(ritualLabel,strip(leaves.map(d=>d.title),h.part,i=>desk(0,i,{turn:true})));body.append(heading);
-  const row=el('div','','settings');
-  for(const [label,key,group] of [['所处','world',worlds],['时令','phase',termsOfYear],['为谁','target',victims],['见证','witness',furnishings],['代价','price',pledges]]){
-   let b=el('label'),sel=el('select');sel.id='pick'+key;sel.setAttribute('aria-label',label);
-   b.append(el('small',label),el('span',group[h[key]][0]));
-   group.forEach(([t,a],i)=>{let o=el('option',t+(a?' · '+a:''));o.value=i;o.selected=h[key]===i;sel.append(o)});
-   sel.onchange=()=>{h[key]=+sel.value;storeLife();desk(0,undefined,{key})};b.append(sel);row.append(b)
-  }
-  body.append(row);
+  body.append(reuseSettings?el('div','','settings'):deskSettings(h));
   const slots=el('div','','stands');
   for(let i=0;i<3;i++){
    const d=getSlip(h.cards[i]),b=btn('',()=>d?takeSlip(d):desk(1),d?'laid':'empty');if(d)b.dataset.card=d.id;b.setAttribute('aria-label',d?'抽出'+d.title:'第'+ord[i]+'位，择一物');b.append(el('small',d?d.a:'其'+ord[i]),el('span',d?d.title:'择一物'));slots.append(b)
@@ -3368,7 +3582,9 @@ for(const [id,rr] of papers)for(const ref of rr){
  const peers=papers.filter(([n,r])=>r.includes(ref)&&Math.abs(rank[n]-rank[id])>1&&!parents(id).includes(n)&&!parents(n).includes(id));
  if(peers.length){let [p]=peers[0];if(!wefts.some(x=>x.u===p&&x.v===id))thread(id,p,'同卷',byId(ref).n)}
 }
-const localOf=id=>wefts.filter(x=>(x.u===id||x.v===id)&&(!x.gate||life.seen.includes(x.gate)));
+const relations=new Map(ids.map(id=>[id,[]]));
+for(const e of wefts){relations.get(e.u).push(e);relations.get(e.v).push(e)}
+const localOf=id=>relations.get(id).filter(x=>!x.gate||life.seen.includes(x.gate));
 const otherEnd=(e,id)=>e.u===id?e.v:e.u;
 let filters={a:'',world:-1,era:-1,kind:''},pins=[],priorViews=[],resumeView=false;
 function inView(id){
@@ -3376,10 +3592,18 @@ function inView(id){
  return (!q.a||d.a.includes(q.a))&&(q.world<0||d.worlds.includes(q.world))&&(q.era<0||d.eras.includes(q.era))&&(!q.kind||localOf(id).some(e=>e.kind===q.kind))
 }
 function view(){return {active,goal,zoom,pan:[...pan],top:reading.scrollTop||0,filters:{...filters},pins:pins.slice()}}
-function saveView(){if(shown&&!resumeView)try{localStorage.setItem(viewKey,JSON.stringify(view()))}catch{}}
+let scrollTimer;
+function saveView(){
+ if(scrollTimer){clearTimeout(scrollTimer);scrollTimer=0}
+ if(shown&&!resumeView)try{localStorage.setItem(viewKey,JSON.stringify(view()))}catch{}
+}
+function saveScroll(){
+ if(scrollTimer)clearTimeout(scrollTimer);
+ scrollTimer=setTimeout(saveView,140)
+}
 function memo(){if(shown&&!resumeView){priorViews.push({...view(),expanded});if(priorViews.length>30)priorViews.shift()}}
 function uncoverMap(){
- const old=visibleView();memo();
+ settleOpening();const old=visibleView();memo();
  if(expanded)$('expand').onclick();
  else if(!anim)softChart();
  return old
@@ -3391,17 +3615,20 @@ function rewind(a){
  if(!a||!ids.includes(a.active)||!Number.isFinite(a.zoom)||!Array.isArray(a.pan)||a.pan.length!==2||!a.pan.every(Number.isFinite))return;
  clearNotice();const old=visibleView();
  const fold=!restoring&&typeof a.expanded==='boolean'&&expanded!==a.expanded&&$('expand').offsetWidth;
+ const same=!restoring&&!fold&&a.active===active&&a.goal===goal&&
+  JSON.stringify(a.filters)===JSON.stringify(filters)&&JSON.stringify(a.pins)===JSON.stringify(pins);
  if(fold)$('expand').onclick();
- else if(!restoring)softChart();
+ else if(!restoring&&!same)softChart();
  resumeView=true;
  try{
  zoom=Math.max(1,Math.min(7,a.zoom));pan=a.pan.map(clamp);
  if(a.filters&&typeof a.filters.a==='string')filters=a.filters;
  if(Array.isArray(a.pins))pins=a.pins.filter(k=>ids.includes(k)).slice(0,4);
  goal=ids.includes(a.goal)&&!done(a.goal)?a.goal:'';
- inkFlow.close();selectStar(a.active,false);pan=a.pan.map(clamp);paint();reading.scrollTop=a.top||0;
+ inkFlow.close();if(!same)selectStar(a.active,false,true);reading.scrollTop=a.top||0;
  }finally{resumeView=false}
- saveRings();saveView();if(!restoring&&!expanded)slide(old,true)
+ if(!same)saveRings();
+ if(!restoring&&!expanded)slide(old,!same);else paint()
 }
 // 目标镜头立即写入行记，过渡帧只绘图。打断时按当前所见的坐标命中。
 let flight=null;
@@ -3410,43 +3637,41 @@ function stopFlight(land=false){
  if(!flight)return;
  const last=flight;flight=null;
  cancelAnimationFrame(last.handle);
- if(land){zoom=last.zoom;pan=last.pan;paint()}
+ if(land){zoom=last.zoom;pan=last.pan;finishView()}
 }
 function interrupt(finish=true){
- if(wheelTarget){cancelAnimationFrame(wheelFrame);wheelTarget=0}
+ if(wheelFrame){stopWheel();finishView()}
+ if(pending)flushPan();
  stopFlight(true);clearRoute();if(finish)settleOpening();
  inkFlow.clear('chart');inkFlow.stop('chart')
 }
-function frameAt(z,p){
- const lastZoom=zoom,lastPan=pan;
- try{zoom=z;pan=p;drawSky()}finally{zoom=lastZoom;pan=lastPan}
-}
 function slide(old,route=false){
- stopFlight();
- if(!shown||!old||!inkFlow.ready)return;
+ stopFlight();stopWheel();clearRoute();cursorRing('');
  const distance=Math.hypot(...pan.map((v,i)=>v-old.pan[i]));
  const delta=Math.abs(Math.log(zoom/old.zoom));
- if(!anim||distance<.5&&delta<.001){
-  if(route)traceRoute();
-  return
+ if(!shown||!inkFlow.ready||!anim||distance<.5&&delta<.001){
+  paint();if(route&&inkFlow.ready)traceRoute();return
  }
- inkFlow.clear('chart');inkFlow.stop('chart');clearRoute();
+ // 保持命中点与画面共用中心。途中保存目标，玩家接手时再保存当前帧。
  const stamp={zoom:old.zoom,pan:old.pan,handle:0};
+ const duration=Math.min(540,205+132*delta+distance*.05);
+ tip.hidden=true;
+ setScale();saveView();$('rlens').textContent=activeFilter()?'观象 ·':'观象';
+ if(route){
+  const z=zoom,p=pan;
+  try{zoom=stamp.zoom;pan=stamp.pan;drawSky()}finally{zoom=z;pan=p}
+ }else projectFrame(stamp.zoom,stamp.pan);
  flight=stamp;
- const duration=Math.min(620,240+155*delta+distance*.06);
- $('glints').style.opacity='0';
- frameAt(stamp.zoom,stamp.pan);
  let start;
  function frame(now){
   if(flight!==stamp)return;
   if(start===undefined)start=now;
   const t=Math.min(1,(now-start)/duration);
-  if(t===1){flight=null;paint();if(route)traceRoute();return}
+  if(t===1){flight=null;finishView();if(route)traceRoute();return}
   const k=t*t*(3-2*t);
-  // 在世界坐标中平移镜头中心，用对数倍率保持起步和收笔的速度连续。
   stamp.zoom=old.zoom*Math.pow(zoom/old.zoom,k);
   stamp.pan=pan.map((v,i)=>stamp.zoom*((1-k)*old.pan[i]/old.zoom+k*v/zoom));
-  frameAt(stamp.zoom,stamp.pan);
+  projectFrame(stamp.zoom,stamp.pan);
   stamp.handle=requestAnimationFrame(frame)
  }
  stamp.handle=requestAnimationFrame(frame)
@@ -3456,7 +3681,8 @@ function paintThreads(g){
  const seenLines=new Set();
  for(const e of localOf(active)){
   const b=otherEnd(e,active);if(seenLines.has(b)||!inView(b))continue;seenLines.add(b);
-  const [a,t]=segment(e.u,e.v),friend=e.kind!=='相争',c=e.gate?bright:!friend?red:e.kind==='承法'?gold:blue;
+  if(previous(active).includes(b)||children(active).includes(b))continue;
+  const [a,t]=segment(e.u,e.v),friend=e.kind!=='相争',c=e.gate||!friend?ivory:e.kind==='承法'?gold:blue;
   const m=[(a[0]+t[0])*.5+.14*(a[1]-t[1]),(a[1]+t[1])*.5+.14*(t[0]-a[0])];
   g.save();g.globalAlpha=e.gate?.94:.78;g.strokeStyle=c;g.lineWidth=(e.gate?2.2:1.45)/Math.pow(zoom,.36);
   g.setLineDash(!friend?[8,3,1,3]:!done(b)&&!e.gate?[9,4]:[]);
@@ -3478,7 +3704,7 @@ function annotate(box,id){
    clearNotice();
    const old=uncoverMap();
    zoom=5.2;pan=node[id].map(v=>clamp((530-v)*zoom));
-   paint();slide(old);tip.hidden=true;
+   slide(old);tip.hidden=true;
    const msg=$('viewNote');msg.textContent='点星间朱圈查案卷';msg.hidden=false;
    noticeTimer=setTimeout(()=>{
     const fade=inkFlow.run('notice',msg,[{opacity:1},{opacity:0}],160);
@@ -3503,7 +3729,7 @@ function lens(){
  pick('性相','a',Object.keys(elements),Object.keys(elements));
  if(filters.a)panel.append(note(elements[filters.a]));
  const kinds=['互证','同卷','相争','同盟','承法','暗线'];pick('连线','kind',kinds,kinds);
- const list=ids.filter(inView);panel.append(hr(),btn('观图　'+list.length+' 星',()=>{inkFlow.close();paint();read()},'primary'),btn('重置',()=>{filters={world:-1,era:-1,a:'',kind:''};lens()},'outline'),note('朱线追溯前置，曲线联动旁证，朱色断线记相争。选中任一星，才显出它的旁线。'));
+ const list=ids.filter(inView);panel.append(hr(),btn('观图　'+list.length+' 星',()=>{inkFlow.close();paint();read()},'primary'),btn('重置',()=>{filters={world:-1,era:-1,a:'',kind:''};lens()},'outline'),note('朱线只引一支，墨色曲线连接旁证，点划线记相争。选中任一星，才显出它的旁线。'));
  const wrap=el('div','','chips');for(const n of list)wrap.append(link(n));panel.append(wrap);softChart();paint();saveView()
 }
 function compare(id=active){
@@ -3529,7 +3755,7 @@ function extraSearch(q,out){
 }
 $('rdesk').onclick=()=>desk();$('rlens').onclick=lens;$('rcompare').onclick=()=>compare();
 $('rback').onclick=()=>{if(priorViews.length)rewind(priorViews.pop());else{adjust(1);choose('O',true)}};
-reading.addEventListener('scroll',saveView);
+reading.addEventListener('scroll',saveScroll);
 window.addEventListener('pagehide',saveView);
 if(life.pending&&typeof setTimeout==='function')beat();
 // 深观时把本核直接引用的卷、案与手稿放在子星之间。命中优先于核心。
