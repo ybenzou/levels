@@ -250,121 +250,24 @@ input{padding:10px;border:none;border-bottom:1px solid #9a7b59;background:transp
 
 
 /* @end *//* @module atlas.css */
+/* 主图保留整张纸面，题跋独立卷读。 */
 body.ringing>header,body.ringing>main,body.ringing>aside,body.ringing>footer,#atlas{display:none}
-.ringing #atlas{position:fixed;top:0;left:0;right:0;bottom:0;inset:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,34vw,610px);--rule:#87693666;--accent:#774015;--wash:#f7f4e9cc;--name:#423b2a}
-.ringing.night #atlas{--rule:#d7b77673;--accent:#edc686;--wash:#081922cc;--name:#faeace}
-#firmament{position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;container-type:size}
-#disc{width:min(100cqw,100cqh);height:min(100cqw,100cqh);position:relative;flex:none}
-#sky,#glints{position:absolute;top:0;left:0;right:0;bottom:0;inset:0;width:100%;height:100%;touch-action:none;user-select:none;outline-offset:-2px}
+.ringing #atlas{position:fixed;top:0;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(378px,32.3vw,590px);isolation:isolate}
+#firmament{position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden}
+#disc{position:absolute;overflow:hidden;flex:none}
+#sky,#glints{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;touch-action:none;user-select:none;outline-offset:-2px}
 #glints{pointer-events:none}
-#atlas .rim{display:flex;align-items:center;position:absolute;left:1.3vw;gap:3px;color:var(--dim);font-size:14px}
+#orbitCursor{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+#atlas .rim{position:absolute;display:flex;align-items:center;left:1.3vw;white-space:nowrap}
 #atlas button{touch-action:manipulation}
-#atlas .rim button{padding:6px;white-space:nowrap;text-shadow:0 1px 4px var(--paper)}
-#atlas .rim.top{top:1.3vw}#atlas .rim.bottom{bottom:1.3vw}
-.rim button:first-child{color:var(--accent)}
-#rscale{font-size:12px;min-width:36px;text-align:center}
-#codex{position:relative;min-width:0;min-height:0;margin:4.4vh 0;padding:0 clamp(17px,3vw,55px);border-left:1px solid var(--rule);display:flex;flex-direction:column}
-#codex:before,#codex:after{content:"";position:absolute;width:5px;height:5px;background:var(--accent);box-shadow:0 0 9px var(--accent);border-radius:50%;left:-3px;top:0}
-#codex:after{top:auto;bottom:0}
-#mast,.spread{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#mast{border-bottom:1px solid var(--rule);padding:3px 0 clamp(12px,2.5vh,32px);color:var(--name)}
-#mast strong{font-size:clamp(25px,2.25vw,40px);letter-spacing:.21em;flex:1;margin-left:11px}
-#atlas .seal{font-size:16px;line-height:1.45}
-#mast button,#rnav button{padding:6px 0;font-size:14px;color:var(--dim)}
-#rnav{display:flex;justify-content:space-between;gap:5px;padding-top:8px;border-top:1px solid var(--rule)}
-#rnav button:hover,#mast button:hover{color:var(--accent)}
-#reading{flex:1;min-height:0;overflow-y:auto;scrollbar-color:var(--rule) transparent;scrollbar-width:thin;overscroll-behavior:contain;padding:clamp(12px,2.6vh,32px) 12px 22px 0;margin-right:-12px}
-#reading h2{font-size:clamp(26px,2.25vw,40px);color:var(--name);letter-spacing:.34em}
-#reading .rubric{font-size:14px;letter-spacing:.16em;color:var(--accent)}
-#reading .verse{font-size:clamp(16px,1.28vw,21px);line-height:1.77;margin:13px 0 18px}
-#reading .lineage{font-size:clamp(15px,1.19vw,20px);color:var(--accent)}
-#reading .name{margin-top:12px}
-#reading .stepsRow{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;align-items:center}
-#reading .stepsRow.quad{grid-template-columns:repeat(4,1fr)}
-.stepsRow button{position:relative;font-size:clamp(16px,1.25vw,21px);padding:8px 0}
-.stepsRow small{font-size:13px;letter-spacing:.18em}
-.stepsRow button.traced{color:var(--accent);font-weight:bold}
-.stepsRow button.sealed:before{content:"◆";font-size:7px;vertical-align:middle;color:var(--red);margin-right:4px}
-.stepsRow:not(.quad) button+button:after{content:"──›──";position:absolute;font-size:13px;color:var(--accent);font-weight:400;left:0;top:50%;transform:translate(-50%,-53%);letter-spacing:0}
-.stepsRow.fork button:last-child:after{content:"─ 或 ─"}
-#reading .offer{margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-#reading .act{padding:9px 18px;border:1px solid var(--rule);color:var(--name);letter-spacing:.13em;background:#c49e5514;font-size:16px}
-#reading .act:hover{border-color:var(--accent);color:var(--accent);background:#c49e5524}
-#reading .minor{padding:5px 0;color:var(--accent);font-size:14px}
-#reading .fine{padding-top:16px;border-top:1px solid var(--rule);margin-top:16px}
-#reading .fine p{font-size:15px;line-height:1.75;margin:6px 0 12px}
-#reading .verse,#reading .fine p{text-align:left}
-#reading .switch{font-size:14px;padding:3px;color:var(--dim)}
-#reading .switch.chosen{color:var(--accent);border-bottom:1px solid var(--rule)}
-#reading .emblem{display:block;width:min(100%,420px);aspect-ratio:410/218;margin:7px auto 8px;cursor:pointer}
-#reading .keyrow{display:flex;flex-wrap:wrap;gap:4px 9px;justify-content:center}
-#reading .keyrow button{padding:6px 3px;border-bottom:1px dotted var(--rule);font-size:15px}
-#reading .keyrow button[aria-pressed="true"]{border-bottom:2px solid var(--red);color:var(--accent);background:#dabb781a}
-#reading .clue{margin:8px 0;color:var(--accent);font-size:15px;line-height:1.6}
-#reading .echo{margin-top:10px;color:var(--accent);font-size:16px;line-height:1.8}
-#reading .sub{font-size:14px;color:var(--dim);line-height:1.7}
-#reading .sub button{padding:3px 7px 3px 0}
-@media(min-width:821px) and (max-height:800px){#codex{margin:2.7vh 0}#mast{padding-bottom:12px}#reading{padding-top:15px}#reading .name{margin-top:8px}#reading .verse{margin:8px 0 12px}#reading .emblem{max-width:325px}#reading .fine{padding-top:11px;margin-top:12px}}
-@media(max-width:1000px){#atlas .rim{font-size:13px;left:6px;gap:0}.stepsRow:not(.quad) button+button:after{content:"─›─"}}
-@media(max-width:820px) and (orientation:portrait),(max-width:620px){
- .ringing #atlas{grid-template-columns:100%;grid-template-rows:min(49vh,102vw) minmax(0,1fr);grid-template-rows:min(49dvh,102vw) minmax(0,1fr)}
- #codex{margin:0 5vw;padding:0;border:0;border-top:1px solid var(--rule)}
- #codex:after{left:auto;right:-3px;top:0;bottom:auto}
- #mast{padding:7px 0;border:0}#mast strong{font-size:19px;margin-left:2px}
- #atlas .seal{font-size:10px;writing-mode:horizontal-tb;padding:2px 4px}
- #reading{padding-top:6px}#reading .name{margin-top:5px}#reading .verse{margin:7px 0 9px}
- #reading .offer{margin:8px 0}#reading .fine{margin-top:9px;padding-top:10px}
- #rnav{padding:4px 0 max(4px,env(safe-area-inset-bottom))}#rnav button{font-size:13px}
- #atlas .rim.top,#atlas .rim.bottom{top:3px;bottom:auto;left:4px;flex-direction:column;gap:0}
- #atlas .rim.bottom{left:auto;right:4px}#atlas .rim button{font-size:12px;padding:5px 3px}
- #rscale{min-width:27px;font-size:10px}
- #atlas.focusRead{grid-template-rows:0 1fr}#atlas.focusRead #codex{margin-top:10px}
-}
-@media(min-width:821px),(min-width:621px) and (orientation:landscape){#expand{display:none}}
-@media(max-height:530px) and (min-width:621px){.ringing #atlas{grid-template-columns:minmax(0,1fr) 330px}#codex{padding:0 15px;margin:8px 0}#mast{padding:3px 0 6px}#mast strong{font-size:20px}#atlas .seal{font-size:11px}#rnav button{font-size:12px}#atlas .rim{flex-direction:column}#atlas .rim.bottom{right:5px;left:auto}}
-/* 朱印、细分隔与滚动轨道在窄屏和旧版内核下也保持可读。 */
-#reading::-webkit-scrollbar,#body::-webkit-scrollbar,#leaf::-webkit-scrollbar{width:2px;height:2px}
+#rscale{min-width:36px;text-align:center}
+#reading::-webkit-scrollbar,#body::-webkit-scrollbar,#leaf::-webkit-scrollbar{width:3px;height:3px}
 #reading::-webkit-scrollbar-thumb,#body::-webkit-scrollbar-thumb,#leaf::-webkit-scrollbar-thumb{background:var(--rule,var(--line))}
 #reading a,#body a,#leaf a{color:var(--red)}
 #reading a:hover,#body a:hover,#leaf a:hover{color:var(--ink)}
-#atlas .seal{writing-mode:horizontal-tb;display:block;text-align:center;width:25px;line-height:1.28;letter-spacing:0;word-break:break-all;white-space:normal;padding:3px 2px}
-#mast button+button{margin-left:9px}
-#reading .switch{margin-left:5px}
-#reading .switch:first-child{margin-left:0}
-#atlas .rim button:hover,#atlas #reading .switch:hover,#atlas #reading .minor:hover{color:var(--name);text-decoration:underline;text-underline-offset:5px}
-#reading .keyrow button{margin-right:5px}
-#reading .offer .minor{margin-left:5px}
-#reading .sub button{font-size:14px}
-.night #codex{background:linear-gradient(90deg,transparent,#07171e24)}
-@media(max-width:820px) and (orientation:portrait),(max-width:620px){
- #atlas .seal{width:32px;line-height:1.35}
- #mast strong{margin-left:8px}#mast button{font-size:13px}
- #reading .switch{font-size:13px;margin-left:2px}
- #reading .emblem{max-width:320px}
-}
-@media(max-width:370px){#mast button{font-size:12px}#mast strong{letter-spacing:.12em}#rnav button{font-size:12px}#reading .rubric{font-size:13px}}
+#dialog .caseTitle h3 small{font-weight:400;font-size:15px;color:var(--dim);margin-right:1.5em;letter-spacing:.15em}
+@media(max-width:710px){#dialog .caseTitle h3 small{font-size:13px;margin-right:.45em}#dialog .caseTitle h3{font-size:17px;letter-spacing:.09em}}
 @media(max-width:720px){nav button,nav button:last-child{font-size:12px;padding-inline:2px;letter-spacing:0}}
-@media(min-width:821px) and (min-height:801px) and (max-height:950px){
- #reading{padding-top:17px}#reading .verse{margin:10px 0 13px}#reading .emblem{max-width:330px;margin:3px auto}
- #reading .offer{margin:10px 0}#reading .fine{padding-top:12px;margin-top:12px}
-}
-
-#orbitCursor{position:absolute;top:0;left:0;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;border:1px solid var(--accent);box-shadow:0 0 14px #e5bf8044,inset 0 0 12px #e5bf8024}
-#reading .nineSteps{display:flex;align-items:center;justify-content:space-between;position:relative;margin:0 0 16px}
-.nineSteps:before{content:"";position:absolute;left:3%;right:3%;height:1px;background:var(--rule)}
-.nineSteps button{position:relative;min-width:28px;height:28px;padding:1px 2px;color:var(--dim);font-size:14px;text-shadow:0 0 5px var(--paper);background:var(--paper);border:1px solid transparent;border-radius:50%}
-.nineSteps button.present,.nineSteps button:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 7px #c3904452}
-#reading button.rubric{padding:2px 0}
-#reading .kin{display:grid;gap:2px;margin:12px 0}
-.krow{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.krow small{letter-spacing:.18em;min-width:50px}
-.krow button{font-size:16px;padding:5px 7px}
-.krow button.traced{color:var(--accent)}
-.krow button.sealed:after{content:" ·";color:var(--red)}
-#reading .offer .minor{min-width:40px}
-@media(max-height:820px),(max-width:820px){#reading .nineSteps{margin-bottom:8px}#reading .kin{margin:6px 0}.krow button{padding:4px 5px}}
-@media(max-width:400px){.nineSteps button{font-size:13px;min-width:24px;height:24px}#reading .act{padding:8px 12px}}
-
 #glints{overflow:hidden}
 #glints i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:60% 44% 51% 45%;background:var(--red)}
 .night #glints i{background:#ffbe91}
@@ -399,104 +302,184 @@ body #tip{background:var(--paper);color:var(--ink);border:1px solid var(--line);
 #atlas.quiet .rim{opacity:.58;transition:opacity .4s}
 #atlas.quiet .rim:hover,#atlas.quiet .rim:focus-within{opacity:1}
 #atlas #orbitCursor{box-shadow:none;border:1px dashed var(--red)}
-#atlas #codex{background:none;border:none;padding:0 clamp(25px,3.4vw,66px) 0 clamp(19px,2.4vw,47px);margin:5.3vh 0 2.5vh}
-#codex:after{display:none}
-#codex:before{border:0;left:0;top:-2%;height:106%;width:1px;border-radius:0;box-shadow:none;background:linear-gradient(transparent,var(--rule) 16%,var(--rule) 82%,transparent)}
-#atlas #mast{position:absolute;right:clamp(25px,3.4vw,66px);top:0;z-index:2;border:0;padding:0}
-#mast strong{display:none}
-#mast button{font-size:14px;padding:9px 0;letter-spacing:.1em}
-#atlas #casebar{padding:0 18% 14px 0;border:0;position:relative;flex:none}
-#casebar button{font-size:15px;padding:8px 0;letter-spacing:.12em;color:var(--ink)}
-#casebar button:first-child{color:var(--red);font-weight:600;letter-spacing:.08em}
-#casebar button:first-child:before{content:"";display:inline-block;width:.53em;height:.53em;background:currentColor;transform:rotate(45deg);vertical-align:2px;margin:0 .65em 0 .2em}
-#casebar:after,#rnav:before{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--dim),var(--rule));opacity:.6}
-#rnav{border:0;position:relative;padding-top:12px}
-#rnav:before{top:0}
-#rnav button{letter-spacing:.12em}
-#reading{padding-top:clamp(14px,2.5vh,28px);padding-bottom:26px}
-#reading .nineSteps{margin:0 0 clamp(16px,3.2vh,45px)}
-#reading .nineSteps:before{display:none}
-#reading .nineSteps button{text-shadow:none;box-shadow:none;background:none;color:var(--dim);font-size:14px;border:0;position:relative;letter-spacing:0}
-#reading .nineSteps button:hover{color:var(--red)}
-#reading .nineSteps button:not(:last-child):after{content:"";position:absolute;right:-.5vw;top:49%;height:2px;width:2px;border-radius:50%;background:var(--rule)}
-#reading .nineSteps button.present{background:#983a2a;color:#fff6e5;border-radius:16% 9% 13% 10%;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px #983a2a,inset 0 0 0 3px #fff0d298}
-#reading .name{margin:14px 0 15px;align-items:baseline}
-#reading h2{font-size:clamp(30px,2.6vw,48px);letter-spacing:.28em}
-#reading .rubric,#reading .lineage{font-size:14px;color:var(--dim);letter-spacing:.1em}
-#reading .verse{line-height:1.95;letter-spacing:.058em;margin:11px 0 12px;font-size:clamp(16px,1.21vw,20px);text-align:justify}
-#reading .sash{border:none;justify-content:flex-start;margin:0 0 12px}
-#reading .sash button{font-size:14px;color:var(--red);padding:5px 0;letter-spacing:.05em;margin-right:1.1em}
-#reading .sash button:last-child{margin-right:0}
-#reading .sash .deepRead:after{content:"查卷";margin-left:.15em}
-#dialog .caseTitle h3 small{font-weight:400;font-size:15px;color:var(--dim);margin-right:1.5em;letter-spacing:.15em}
-@media(max-width:710px){#dialog .caseTitle h3 small{font-size:13px;margin-right:.45em}#dialog .caseTitle h3{font-size:17px;letter-spacing:.09em}}
-@media(max-width:370px){#reading .sash .deepRead:after{content:none}}
-#reading .sash button:hover,.krow button:hover,.sub button:hover{text-decoration:underline;text-underline-offset:4px}
-#reading .offer{justify-content:flex-start;margin:17px 0 19px}
-#reading .act{background:var(--ink);color:var(--paper);font-size:16px;letter-spacing:.14em;border:0;min-height:41px;padding:10px 18px;clip-path:polygon(1% 3%,39% 1%,93% 2%,99% 0,100% 87%,98% 99%,83% 97%,57% 100%,1% 98%,0 81%,1% 58%,0 17%);transition:background .3s}
-#reading .act:hover{color:#fff9ed;background:#963d2c}
-#reading .offer .minor{min-width:0;margin-left:1.4em;color:var(--dim);font-size:15px;letter-spacing:.11em}
-#reading .kin{margin:14px 0 22px}
-#reading .kin[data-outer]{display:flex;justify-content:space-between;flex-wrap:wrap}
-#reading .kin[data-outer] .krow{display:flex;flex-direction:column;gap:1px;min-width:22%}
-#reading .kin[data-outer] button{padding:5px 0}
-#reading .kin[data-outer] .krow small{min-width:0}
-.krow small{font-size:13px;letter-spacing:.2em}
-.krow button{letter-spacing:.1em}
-#reading .fine{border:0;position:relative;padding-top:16px}
-#reading .fine:before{content:'';position:absolute;width:100%;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--rule),var(--rule) 66%,transparent)}
-#reading .emblem{max-width:345px;margin:6px auto 12px}
-#reading .fine .switch.chosen{border:0}
-@media(min-width:821px) and (max-height:810px){
- #atlas #codex{margin:3.4vh 0 2vh}#atlas #casebar{padding-bottom:9px}#reading{padding-top:11px}
- #reading .nineSteps{margin-bottom:15px}#reading .name{margin:8px 0}#reading .offer,#reading .kin{margin:12px 0}
- #reading .verse{margin:7px 0;font-size:16px;line-height:1.86}#reading .sash{margin:5px 0}
- #reading .fine{margin-top:10px;padding-top:10px}#reading .emblem{max-width:285px}
+
+/* 书眉、正文和底部查阅入口分别排版，正文滚动时仍能回望。 */
+:root,.ink-remnant{
+ --song:"Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","SimSun","PMingLiU",serif;
+ --kai:"Kaiti SC","STKaiti","KaiTi","KaiTi_GB2312","DFKai-SB",var(--song)
 }
-@media(max-width:1100px){#inscription{left:2.6%}#frontispiece{width:32px}#inscription>div{font-size:12px}#inscription span{font-size:11px}
- #atlas .rim button{padding:6px 7px;font-size:13px}#atlas .rim.top{left:1vw}#atlas .rim.bottom{right:1vw}}
+#codex{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;margin:4.8vh 0 2.6vh;
+ --gutter:clamp(24px,3.15vw,62px);padding:0 var(--gutter) 0 clamp(19px,2.35vw,47px);font-family:var(--song)}
+#codex button,#reading button{font-family:var(--song);font-weight:400;line-height:1.45}
+#codex:before{content:"";position:absolute;left:0;top:-2%;height:105%;width:1px;background:linear-gradient(transparent,var(--rule) 14%,var(--rule) 82%,transparent)}
+#mast{display:flex;align-items:center;position:absolute;right:var(--gutter);top:0;z-index:2;color:var(--dim)}
+#mast strong,#expand{display:none}
+#mast button,#rnav button{font-size:14px;padding:7px 0;letter-spacing:.07em;white-space:nowrap;color:var(--dim)}
+#atlas #casebar,#rnav{display:flex;align-items:center;justify-content:space-between;flex:none;position:relative;border:0}
+#atlas #casebar{padding:0 17% 11px 0}
+#casebar button{font-size:15px;padding:6px 0 8px;white-space:nowrap;color:var(--ink);letter-spacing:.09em}
+#casebar #rdesk{color:var(--red)}
+#casebar #rdesk:before{content:"";display:inline-block;width:.48em;height:.48em;background:currentColor;transform:rotate(45deg);vertical-align:2px;margin:0 .6em 0 .18em}
+#casebar:after,#rnav:before{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--dim),var(--rule));opacity:.55}
+#rnav{padding-top:9px}
+#rnav:before{top:0}
+#rnav button:hover,#mast button:hover,#atlas .rim button:hover,#codex button:hover{color:var(--red)}
+#reading{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;
+ font:16px/1.86 var(--song);margin-right:-12px;padding:clamp(14px,2.65vh,31px) 12px 18px 0}
+#reading .sheet{position:relative}
+#reading p{font:inherit;line-height:1.88;text-align:left;letter-spacing:.045em;margin:0}
+#reading .pageCap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+#reading .rubric,#reading .lineage{color:var(--dim);background:transparent;font-size:14px;line-height:1.55;letter-spacing:.055em;padding:3px 0}
+#reading .lineage{font-variant-numeric:tabular-nums}
+#reading .name{display:flex;align-items:center;margin:clamp(13px,2.4vh,26px) 0 15px}
+#reading h2{font:400 clamp(30px,2.65vw,47px)/1.35 var(--kai);letter-spacing:.12em;color:var(--ink);flex:none}
+#reading [data-kind=F] h2{font-size:clamp(40px,3.7vw,66px);line-height:1.22}
+#reading .quoteBlock{min-width:0;margin-left:clamp(12px,1.35vw,22px);padding-left:clamp(14px,1.55vw,25px);border-left:1px solid var(--rule)}
+#reading .verse,#reading .ruleBrief{font-size:clamp(17px,1.22vw,21px);line-height:1.82;letter-spacing:.045em}
+#reading .quoteBlock .verse{font:400 clamp(20px,1.6vw,27px)/1.45 var(--kai);letter-spacing:.09em}
+#reading a.cite{display:inline;font-size:14px;line-height:1.8;letter-spacing:.025em;border-bottom-color:var(--rule);color:var(--dim)}
+#reading a.cite:hover{color:var(--red);border-color:currentColor}
+#reading .beforeStep,#reading .starCaption,#reading .figureNote{font-size:15px;color:var(--dim);line-height:1.7;letter-spacing:.025em}
+#reading .beforeStep{margin:6px 0 0}
+#reading .echo{margin:12px 0 0;padding-left:1em;border-left:2px solid var(--rule);color:var(--red);font:18px/1.72 var(--kai)}
+#reading .note{margin-top:12px;font-size:15px}
+#reading .offer,.mapTools{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#reading .offer{margin:17px 0 8px}
+#reading .act{background:var(--ink);color:var(--paper);font-size:16px;letter-spacing:.09em;border:0;min-height:42px;padding:9px 16px;
+ clip-path:polygon(1% 3%,39% 1%,93% 2%,99% 0,100% 87%,98% 99%,83% 97%,57% 100%,1% 98%,0 81%,1% 58%,0 17%)}
+#reading .act:hover,#reading .act:focus-visible{background:#963d2c;color:#fff9ed}
+#reading .minor,#reading .deepRead{padding:7px 0;letter-spacing:.035em;font-size:15px;color:var(--dim)}
+#reading .mapTools{flex:1;max-width:195px;min-width:155px;margin-left:10px}
+#reading .mapTools:first-child{margin-left:0}
+#reading .deepRead:after{content:"查卷";margin-left:.08em}
+#reading .minor:hover,#reading .deepRead:hover,#reading .sub button:hover,#reading .sash button:hover,.krow button:hover{text-decoration:underline;text-underline-offset:5px}
+/* 星图在题眼与试法之间，未开案时也可认星。 */
+#reading .fine{position:relative}
+#reading .emblem{display:block;cursor:pointer;width:100%;height:auto;max-width:min(390px,43vh);margin:4px auto}
+#reading .starCaption,#reading .figureNote{text-align:center;min-height:0}
+#reading .starCaption:not(:empty){color:var(--red);margin:3px 0 11px}
+#reading .starText:not(:focus-within){position:absolute;overflow:hidden;clip:rect(0,0,0,0);width:1px;height:1px;white-space:nowrap}
+#reading .fineMenu,#reading .keyrow,#reading .starText{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+#reading .switch,#reading .keyrow button,#reading .starText button{font-size:16px;line-height:1.45;border-bottom:1px solid var(--line);padding:6px 4px;margin:0 4px 4px}
+#reading .switch.chosen,#reading .keyrow button[aria-pressed=true]{color:var(--red);border-bottom:2px solid currentColor;background:#bd785710;padding-bottom:5px}
+#reading .keyrow button:focus-visible{outline-offset:0}
+#reading .clue{color:var(--red);font-size:15px;line-height:1.6;margin:8px 0}
+#reading .fine .offer{margin:8px 0 16px}
+#reading .taskCue{color:var(--ink);margin-top:10px}
+#reading .fine a{display:inline-block;margin:15px 0 8px}
+#reading .fine p:not(.taskCue){margin-bottom:12px}
+/* 四道折页共用一个位置。 */
+#reading .leafStrip{display:flex;align-items:center;justify-content:space-between;margin-top:5px;border-bottom:1px solid var(--rule)}
+#reading .leafStrip button{position:relative;padding:9px 3px;font-size:16px;letter-spacing:.055em;white-space:nowrap;color:var(--dim)}
+#reading .leafStrip button[aria-expanded=true],#reading .leafStrip button:hover{color:var(--red)}
+#reading .leafStrip button[aria-expanded=true]:after{content:"";position:absolute;height:2px;background:currentColor;bottom:-1px;left:0;right:0}
+#reading .leafPane[hidden]{display:none}
+#reading .leafPane{padding:14px 0 0}
+#reading .leafPane h3{font:400 18px/1.55 var(--kai);color:var(--red);letter-spacing:.1em;margin:15px 0 5px}
+#reading .contrast{color:var(--dim);margin-top:6px}
+#reading .examples{margin-top:12px}
+#reading .examples p,#reading .trialRow,#reading .accordRow{display:grid;align-items:baseline;grid-template-columns:3em minmax(0,1fr)}
+#reading .examples span:first-child,#reading .trialNo,#reading .accordRow>span{color:var(--dim);font-size:14px;letter-spacing:.1em}
+#reading .trialRow{margin-top:13px;grid-template-columns:1.95em minmax(0,1fr)}
+#reading .trialNo{font:19px var(--kai);color:var(--red)}
+#reading .resultLine{grid-column:2;color:var(--dim)}
+#reading .resultLine:before{content:"→ ";color:var(--red)}
+#reading .accordRow{margin-bottom:11px}
+#reading .accordRow p{grid-column:2}
+#reading .turnTo{color:var(--red);justify-self:start;padding:2px 0;font-size:17px;text-align:left}
+#reading .turnTo:after{content:"　›"}
+#reading .turnTo:hover{border-bottom:1px dotted currentColor}
+#reading .sub,#reading .sash,#reading .krow{display:flex;align-items:baseline;flex-wrap:wrap}
+#reading .sub button,#reading .sash button{font-size:15px;letter-spacing:.035em;color:var(--dim);margin-right:1em;padding:6px 0;text-align:left}
+#reading .sash{border:none;border-top:1px solid var(--rule);justify-content:flex-start;margin:16px 0 8px;padding-top:8px}
+#reading .krow{line-height:1.65}
+#reading .krow small{font-size:14px;min-width:3.4em;letter-spacing:.08em}
+#reading .krow button{padding:5px 12px 5px 0;font-size:16px}
+#reading .krow button.traced{color:var(--red)}
+#reading .krow button.sealed:after{content:" ·";color:var(--red)}
+#reading .nineSteps{display:flex;justify-content:space-between;align-items:center;padding-top:6px}
+#reading .nineSteps button{min-width:27px;height:29px;font-size:15px;padding:0;color:var(--dim);letter-spacing:0}
+#reading .nineSteps button.present{background:#983a2a;color:#fff6e5;border-radius:16% 9% 13% 10%;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px #983a2a,inset 0 0 0 3px #fff0d298}
+@media(min-width:821px) and (max-height:810px){
+ #codex{margin:3vh 0 2vh}#atlas #casebar{padding-bottom:8px}
+ #reading{padding-top:12px}#reading .name,#reading .offer{margin:10px 0}
+ #reading .verse,#reading .ruleBrief{line-height:1.72}#reading .emblem{max-width:min(343px,43vh)}
+}
+@media(max-width:1100px){
+ #inscription{left:2.6%}#frontispiece{width:32px}#inscription>div{font-size:12px}#inscription span{font-size:11px}
+ #atlas .rim button{padding:6px 7px;font-size:13px}#atlas .rim.top{left:1vw}#atlas .rim.bottom{right:1vw}
+}
 @media(max-width:820px) and (orientation:portrait),(max-width:620px){
  .ringing #atlas:not(.quiet){grid-template-columns:100%;grid-template-rows:min(49vh,108vw) minmax(0,1fr);grid-template-rows:min(49dvh,108vw) minmax(0,1fr)}
  .ringing #atlas.focusRead:not(.quiet){grid-template-rows:0 1fr}
- #atlas #codex{margin:0 5vw;padding:0;border:none;position:relative}
- #atlas #codex:before{display:none}
- #atlas #mast{position:static;display:flex;padding:6px 0;border-bottom:1px solid var(--rule)}
- #mast strong{display:block;margin-left:0;letter-spacing:.18em;font-size:19px}
- #mast button{padding:4px 0;font-size:13px}
- #atlas #casebar{padding:2px 0;border-bottom:0}
- #casebar:after{display:none}
- #casebar button{font-size:14px;padding:6px 0}
- #rnav{padding-top:4px}#rnav button{font-size:13px;letter-spacing:.03em}
- #reading{padding-top:3px}
- #reading .nineSteps{margin-bottom:7px}
- #reading .nineSteps button{min-width:25px}
- #reading .name{margin:4px 0}
- #reading h2{font-size:25px}
- #reading .rubric,#reading .lineage{font-size:13px}
- #reading .verse{line-height:1.65;margin:6px 0 8px;font-size:16px}
- #reading .sash{margin:0}
- #reading .offer{margin:8px 0}
- #reading .act{font-size:15px;padding:7px 12px;min-height:35px}
- #reading .offer .minor{margin-left:1em;font-size:14px}
+ #codex{margin:0 5vw;padding:0}
+ #codex:before{display:none}
+ #mast{position:static;display:flex;padding:3px 0;border-bottom:1px solid var(--rule);flex:none}
+ #mast strong{display:block;flex:1;font:400 20px/1.4 var(--kai);color:var(--ink);letter-spacing:.13em}
+ #expand{display:block}#mast button{font-size:14px;padding:4px 0 4px 15px}
+ #atlas #casebar{padding:2px 0 4px}
+ #casebar button{font-size:14px;padding:5px 0}
+ #rnav{padding:4px 0 max(4px,env(safe-area-inset-bottom))}#rnav button{font-size:14px;padding:5px 0;letter-spacing:.025em}
+ #reading{padding:6px 8px 12px 0;margin-right:-8px}
+ #reading .name{margin:6px 0 8px}
+ #reading h2{font-size:27px}#reading [data-kind=F] h2{font-size:36px}
+ #reading .quoteBlock .verse{font-size:19px}
+ #reading .quoteBlock{padding-left:12px;margin-left:10px}
+ #reading .verse,#reading .ruleBrief,#reading p{font-size:16px;line-height:1.72}
+ #reading .rubric,#reading .lineage,#reading a.cite{font-size:13px}
+ #reading .beforeStep{margin-top:3px;font-size:14px}
+ #reading .offer{margin:9px 0 0}
+ #reading .act{font-size:15px;padding:8px 12px;min-height:38px}
+ /* 半屏先看齐四个入口。展卷或解题时，点星画布始终留在操作区。 */
+ #atlas:not(.focusRead) .sheet[data-preview]{display:flex;flex-direction:column}
+ #atlas:not(.focusRead) .sheet[data-preview] .fine{order:1}
+ #atlas:not(.focusRead) .sheet[data-preview]:not([data-open=gloss]) .fine{display:none}
+ #atlas:not(.focusRead) .sheet[data-preview] .leafPages,
+ #atlas:not(.focusRead) .sheet[data-preview] .sash,
+ #atlas:not(.focusRead) .sheet[data-preview] .nineSteps{order:2}
+ #reading .emblem{max-width:313px}
+ #reading .leafStrip button{font-size:15px}
  #inscription{left:3%;top:4%}#inscription>div{display:none}#frontispiece{width:19px}
  #atlas .rim,#atlas .rim.top,#atlas .rim.bottom{flex-direction:row;bottom:0;top:auto;height:36px;font-size:12px}
  #atlas .rim.top{left:2.5%;padding:0}
  #atlas .rim.bottom{right:2.5%;left:auto}
- #atlas .rim button{font-size:12px;padding:5px 6px;letter-spacing:0}
+ #atlas .rim button{font-size:13px;padding:5px 6px;letter-spacing:0}
  #rscale{min-width:29px}
  #atlas.quiet #inscription{top:5%}#atlas.quiet #frontispiece{width:33px}#atlas.quiet #inscription>div{display:block}
  #atlas #viewNote{bottom:40px}
 }
-@media(max-width:390px){
+@media(max-width:410px){
  #atlas .rim button{padding:4px}#atlas.quiet .rim button{padding:3px}
+ #reading .mapTools{max-width:171px}
 }
-@media(max-height:530px) and (min-width:621px){
+@media(max-width:355px){
+ #atlas .rim button,#atlas.quiet .rim button{font-size:12px;padding:3px 2px}
+ #rnav button{font-size:13px}#reading .minor,#reading .deepRead{font-size:14px}
+ #reading .mapTools{min-width:130px}#reading .lineage{font-size:12px}
+}
+/* 矮屏把展卷与图说并入同一行，给来路和启程留出整行。 */
+@media(max-width:620px) and (max-height:680px){
+ .ringing #atlas:not(.focusRead):not(.quiet){grid-template-rows:45vh minmax(0,1fr);grid-template-rows:45dvh minmax(0,1fr)}
+ #mast{position:absolute;right:0;top:1px;padding:0;border:0}
+ #mast strong{display:none}
+ #mast button,#casebar button{font-size:13px;letter-spacing:.02em}
+ #mast button{padding:6px 0 6px 10px}
+ #atlas #casebar{padding:2px 87px 2px 0;border-bottom:1px solid var(--rule)}
+ #reading .name{margin:3px 0 6px}
+ #reading .offer{margin-top:7px}
+}
+@media(max-height:530px) and (min-width:621px),(min-width:621px) and (max-width:820px) and (orientation:landscape){
  #atlas:not(.quiet){grid-template-columns:minmax(0,1fr) 315px}
- #atlas #codex{padding:0 12px;margin:5px 0}#atlas #mast{right:12px}
- #rnav button{font-size:12px}
- #atlas .rim button{font-size:12px;padding:4px}
+ #codex{padding:0 12px;margin:5px 0}#mast{right:12px}
+ #rnav button,#mast button{font-size:13px}
+ #casebar button{font-size:14px}
+ #atlas .rim button{font-size:12px;padding:3px;letter-spacing:0}
  #rscale{min-width:24px}
- #reading .offer .minor{margin-left:1em}
+ #reading{padding-top:5px}#reading .offer,#reading .name{margin:7px 0}
+ #reading .minor,#reading .deepRead{font-size:14px}
+ #reading .act{font-size:15px;padding:7px 11px}
+ #reading .mapTools{min-width:134px}
+ #reading .emblem{max-width:282px}
  #frontispiece{width:21px}#inscription>div{display:none}
 }
 
@@ -530,6 +513,12 @@ body.noanim #inkShade.open{transition-delay:0s!important}
 
 #body .chips .current-path{color:var(--red);border-color:currentColor}
 #body .chips .current-path.on{color:var(--paper);background:var(--red)}
+
+#reading .playFigure{display:flex;align-items:center;gap:8px;font:400 15px/1.3 var(--kai);color:var(--red);margin:-5px auto 2px;padding:6px 10px;letter-spacing:.1em}
+#reading .playFigure:before,#reading .playFigure:after{content:"";width:23px;height:1px;background:var(--rule)}
+#reading .playFigure:hover:before,#reading .playFigure:hover:after{background:currentColor}
+.noanim #reading .playFigure{display:none}
+
 /* @end */</style></head>
 <body class="ringing"><canvas id="land"></canvas><canvas id="paper"></canvas>
 <header><button id="brand" title="回到全图"><span class="seal">遺一</span><span><b>大衍遗一</b><small>樊桥记 · 求道星图</small></span></button><nav id="nav"></nav></header>
@@ -540,7 +529,7 @@ body.noanim #inkShade.open{transition-delay:0s!important}
  <div id="firmament">
   <div id="inscription" aria-label="大衍遗一，樊桥九重星图"><div>樊橋九重星圖<span>遺一</span></div><canvas id="frontispiece" role="img" aria-label="大衍遗一"></canvas></div>
   <div id="disc"><canvas id="sky" tabindex="0" aria-label="星盘，方向键选星，Home 回樊桥，按加减键缩放。也可用星簿选星。"></canvas><div id="glints" aria-hidden="true"></div><span id="orbitCursor" hidden></span></div>
-  <div class="rim top"><button id="rhome" title="回到桥心">樊桥</button><button id="rtone">夜图</button><button id="rmotion">静观</button><button id="rquiet" title="收起题跋，展开星图" aria-pressed="false">收跋</button><button id="rletters" hidden>藏名</button><button id="rprint" title="保存 3200 × 2400 PNG 画卷">存图</button></div>
+  <div class="rim top"><button id="rhome" title="回到桥心">樊桥</button><button type="button" id="rreplay" title="从桥心重演九重开卷">重演</button><button id="rtone">夜图</button><button id="rmotion">静观</button><button id="rquiet" title="收起题跋，展开星图" aria-pressed="false">收跋</button><button id="rletters" hidden>藏名</button><button id="rprint" title="保存 3200 × 2400 PNG 画卷">存图</button></div>
   <output id="viewNote" hidden></output><div class="rim bottom"><button id="rless" aria-label="缩小">−</button><output id="rscale">100%</output><button id="rmore" aria-label="放大">＋</button><button id="rfit">全图</button></div>
  </div>
  <div id="codex">
@@ -1592,6 +1581,10 @@ const branches=[
 ];
 
 /* @end */
+/* @module edition.js */
+const principles=[{"id":"F0","title":"禀日","quote":"禀日之光而见其体","source":"《开元占经》卷十一引杨泉《物理论》","url":"https://zh.wikisource.org/zh-hans/唐開元占經_(四庫全書本)/卷011","gloss":"占书引杨泉论月。以日为光源，月为受者，勿把传引当今存原书。","definition":"本无光，受照而明。","boundary":"明从何来？移去照者，受光处即暗。","illustrations":["月受日照","一封传书借官印取信","斜镜渡光"],"caseName":"迟牍","experiment":"拨镜使灯照到迟牍，先撤镜，再熄原灯。两步都能使字消失，原因为何不同？","originalSources":["B18"],"effects":["把白瓷勺斜向窗缝→碗底浮出上次分粥的刻度","让渡灯照上白帆→雾中的归舟多了一面醒目的亮旗","将雪盘转向日光→屋梁下的暗格亮到足以抄完地址"],"cost":"瓷光也照亮了桌下的湿鞋，潜入者的行踪会暴露。","inference":"白帆随灯暗下，试将白扇对准窗光。合窗后扇面应立即变暗。","compare":["影","将一粒暗珠悬在灯旁，先转动灯前的星纹，再遮净灯光。珠面只随受光量明暗，始终不现对应星纹，判为「禀日」。","山寺夜夜有一块亮瓦，守寺人说它从不熄灯。等峰顶雪尽再看，若瓦也暗了，就得沿残雪反找谷底真正的灯主。"],"seats":[["执昼","主"]],"shape":{"points":[[10,29],[54,15],[42,55],[65,83],[91,63]],"edges":[[0,2],[1,2],[2,3],[3,4]],"key":[0,2],"read":"外星只伸一线，线落在弯月内侧，受照的一点才有朱色。","motion":"620毫秒。外星先明，沿斜线点亮月腹，末段收去路上的光。"},"links":[["相生","影","转动铜镜借来窗外的光，立在纸前的手便投下指影"],["相制","蔀","把池面反照引到帘后，隔住直光的帘子再藏不住壁上的字"],["相转","指爪","借来的光在星纸上停满一更，移去镜子仍有白斑"],["相反","蔀","同照一张旧契，引光则背款显，隔纸挡光则背款隐。"],["相感","影","东楼借月一明，西壁便生鱼影，鱼影摆尾又摇动东楼月色。"],["相感","染","西池白帛浸青，东楼借来的光也青，隔岸照回又染深一层。"],["相合","景到","镜面借月投光过孔，墙上倒悬的月牙行过刻线，暗室也能报时。"],["相合","辨","两块玉同色，借窗光从背面照，才分出哪一块有旧裂。"],["相争","止","引光的转镜忽停，镜前一行明得发白，余下三行仍暗。"]]},{"id":"F1","title":"蔀","quote":"丰其蔀，日中见斗","source":"《周易·丰》六二","url":"https://zh.wikisource.org/zh-hans/周易/豐","gloss":"蔀读部，取遮日之义。见斗是日中昏暗的反常景象。","definition":"其源仍在，因遮而不见。","boundary":"绕开挡物即复见，移开光源则无效。","illustrations":["云横日面","旌旗遮住后队","一纸隔灯"],"caseName":"量昼","experiment":"用尺影遮去一行日数。只移开尺，未曾消失的那一天便可读。","originalSources":["B08"],"effects":["把屏风移到船与灯之间→岸上失去灯号，船头仍亮","让朱牍小吏站在卷轴背后→他能听见宣读，看不见谁按押","用扇骨拦住月光的一角→院中只熄去一条窄窄的光带"],"cost":"屏后的人同样看不清岸旗，容易错过换船的信号。","inference":"见船灯被屏遮住，试在灶口加帘。绕到侧边应仍能看见火。","compare":["蔽","在看不见灯的原位挂一片感光星纸，再把纸挪到屏风旁。只有侧纸显色，撤屏两纸同亮，可断原处光路被遮。","每到冬至，北楼少一扇亮窗。次年把楼顶铜兽转身，暗窗若随之移位，便可撤销对闭门人的罚契。"],"seats":[["执昼","兼"],["校影","主"]],"shape":{"points":[[11,50],[39,86],[61,14],[89,50]],"edges":[[1,2]],"key":[0],"read":"左右两星本来正对，一道斜障横在中间，光源尚在左边。","motion":"500毫秒。斜障从上端落下，右星退成淡墨，左星守亮。"},"links":[["相生","有间","用两叶屏风挡住窗面，只留一线能透过细光"],["相制","禀日","把竹扇插在灯与镜之间，镜面顿暗，灯焰仍在"],["相转","关","屏风遮到只剩末一个光孔，启闭此孔便管住满壁星光"],["相反","禀日","同照一张旧契，引光则背款显，隔纸挡光则背款隐。"],["相感","止","西灯被掩，东钟即止，东钟一停，西窗又垂下一层帘。"],["相合","有间","黑纸遮灯只留字形细隙，隔河便能凭亮字读出船号。"],["相合","权","等臂秤杆压平时恰好挡住窗光，地上亮线消失便知两盘同重。"],["相争","指爪","帘子挡住来人的脸，却遮不住湿阶上的脚印，藏身反露去路。"]]},{"id":"F2","title":"瞬息","quote":"别来瞬息，而发毛已黄","source":"《太平广记》卷四一九〈柳毅〉","url":"https://zh.wikisource.org/zh-hans/太平廣記/卷第419","gloss":"神仙叙事中两人的衰老不同步。只取时间反差。","definition":"同一段历时，内外耗时有别。","boundary":"次序不改，两钟等起而异止。","illustrations":["两境花开同日起而寿不同","洞中宴散，山下易代","同启异尽的双漏"],"caseName":"换面","experiment":"镜外数更，镜内烧香。两件东西同时点起，终了的刻度却不同。","originalSources":["C30"],"effects":["把发面盆送入枕中→外漏滴过三格，梦中已够蒸两屉饭","用快慢两院晾同批湿板→一边已能架桥，另一边仍可请候木作证","让两位抄手隔界同起笔→开门一刻，一页才起头，一页已有跋"],"cost":"访客照所处之地耗费年岁，出来时可能比送行人年长。","inference":"见面团在梦中先发，试把同刻上弦的双钟分置两边，重会应差数圈。","compare":["阳否","同校两只星漏，一只入洞，一只留外，另带两架匀行的小车。出洞时漏数与车程同按比例落后，方判洞内历时较短。","驿卒被罚误期三年。次行让洞中人隔十日发两封信，若洞外恰隔三十日才收齐，那趟旧差该按哪座钟重算工钱？"],"seats":[["守夜","主"]],"shape":{"points":[[11,26],[32,14],[53,26],[11,75],[50,53],[89,75]],"edges":[[0,1],[1,2],[3,4],[4,5]],"key":[2,5],"read":"两弧从同列起步，各过一次峰顶，落点相差近一倍。","motion":"760毫秒。两笔同起同收，上笔缓过短弧，下笔疾走长弧。"},"links":[["相生","闰月","两座漏壶同时起滴，积到相差整杯，便可另添一段校齐"],["相制","应","内外两弦起初同调，洞中一息抵外头两息，旧调再难同振"],["相转","阳否","让花盆在快洞里多过一夜，移回原园对齐两钟，花却提前开放"],["相反","闰月","两漏同起，走速有别使刻数渐离，补进差额便又对齐。"],["相感","恒","城外准钟一刻催山中快漏三刻，三刻满又催城外钟鸣。"],["相合","积","两滴漏走速微殊，积满百滴才差一格，可据此认出快慢两岸。"],["相争","火传","快岸的引灯先烧尽，慢岸的接灯还未就位，两岸灯路断了一站。"]]},{"id":"F3","title":"阳否","quote":"桃始不华，是谓阳否","source":"《逸周书·时训解》卷六","url":"https://zh.wikisource.org/zh-hans/逸周書/卷六","gloss":"阳否之否读痞。取本卷惊蛰条，别本有“桃不始华”，不混改。","definition":"时至而相约之兆失期，或前或后。","boundary":"两钟齐，物候却未赴期。","illustrations":["立春虫未醒","约日已到，贡期落空","旧历对一枝未开的桃"],"caseName":"问夜","experiment":"双漏刻都指卯时，该开的桃花仍闭着。以湿鞋证明早春的雨已经到了。","originalSources":["B25"],"effects":["照历摆春盘并对准两漏→盘中桃花早开，先引来春社的牛","在同刻的渡亭并列两张汛表→一处该退未退，水路多开一更","把报晓鸡置于三更刻线→鸡鸣已过，守卒却仍能看见满天星"],"cost":"抢先凭物候放行，官历若未到期，城门仍会挡下行人。","inference":"桃早开而漏未快，试在原地重校两漏。两漏仍齐，迟雁却在霜后才到。","compare":["始盛","保持地点、星钟和花种不变，查邻株与前三年的花历。唯此树提早开花，次年仍在原地复旧，可排除因迁地改期。","老梨树连逢大雪才开花，偏在无雪的一年准时开了。把历年的客栈灯账排进花历，或能查出谁在提前唤醒驿道。"],"seats":[["守夜","兼"]],"shape":{"points":[[10,47],[30,47],[50,47],[70,47],[90,47],[50,19],[82,77]],"edges":[[0,1],[1,2],[2,3],[3,4],[2,5]],"key":[6],"read":"等距五刻里第三刻有约标，来星却落在第四刻之后。","motion":"820毫秒。五刻匀速点过，第三刻朝上探一次空，第四刻后才落下来星。"},"links":[["相生","渐","春汛迟来，船走不了直道，只得逐闸蓄水，前一闸水满才开后一闸"],["相制","符节","冰桥早化一夜，等到北岸的木栈伸出，南端已无接口"],["相转","所以然","两盆同迟十日的花分开复验，撤去遮棚一盆开，换土另一盆才开"],["相反","恒","同看约好的花期，老桃年年如期开是恒，独早一旬是失候之兆。"],["相感","始盛","谷梅移岭迟开，隔河报春钟误期，钟声迟到又催人将梅移回暖谷。"],["相合","指爪","候盘每到期便压泥，雁过才划爪痕，空印便成失约的证物。"],["相争","渐","桃花误期，采花那一格无法验过，后面的酿酒和封坛一并推迟。"]]},{"id":"F4","title":"应","quote":"声比则应","source":"《吕氏春秋·应同》","url":"https://zh.wikisource.org/zh-hans/呂氏春秋/卷十三","gloss":"篇中有同类感召及政治占验。隔世同拍是本作的拟设。","definition":"两处同律，一处受激，另一处在同一拍响应。","boundary":"换调即绝，空谷却仍能传响。","illustrations":["同声相和","远岸两队以同调起桨","双磬一击俱动"],"caseName":"隔门","experiment":"拿走旧筷，换上互不相识却同律的两枚磬。堂中响，渡上也响。","originalSources":["A03","D15"],"effects":["撤旧箸换上同律梳齿→隔河空碗仍同拍轻跳，换成异律便静","隔三世拨动一根宫弦→三处同律的门栓在同一刻弹开","在此岸逐支试吹律管→远祠同跳的碗震落朱砂，在地图上反向标出祠址"],"cost":"来路可以反查，远方听者也能试出你正用的是哪一件器物。","inference":"梳齿能替箸，试把同律磬送至山外。合拍时隔山仍应，改调便断。","compare":["传响","在近、远两亭各置同调星钟，另设异调钟。拨弦时只有同调者同拍亮起，换远近不改拍数，换调立刻换钟。","失踪的钟匠每年有一夜能叫满城钟响。明春偷偷交换两钟的调子，看响声跟钟走还是跟调走，便能识出真正的召集令。"],"seats":[["留席母","主"],["待钟","兼"]],"shape":{"points":[[10,18],[10,59],[36,59],[36,18],[64,18],[64,59],[90,59],[90,18]],"edges":[[0,1],[1,2],[2,3],[4,5],[5,6],[6,7]],"key":[1,5],"read":"两座同宽同深的弦架互不相连，同侧的弦根一齐着朱。","motion":"480毫秒。两边弦根同时起色，四端同幅轻颤一次，同时停下。"},"links":[["相生","萃","敲动渡铃，散在三巷的同调小铃齐鸣，持铃人循声会桥头"],["相制","瞬息","给两台快慢互异的星钟各挂同律簧，齐振时牵住轮齿，快钟便等慢钟"],["相转","传响","同调副钟振到撞上钟舌，出声沿谷走，远村迟一拍才听见"],["相反","传响","两岸越隔越远，同律之器仍齐动，传来的鼓声却愈迟。"],["相反","渐","同听一声钟，应则阶灯一齐明，渐则先亮下阶再亮上阶。"],["相感","蛰","一岸伏簧受触，两岸同律之钟齐鸣，钟动又唤醒对岸伏簧。"],["相合","符节","两半符只在同一调上齐振，断口随之咬合，锁匣自行开盖。"],["相争","关","关门截断传令的路，两岸同调铃却照响，门外误以为已准行。"]]},{"id":"F5","title":"止","quote":"时止则止，时行则行","source":"《周易·艮》彖传","url":"https://zh.wikisource.org/zh-hans/周易/艮","gloss":"取《艮》彖传的止与行。此处只截断正在传递的一步。","definition":"运动被截在当下，所蓄未消。","boundary":"解禁从原处接续，未曾倒退一刻。","illustrations":["溪暂结冰","休市后按旧序开门","钟舌被抵"],"caseName":"哑钟","experiment":"抵住钟舌，放手后它接下去响。更次并未因此倒行。","originalSources":["A07"],"effects":["在判词最后一笔落纸前按住笔尖→墨悬不滴，松手仍接原笔","截住正在回摆的门扇→可让迟到证人进屋，解止后门照旧合拢","把急流里的木箱定在桥下→水从旁过，松开时箱沿原流下行"],"cost":"被截住的势一分未少，撤止前仍须让开原来的去路。","inference":"见悬墨续落，试定住钟摆再放。它应从半程接摆，院外更次照走。","compare":["蛰","在转轮走到半圈时锁住，记下齿位。解锁后不给新信号，若从原齿接走余下半圈，截住的是已发之动。","百年前的行列在半桥上停成石像。桥解禁时记录第一足的落点，若仍朝旧城门走，就有把队伍送进后来开凿的渠中的危险。"],"seats":[["留席母","兼"],["待钟","主"]],"shape":{"points":[[31,88],[42,69],[53,50],[64,31],[29,11]],"edges":[[0,1],[1,2],[2,3],[3,4]],"key":[3],"read":"三段直路尽头折出一道横挡，朱点紧贴挡处，前路全空。","motion":"420毫秒。墨沿斜路急进，到朱点骤停，余下时间只让末段稍稍压浓。"},"links":[["相生","蛰","将上紧的木轮卡在第一齿，轮虽不转，弦力还在"],["相制","火传","拦住递灯的手，前灯熄去时，后面一盏便接不到火"],["相转","指爪","满车停在软泥上压足一夜，推车离开后仍见两道深轮印"],["相反","火传","火到第三盏，止则火头悬在灯芯上，续则第四盏接燃。"],["相感","蔀","西灯被掩，东钟即止，东钟一停，西窗又垂下一层帘。"],["相合","蛰","将奔轮停在簧片最紧处，留住一转之力，松手便能自启。"],["相争","禀日","引光的转镜忽停，镜前一行明得发白，余下三行仍暗。"]]},{"id":"F6","title":"盈","quote":"天道亏盈而益谦","source":"《周易·谦》彖传","url":"https://zh.wikisource.org/zh-hans/周易/謙","gloss":"原句把盈与谦并举。这里单取已满之势。","definition":"积至器量，新入必有所出。","boundary":"给已满之器再添一滴，先看谁被挤出。","illustrations":["池满则溢","满席新来须有人让位","满斗再落一粟"],"caseName":"分粥","experiment":"粥入已满的碗，溢出的一滴在盘中留下米印。分量未曾增加。","originalSources":["A04","D22"],"effects":["往满载的纸舟放一枚米粒→船舷最低处滚下一颗旧珠","替满席再添一位纸客→靠门者被挤到廊下，可以单独问话","向盛满墨水的砚心压入官印→溢墨沿凹槽画出桌面暗道"],"cost":"挤出何物取决于出口所在，最想保住的那枚珠也可能先落水。","inference":"若砚墨因满而溢，先舀一勺再压印。空处足够，暗道就不会显形。","compare":["有馀","向恰满的星杯投入一粒有色珠，同时清点杯内外。每添一粒必挤出一粒，杯内数不再增长，判为「盈」。","水库每岁最后一夜向废城放一瓢水。来年先取走半瓢，若废城所得也少半瓢，便能推翻守门人私分贡水的旧案。"],"seats":[["寄饭","主"]],"shape":{"points":[[11,31],[40,84],[69,31],[91,53]],"edges":[[0,1],[1,2],[2,0],[2,3]],"key":[2,3],"read":"三角口沿已经封平，唯有一滴越过右沿向外落。","motion":"640毫秒。沿器底升至两边齐平，再从右沿挤出一滴，停在器外。"},"links":[["相生","分","把水添到双口齐平的槽沿，下一瓢分别流向两田"],["相制","无","最后一捆竹简塞满书匣，后来的一卷再无空位可放"],["相转","反","桥头回信匣一满，再投的信就被挤进返槽，滑回投信人手中"],["相反","无","舟中再入一客，满舟必挤走一位，有空席便能并坐。"],["相感","伏流","上池盈则山腹暗水通，水到下池，池满又激起上池暗泉。"],["相合","损","满盏每添一滴便溢一滴，账上应声减一筹，滴尽时可验还清。"],["相争","继","职空而名簿已满，新吏接班须挤掉一行，前任的任期便无从查起。"]]},{"id":"F7","title":"蛰","quote":"龙蛇之蛰，以存身也","source":"《易传·系辞下》","url":"https://zh.wikisource.org/zh-hans/易傳/繫辭下","gloss":"以蛰伏保存形体。游戏抽取尚未释放的能力。","definition":"发动之力内存，待触而发。","boundary":"无出口也可潜伏，受触才转为运动。","illustrations":["芽伏冻土","未启的储粮待荒岁","卷紧的发条"],"caseName":"灶种","experiment":"灶灰冷而藏火。拨灰无焰，添一把松针，火才有可见的形体。","originalSources":["A05","B31"],"effects":["把未鸣的雷藏入鼓腹，等候已足再点鼓缘→三日积雷一齐作声","令纸鹤收翅睡在家书里→收信人拆封时，鹤才飞向写信处","给折起的桥图落下一滴汛水→纸中久藏的浮桥自行铺满河心"],"cost":"旁人也能触动机关，误落的雨滴会提前放走桥图里的路。","inference":"纸鹤等拆封才飞，试让封信多过三夜。等候无效，启封即飞。","compare":["止","查星簧从未起动时的封记，解除外闸后仍不动。只给一记极轻的唤符便自行走完一程，空簧受同符却不走，判为「蛰」。","荒园封门十年，铜鸟却在开门前飞过一次。翌年不启大门，只复原旧日第一声鸟鸣，能否让第二只飞出并送回积信？"],"seats":[["寄饭","兼"],["伏霆","兼"]],"shape":{"points":[[8,43],[50,18],[92,43],[36,84],[50,43],[64,84]],"edges":[[0,1],[1,2],[3,4],[4,5]],"key":[4],"read":"外岭宽展，底下藏一枚更陡的尖芽，芽顶未触岭脊。","motion":"560毫秒。先压稳外岭，再让内芽从两足往上合拢，停在破土之前。"},"links":[["相生","应","轻触绷紧的暗弦，隔着绢的同调弦也随之起振"],["相制","解","扣中暗簧仍蓄着力，松开外绳，两扇门还咬在一处"],["相转","剥","旧漆下的暗簧蓄力至扣松开，弹起时从里到外顶落三层漆皮"],["相反","反","同按一张鼓皮，伏将力蓄在皮下，反将力送回手上。"],["相感","应","一岸伏簧受触，两岸同律之钟齐鸣，钟动又唤醒对岸伏簧。"],["相合","止","将奔轮停在簧片最紧处，留住一转之力，松手便能自启。"],["相合","无","空竹里藏一根蓄力簧，投进一粒豆就能弹响报客的铃。"],["相争","剥","逐层剥开匣盖，压在底层的伏簧提前弹起，验封的纸角被撕开。"]]},{"id":"F8","title":"解","quote":"天地解，而雷雨作","source":"《周易·解》彖传","url":"https://zh.wikisource.org/zh-hans/周易/解","gloss":"雷雨舒解，草木甲坼。断开旧约后两方各自行动。","definition":"撤去拘系，各自有行路。","boundary":"两端仍在，解除后可分行。","illustrations":["河冰开裂","约解各自还乡","绳结松脱"],"caseName":"别箸","experiment":"横箸解席。收起碗的人与受供者，从此可在不同日子动身。","originalSources":["A15"],"effects":["替两家同席者松开相扣的椅脚→一人得走，一人仍可留更","解开母船与小舟的活结→母船随潮，小舟可独自逆桨回岸","抹掉双生纸人袖口的连押→一个送信，一个留在原处复述"],"cost":"解后各走各的路，想一并召回便须多备一道召令。","inference":"见一客可独自退席，试松开并排的风筝线。收左线时右鸢应仍在天上。","compare":["剥","把两条结在一起的星绳分别作记，松结后各向一侧拉。两条都能完整取回，粗细不减，也无底层显露，判为「解」。","盟约解后两村各持一段路权。下次涨水看哪一方能独自改道，若两段仍同时转向，绳结底下还有一道未解的旧约。"],"seats":[["解缆童子","主"]],"shape":{"points":[[11,24],[36,46],[14,79],[64,46],[90,69]],"edges":[[0,1],[1,2],[3,4]],"key":[1,3],"read":"两条长短不等的绳头向外退，结心所在只剩一道空白。","motion":"560毫秒。两朱点由中间分向两边，各自带开一段绳，松开后独立落定。"},"links":[["相生","无","解开拴住泊船的两根缆，船一离岸，桩旁便空出一席"],["相制","缀星","解去串牍的中绳，两段简册虽在，却再不能连页翻读"],["相转","分","束水的闸索一根根松开，开到第二口，一渠水才分作两股"],["相反","缀星","看珠子能否各走，解线则颗颗散开，穿线则牵一颗带动整串。"],["相感","关","东岸解一绳，西关开一扇，关轴动又放松东岸下一结。"],["相合","分","解开束在一起的三根引水线，池水各循一线，三盆可同灌。"],["相争","符节","鱼符两半的断齿合得太紧，解掉外绳仍分不开，两家都领不走。"]]},{"id":"F9","title":"恒","quote":"天地之道，恒久而不已也","source":"《周易·恒》彖传","url":"https://zh.wikisource.org/zh-hans/周易/恒","gloss":"恒中有四时变化。跨越更换仍可辨认的节律是关键。","definition":"更替中长守一程，节律不改。","boundary":"更换承载者，考查其周期是否仍在。","illustrations":["四时递嬗","更夫易人，夜巡如旧","走马灯换面同拍"],"caseName":"停候","experiment":"撤灯换人，连验三夜同一潮时。守候不必由同一人承担。","originalSources":["A18"],"effects":["轮换扶鼓的三名更卒→每隔十息仍落一响，可用来校慢漏","替旧灶逐根换去薪枝→锅中每百息仍浮一枚报时的米花","将巡桥的纸马换成木马→桥头每逢同一更仍多一枚蹄记"],"cost":"更替不改节律，想借换人拖晚征锣也会落空。","inference":"蹄记不随坐骑改期，试换掉报潮的旗手。两次起旗间隔应与先前一样。","compare":["火传","旧报时人退值后空一更，不传铃也不传令。继者独自依同一星刻恢复原来的间隔和相位，节律不靠传递也能守住。","灯塔三次换主都在月上时亮。等无人值守的那一夜，看灯能否仍合旧拍，决定把守灯薪俸留给人家还是用来修转盘。"],"seats":[["解缆童子","兼"]],"shape":{"points":[[10,54],[23,26],[36,54],[50,82],[64,54],[77,26],[90,54]],"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],"key":[1,5],"read":"折线一上一下，两个峰顶同高，峰间每步等长。","motion":"780毫秒。笔锋每130毫秒越一段，过谷与过峰都不改变步长。"},"links":[["相生","度","守更人虽换，钟点始终等长，便能按一更量好灯油"],["相制","阳否","换班后仍按原漏刻放水，原本要误时的水车赶上了早市"],["相转","积","历任守门人都在同一处落闩，千次之后木槛显出细槽"],["相反","阳否","同看约好的花期，老桃年年如期开是恒，独早一旬是失候之兆。"],["相反","始盛","同株移上山，恒守原日开花，「始盛」则随海拔改期。"],["相感","瞬息","城外准钟一刻催山中快漏三刻，三刻满又催城外钟鸣。"],["相合","火传","一灯灭时下盏按原拍接亮，换尽灯芯仍能凭灯数守更。"],["相争","闰月","闰夜另添一更，守钟仍循旧数，钟先报晓，门吏却还差一更。"]]},{"id":"F10","title":"权","quote":"权，然后知轻重","source":"《孟子·梁惠王上》","url":"https://zh.wikisource.org/zh-hans/孟子/梁惠王上","gloss":"权在这里是称量。题辞和「度」来自同段，适合并读。","definition":"两侧因权重与位置相抵而平。","boundary":"同物换位，秤平即破。","illustrations":["积雪压弯枝梢","一票移席，议决翻转","秤锤远近"],"caseName":"引棹","experiment":"把小灯从桅下移到篙末。船身复平，货物一件未少。","originalSources":["E36"],"effects":["把船上米袋移近桅脚→倾斜船面回平，滚向水边的印停住","在跷板短端放厚簿，长端移一枚钱→板平时读出簿中夹页的分量","挪动悬门横杆的支点→原本抬不起门的一只空履便能压开门闩"],"cost":"板上有人离位，两边立即失衡，恰在门下的推车可能被卡住。","inference":"见远处一钱压住厚簿，将钱挪近杆心。簿端应下沉，钱数无须改变。","compare":["度","载物不换，只将较轻者向外挪一格。若秤原本水平，挪后倾斜，再移另一端又能复平，所检出的是两端相抵。","渡桥被判无法载重。下个集日让旧货分车排开，若货一件未少而桥复平，修桥令便可改成重新排定过桥次序。"],"seats":[["量舟","主"]],"shape":{"points":[[9,40],[62,40],[90,40],[62,78]],"edges":[[0,1],[1,2],[1,3]],"key":[1],"read":"一点偏右作支点，左臂长而右臂短，两端仍在一平上。","motion":"620毫秒。支点先定，短臂沉下，长臂随之抬起，末段恰好持平。"},"links":[["相生","因彼","将两盘调平，撤去一边的砝码，另一盘便无从判定轻重"],["相制","反","跷板两端调到恰能抵住彼此，松手后板头便不再弹回掌心"],["相转","度","挪动秤砣到横梁正平，记下此刻度，往后可照此配一包盐"],["相反","积","秤上每落一粒沙，对盘随补则平，单侧积久则斜。"],["相感","损","北秤一平，南仓便卸一袋，仓轻一袋，北秤随之翘起。"],["相合","伏流","秤盘接上暗渠浮子，水满压平横梁，渠口便自行封住。"],["相合","蔀","等臂秤杆压平时恰好挡住窗光，地上亮线消失便知两盘同重。"],["相争","代","米担从桥心移交桥头的人，米未加一粒，浮桥却沉下一端。"]]},{"id":"F11","title":"代","quote":"夫代大匠斲者，希有不伤其手矣","source":"《老子》王弼本第七十四章","url":"https://zh.wikisource.org/zh-hans/道德經_(王弼本)","gloss":"斲读浊，砍削。原章警惕越俎代行。移来的也包括损伤。","definition":"受者易位，一份所负随之转移。","boundary":"负担移交后，旧负者须空手。","illustrations":["新枝代旧枝承雪","换手担负渡债","备桨代断桨"],"caseName":"减载","experiment":"欠据换手，旧持者轻一渡，新持者重一渡。两人同时免债即判失败。","originalSources":["A33","C36"],"effects":["让自愿的船家接走一张欠据→原主账下减一渡，船家名下加一渡","让纸客接过罚站的一更→来人可以入屋，纸客须在檐下站满","把一袋梦里的雨交给檐兽→旅人衣干，檐兽沿背滴水至晨"],"cost":"原欠不因换手缩短，接过渡债的人清账前也进不了候席。","inference":"见雨只落一处，试将行囊交给木马。人肩应空，马背应恰沉同重。","compare":["继","在交接前后各开一张账单。旧账转到新人名下，原主只须付新账，说明移走的是一笔所负，职分仍归旧主。","水神把一笔雨债交给新庙，旧庙随即撤祭。到第二个旱年另开新祈，若旧庙仍须应祈，便能追回停发的祭粮。"],"seats":[["护灯","主"],["量舟","兼"]],"shape":{"points":[[9,42],[23,77],[40,42],[60,42],[77,77],[91,42]],"edges":[[0,1],[1,2],[2,3],[3,4],[4,5]],"key":[4],"read":"两副肩架间只横一根担，朱色只压在接手的右肩。","motion":"680毫秒。朱色从左架底托起，沿担移过中缝，再压到右架底，左端同时褪色。"},"links":[["相生","假","渡夫接过旅客的重箱，旅客腾出双手，才可借篙撑船"],["相制","盈","把满载前的最后一箱交由后船代运，前船便还空着一个箱位"],["相转","继","替人看渡至旧渡夫交还印信，从下一班起须独守全程"],["相反","假","同一担米，请人代挑则双肩空，借扁担挑则重仍在身。"],["相感","继","北楼一人承职，南渡便替他卸一担，卸担者又去接下一班。"],["相合","名","欠款只认船号，散货合署一船名，换掌柜时便能整笔移交。"],["相争","权","米担从桥心移交桥头的人，米未加一粒，浮桥却沉下一端。"]]},{"id":"F12","title":"归根","quote":"各复归其根。归根曰静","source":"《老子》王弼本第十六章","url":"https://zh.wikisource.org/zh-hans/道德經_(王弼本)","gloss":"与「复」都含回返。此处由旧属决定方向，无须固定周期。","definition":"各循旧属，虽散而还本。","boundary":"散在数处的物各认其本，不必聚于一处。","illustrations":["归鸟各认旧巢","归人各投本籍","磁针归向"],"caseName":"叶路","experiment":"同放三片榆叶，若分投三井，便可以查出它们各自认的是哪座村。","originalSources":["D02","A24"],"effects":["把三灶的灰混入风口，再撤去灰袋→三缕烟各落回自己的灶膛","在分汊同时放出数只迷舟→每只舟驶回各自第一次拴缆的桩","让暂借的乳名一齐到期→银锁各自开口，原主重新听见自己的名字"],"cost":"旧址已失的那一份仍在原地打转，不能随旁人一同返乡。","inference":"见灰能分灶，试把两家瓦片混放旧街。瓦片应各落旧檐，拆屋的那片无归。","compare":["萃","给三只归鸟不同的巢记，同时撤去公共食台。三鸟各抵对应旧巢，即使终点互异也算归。","百船都泊在新港，传说旧港已沉。来春停发一次迎船灯，若三条船各自消失在旧汊，循巢记便能找回失落的水图。"],"seats":[["背井客","主"],["护灯","兼"]],"shape":{"points":[[12,21],[30,76],[55,19],[85,43],[71,76]],"edges":[[0,1],[2,3],[3,4]],"key":[1,4],"read":"直路与弯路各有一处归脚，两颗朱星分立在下方。","motion":"740毫秒。两条路先后落笔，直路早到，弯路转过一折才回到自己的朱点。"},"links":[["相生","萃","分散在外的几支船队都认同一处母港，退潮时便在港口相会"],["相制","染","把浸在异色缸中的丝束各归原缸，借来的杂色便不再加深"],["相转","复","雁群南归又北返，旧巢前认出去年出发的那一只脚环"],["相反","萃","同从席上起身，归让众客各返家门，聚让众客同赴桥头。"],["相感","传响","舟抵旧埠，远峡传来一声橹响，余响又引迷舟归埠。"],["相合","影","船归原泊时，岸上按帆影升落开合闸门，空舟也可自报到港。"],["相争","反","舟要归旧埠，回缆却将它拉回放缆处，船停在两埠之间。"]]},{"id":"F13","title":"伏流","quote":"伏流地中","source":"《水经注》卷一引高诱说","url":"https://zh.wikisource.org/zh-hans/水經注/01","gloss":"河源论中的古说，保留转引层次。不可拿来标注现代河流。","definition":"通行藏于不可见的一段，仍抵彼端。","boundary":"封住中段则下游断，单看入口不足。","illustrations":["溪没于石再出山麓","暗中转送仍有去处","竹中水道"],"caseName":"井邮","experiment":"井信有去处却不见明渠。封一处地下水眼，对岸井绳不再湿。","originalSources":["C11"],"effects":["将一捧红豆撒入井水→山背石槽隔一阵浮出红豆，山路全干","沿纸屏背面逐段压住暗线→压到第三折，远方家书便不再出匣","把听雨的水尺立在干沟尽头→石腹过水时，尺脚先湿而沟面无波"],"cost":"中段若已淤塞，入口仍能吞物，投进去的凭据会困在山中。","inference":"红豆越山不沾山路，试封石腹再撒白豆。出口应只剩封堵前的红豆。","compare":["蔀","向上游依次投入红、白两枚流星筹。中段暗孔关闭时，下游收不到筹，开孔后两筹依次抵达，证实暗段仍承担输送。","山北泉里年年漂出南村的纸鹤。枯水时放一只双翅异色的新鹤，来汛若从第三口井浮起，南北两村就都少报了一条水路。"],"seats":[["背井客","兼"]],"shape":{"points":[[10,55],[31,63],[69,78],[90,86],[16,38],[49,12],[84,38]],"edges":[[0,1],[2,3],[4,5],[5,6]],"key":[1,2],"read":"山下两截水线同斜，朝山腹的两个断头留朱，水路恰在岭下隐去。","motion":"820毫秒。水入左断头后静候240毫秒，再从右断头继续，不补画山腹。"},"links":[["相生","染","山腹暗水穿过红土，岭后新泉把井绳渐渐浸红"],["相制","止","石坝截住地上的水，坝底暗渠仍将浮签送到下游"],["相转","关","暗渠塌到只剩一条石喉，推合喉口的石片便能让泉眼断流"],["相反","关","看闸落后下池有无来水，暗渠越闸仍通，独关扼流则断。"],["相感","盈","上池盈则山腹暗水通，水到下池，池满又激起上池暗泉。"],["相合","权","秤盘接上暗渠浮子，水满压平横梁，渠口便自行封住。"],["相争","蔽","堂上只盯明渠，漏算暗渠分走的半池水，下田实得只有账上一半。"]]},{"id":"F14","title":"分","quote":"分而为二以象两","source":"《易传·系辞上》","url":"https://zh.wikisource.org/zh-hans/易傳/繫辭上","gloss":"取一次分策之象。分流守量是本作限制，古筮法不要求两束等大。","definition":"一源开数路，各得其份。","boundary":"分后合量不增，另添副本不算分。","illustrations":["江开两汊","遗产分给两家","分灯油而不添油"],"caseName":"分潮","experiment":"两股水分开，各投入一筹，试见下游的两份是否仍合原数。","originalSources":["D32","C17"],"effects":["将一更梦时拨成三份→三名证人各得片刻，末人说完恰好天明","把一锅粥引入粗细两管→两户各得一碗，合倒仍是原来一锅","劈开一束引路光照向两汊→两条舟路同时可见，各比原先暗淡"],"cost":"分得太细，每份都可能不够使用，重合又耗去往返时间。","inference":"粥分两户总量未增，试给两名纸客分同卷布。两件短衣应拼得一件长衣。","compare":["规矩","将一张有七处金点的星纸分到三案，各案单数，再合计。总数仍是七，每案只得原点的一部分，判为「分」。","七星金图分藏三家，多年后合图竟有八颗金星。把多出的一颗交给谁，会使那家取得原本不该独有的过关权？"],"seats":[["分水","主"]],"shape":{"points":[[50,10],[50,43],[12,84],[88,84]],"edges":[[0,1],[1,2],[1,3]],"key":[1],"read":"一干在朱点分作等长两汊，分前只有一个入口。","motion":"540毫秒。先由上而下抵达汊口，再把一笔朱色平分到两支，收在岔心。"},"links":[["相生","所以然","把同一批空盏分放树下和檐下，露水与檐滴各使一盏见湿"],["相制","盈","给将满的池子另开支渠，同一场雨便漫不到池沿"],["相转","有馀","把七枚筹轮分给三船，每船各得两枚，末一枚留在掌中"],["相反","萃","同看渡口船数，分从一埠散去，聚从诸汊会来。"],["相反","名","百板合称一舟则同作一件交割，拆分逐板则各归各主。"],["相感","无","一埠有空泊位，对岸便分一舟来，分舟又在原埠空出一席。"],["相合","解","解开束在一起的三根引水线，池水各循一线，三盆可同灌。"],["相争","规矩","两仓平分一斗米，各照旧样印一斗券，持券人各有半斗无处支取。"]]},{"id":"F15","title":"萃","quote":"萃，聚也","source":"《周易·萃》彖传","url":"https://zh.wikisource.org/zh-hans/周易/萃","gloss":"卦名与聚义都见于原句。聚物保留原来各自的来路。","definition":"散处之物以一点为会，仍可各自取回。","boundary":"异源也可临时相会，撤去会点即散。","illustrations":["百鸟赴林","逢市八方来集","针聚磁石"],"caseName":"合图","experiment":"两张图只需共一孔，拔去河钉即可分别携回。","originalSources":["A06"],"effects":["把回风旗竖在井口→四巷失页聚到旗下，可各自拣回原册","在分汊摆一面小旋涡→漂木相挨成临时浮台，撤涡便散","把三家门牌挂在同一廊下→失散的三位送信人可当面对时"],"cost":"会点一撤，浮台立即松开，没走完的人还得另寻岸路。","inference":"若漂木靠涡暂聚，试让落花也入涡。撤涡后花木应各循水路散去。","compare":["归根","先标明各物的旧属，再迁移一处会灯。各物都追新灯同聚，撤灯后仍可分别取回，说明会处可换。","万鸟聚沙洲被奉为故乡重现。次年将会灯移上驳船，若鸟群追船离洲，便该重画迁徙图，也能免去迁村的代价。"],"seats":[["分水","兼"],["拾篙","主"]],"shape":{"points":[[50,51],[21,15],[86,25],[81,82],[39,90],[9,53]],"edges":[[0,1],[0,2],[0,3],[0,4],[0,5]],"key":[0],"read":"五条路各有来处，尽端同指一个会点，外圈彼此无牵。","motion":"600毫秒。五端远近不一，远处先动，五笔同时停在中心。"},"links":[["相生","名","把分散的船并泊在同一面旗下，岸上人便能合称这支船队"],["相制","分","让几队船同时聚在岔口堵住支汊，原先两路的浮木只得同走主河"],["相转","盈","群鸟落上同一根枝条，末一处站满，再来一只就挤走一只"],["相反","归根","同从席上起身，归让众客各返家门，聚让众客同赴桥头。"],["相反","分","同看渡口船数，分从一埠散去，聚从诸汊会来。"],["相感","有馀","诸仓余粟聚到桥心，桥心每满一斗，各仓又各拨一勺余粮。"],["相合","规矩","把各坊同范的瓦聚上屋脊，接缝连成一条完整的排水槽。"],["相争","度","众舟都向渡牌靠拢，泊位只容两船，第三艘横在水道里。"]]},{"id":"F16","title":"复","quote":"反复其道，七日来复","source":"《周易·复》卦辞","url":"https://zh.wikisource.org/zh-hans/周易/復","gloss":"“七日”留在原句中，游戏不规定现实七天的冷却时间。","definition":"离开旧位，经一周而还。","boundary":"须有离与还两证，原地守候不足。","illustrations":["潮退又涨","轮值复归首户","表针再会旧痕"],"caseName":"雨供","experiment":"在旧水线刻一点。水退后复及原点才成证，整夜不动不算。","originalSources":["A02"],"effects":["让巡船离桩绕岛一圈→回到旧桩时，船底多一条沿途水草","把院中影针拨离午线，等满一昼夜→针影重压旧痕，可校日期","随走马灯逐面追看一只纸鹿→鹿重回原窗时，便可确定一轮演完"],"cost":"错过归位的片刻，须再走完整一周，不能直接把终点挪到眼前。","inference":"纸鹿回窗可数一轮，试在水车一斗系红线。它应先下水，再回到系线处。","compare":["恒","在轮上只标一粒星，记录它离开、走过背面再入原孔。即便前后两周用时不同，只要原星确实回孔便成复。","宫门每年都照见一轮金日。第三年把去年留在轮背的小缺口对向窗边，若缺口始终不归，宫里便有不止一面日轮。"],"seats":[["知潮","主"]],"shape":{"points":[[15,76],[34,57],[32,18],[82,22],[78,74]],"edges":[[0,1],[1,2],[2,3],[3,4],[4,1]],"key":[1],"read":"一条短引路接入闭环，环上唯一的岔点兼作离处和还处。","motion":"800毫秒。沿引路抵达朱点，绕四边走完一周，原点再落一笔。"},"links":[["相生","恒","每到冬至日影便回到原刻，换过三任守表人也能照此定岁首"],["相制","始盛","把移迟花期的盆树送回旧园，来年又在旧日开花"],["相转","积","轮上凸齿每转回原位便轻刮木板，走足百周，浅痕连成槽"],["相反","化","同看蜡离印模后的去向，循环回模可再封信，化成烟便不能。"],["相感","积","檐水积满十滴，远轮转回首格，轮归又放开檐头下一滴。"],["相合","传响","水轮每转回原位叩石一次，恰逢前声出谷，两声合击可校轮速。"],["相争","异熟","昔年欺客者隔冬独闻潮声，绕湖回到旧埠，却过不了听静一关。"]]},{"id":"F17","title":"剥","quote":"剥床以足","source":"《周易·剥》初六","url":"https://zh.wikisource.org/zh-hans/周易/剝","gloss":"床自足始受剥。星群由表入里是另一种可见化安排。","definition":"附着之层次第脱落，底层渐见。","boundary":"剥到承重处亦不停，显出不等于造出。","illustrations":["树皮层脱","撤去层层代办人","剥漆见胎"],"caseName":"还板","experiment":"自破桥卸去后补诸板。先露出钉眼，再露出哪一块一直承重。","originalSources":["A01","B27"],"effects":["逐层卸去神像外衣→最里一层露出旧主的补丁，能查出供衣人","让山图的积雪一层层退去→先见残碑，再见通往桥脚的石阶","剥开层叠的梦屋→每下一层少一间客房，最后见到睡者的床"],"cost":"继续揭到衬底，旧衣会散成线，先前拼出的补丁也无法保全。","inference":"见雪下石阶先露上段，试剥旧墙漆。新招牌应先去，旧店号才显出。","compare":["解","给壳、釉、胎三层各留不同记号。依次揭下外两层，每揭一次才见下一个旧记号，若中途停手就只露到该层，判为「剥」。","神像每过一冬便多一张脸。把落下的彩屑按年拼回去，若最旧一层竟刻着本村人的姓名，下一冬还要不要让神像继续褪色？"],"seats":[["听雨","主"]],"shape":{"points":[[13,83],[47,83],[13,58],[64,58],[13,33],[55,33],[84,12]],"edges":[[0,1],[2,3],[4,5],[5,6]],"key":[5,6],"read":"三层横纹逐层外露，最上层已有一角朝外卷起。","motion":"700毫秒。最上层先挑起外角，中层随之向外错开，底层原位显出。"},"links":[["相生","指爪","揭去门上最外一层年纸，早已取走的门环还留一圈青锈"],["相制","蔀","一层层剥开灯罩上的旧漆，罩后的灯芯渐能看清"],["相转","损","剥到托画的最后一层纸，纸角一去，画上的半座桥也随之失落"],["相反","染","同验木胎白处，剥漆使本色渐多，浸染使本色渐少。"],["相感","指爪","南壁每剥一层，北碑添一圈指痕，指痕现又挑起南壁漆边。"],["相合","辨","逐层揭去两块同色漆，找到木纹分岔的一层，便能验出拼补。"],["相争","蛰","逐层剥开匣盖，压在底层的伏簧提前弹起，验封的纸角被撕开。"],["相争","规矩","旧瓦剥去一层，新瓦仍照旧范压纹，两块瓦再接时高低不平。"]]},{"id":"F18","title":"积","quote":"积土成山，风雨兴焉","source":"《荀子·劝学》","url":"https://zh.wikisource.org/zh-hans/荀子/勸學篇","gloss":"聚少成多。在本局，末次与首次所添应相等。","definition":"细小同向变化叠到可辨。","boundary":"每次察看均无变，累次比对才有差。","illustrations":["沙粒日积成洲","细捐足以修桥","滴水穿石"],"caseName":"补词","experiment":"把纸背压痕逐层合拓，最后一层所用之墨不得多于第一层。","originalSources":["E14","D23"],"effects":["让每趟空船擦过同一根桥柱→来回十次才显出低水位的亮带","每天把日影落点点在同张纸上→半月后点群排成一条偏斜的线","令纸人在旧门槛各走一步→百足之后，槛上凹槽足以藏下一枚小钥"],"cost":"浅痕混在别的磨损里便难归因，等到可见时原物已不能复原。","inference":"许多脚步才磨出凹槽，试用细绳日过同一木孔。与新孔并排应能看出变宽。","compare":["渐","把一百点星沙按相反次序投入同样的两盘，隔十次读一次刻痕。只要总数相同，两盘变化量便相同，无须依次经过固定关口。","旧堤每年勘验都说没有偏移。将祖父那年的拓片和今年重合，若堤头已跨过田界，官府少算的土地该归哪家？"],"seats":[["墨母","主"]],"shape":{"points":[[13,72],[36,67],[59,57],[82,42]],"edges":[[0,1],[1,2],[2,3]],"key":[3],"read":"各段同宽，向上的偏移逐次多出一点，末端已明显偏离起线。","motion":"720毫秒。每240毫秒添一段，只让新段略增斜度，最后并看首尾。"},"links":[["相生","染","同一块素帛日日拂过靛缸口，旬后离缸仍有一边发蓝"],["相制","权","每日只往一盘落一点沙，两盘原本齐平，月底一端已沉"],["相转","闰月","每日少计的余刻攒足一更，在两班间补记此更，两簿重齐"],["相反","权","秤上每落一粒沙，对盘随补则平，单侧积久则斜。"],["相感","复","檐水积满十滴，远轮转回首格，轮归又放开檐头下一滴。"],["相合","瞬息","两滴漏走速微殊，积满百滴才差一格，可据此认出快慢两岸。"],["相争","损","檐水滴滴积入杯中，杯底每满一勺便漏去一勺，水位总不过线。"]]},{"id":"F19","title":"蔽","quote":"蔽于一曲，而暗于大理","source":"《荀子·解蔽》","url":"https://zh.wikisource.org/zh-hans/荀子/解蔽篇","gloss":"“一曲”指偏于一端。视野不变而取舍变，区别于蔀。","definition":"一端过强，遮断对其余线索的判断。","boundary":"物仍可见，换主证后才读出旧物。","illustrations":["繁叶遮天","独信一证，忽略其余","贴目一叶"],"caseName":"旁席","experiment":"把主审移去旁席。所有证词一字未变，先前忽略的证人改居首位。","originalSources":["E16"],"effects":["让朱批独居案首再换成水账→相同证词里，审者终于认出渡次矛盾","把脸谱从认亲首证降到末位→席上听者才留意那句喊反的乳名","请观潮人先看桥根再看高帆→帆下逆行的水草被记入验录"],"cost":"首证换了，原先看重的反例也容易漏读，须保留两次验录。","inference":"若面貌压过口音，试让人先听再看同一位来客。第二次应指出乡音有误。","compare":["蔀","在同一视角留一份不作删减的星图，只变更解图时优先采用的证据。若旧图一直含有暗纹，撤去强证后才有人读出，判为「蔽」。","全城循赤色印记追查失船，案卷边角却年年多一道短线。暂时不许按颜色归档，若短线连成另一条航迹，旧案便得重审。"],"seats":[["墨母","兼"]],"shape":{"points":[[11,51],[66,50],[76,15],[90,36],[87,74],[64,88]],"edges":[[0,1],[2,1],[1,3],[4,1],[1,5]],"key":[0],"read":"一条长线独占前场，远端还有四条短岔，视线容易被近处朱星扣住。","motion":"680毫秒。先让近星与长线加深，再压回长线的墨，远端四岔依次可辨。"},"links":[["相生","阳否","只听最响的报更钟，漏听开闸短铃，约好的水便迟到田口"],["相制","辨","金印占尽验者的眼，换两张断齿不同的票，他都判作同一张"],["相转","名","查户时只看渡口一栏，合抄到第三版，三户已共用一个渡户名"],["相反","辨","对两枚近印，蔽使人只见同色，辨使人看出缺角之异。"],["相感","景到","西屏倒塔越过群星，东台只盯塔尖，台镜一偏，西屏倒塔便移。"],["相合","度","按印的大小留一处浓朱，引验吏只盯朱心，便能藏住边款。"],["相争","伏流","堂上只盯明渠，漏算暗渠分走的半池水，下田实得只有账上一半。"]]},{"id":"F20","title":"反","quote":"出乎尔者，反乎尔者也","source":"《孟子·梁惠王下》引曾子","url":"https://zh.wikisource.org/zh-hans/孟子/梁惠王下","gloss":"曾子之语由孟子引述，原段论民与长上。","definition":"所施之势循路返至施者。","boundary":"去掉回路，发端仍可作用却不自受。","illustrations":["逆流撞岸折回","令先施于立令者","弓弦回弹"],"caseName":"试枷","experiment":"枷判先循署押返回落笔人。换成旁人的印，再验返回何处。","originalSources":["D08"],"effects":["朝合拢的水门送一道浪→浪循原汊折回，把自家小船推上滩","请县令在回文牍上写禁行→禁字沿笔路返回，先锁住县令自己的鞋","向镜廊尽头投出一线日光→返光照见自己衣襟上被人补过的字"],"cost":"追索他人的指令也会落回自己身上，出发前须留一条退路。","inference":"若返浪依原汊回来，试在去浪后开一道岔口。门仍受浪，原船受推应变轻。","compare":["传响","令星舟施出一股推力，断开再接回返航道。两次远门都开，只有接回时舟身被自己的推力掀退，且归来的并非声讯。","水司每年开渠，府门恰在同日被淹。来年只断旧城回渠，若田里照常进水而府门无恙，便能撤掉上游村的赔水令。"],"seats":[["问签","主"]],"shape":{"points":[[12,29],[76,29],[88,57],[50,81],[27,51]],"edges":[[0,1],[1,2],[2,3],[3,4]],"key":[0,3],"read":"直出的一笔在尽头急转，返锋已朝来处，却没有合成一圈。","motion":"620毫秒。用去程的力道撞到右端，短停后折回，末笔指向发端。"},"links":[["相生","传响","掌声从对岸石壁折回，回声越过身后的小巷，依次传到巷尾"],["相制","禀日","把送往暗室的光折回原灯，暗室中的铜盆便失了亮色"],["相转","应","返声一趟趟叠到足以拨动琴弦，座间两根同调的弦便一起颤动"],["相反","蛰","同按一张鼓皮，伏将力蓄在皮下，反将力送回手上。"],["相感","有间","一岸石隙放出细浪，浪碰彼岸折回，又冲开原隙一线。"],["相合","闰月","每夜等回声才起更，积迟恰满一更，补进闰格后两钟才齐。"],["相争","归根","舟要归旧埠，回缆却将它拉回放缆处，船停在两埠之间。"],["相争","火传","上一声才灭，下一声已接起，回声偏在此时折返，一更被报两回。"]]},{"id":"F21","title":"所以然","quote":"其然也同，其所以然不必同","source":"《墨子·小取》","url":"https://zh.wikisource.org/zh-hans/墨子/小取","gloss":"墨家论辩用同然异故防止误推。名字截取原句，非古代性向名。","definition":"同样的结果可沿异途而成。","boundary":"撤去推定原因，另一路仍产同果。","illustrations":["露雨皆湿","迟到可因路阻或误时","水洇与泪渍"],"caseName":"问刑","experiment":"同一湿衣可因落雨也可因涉水。拿走雨供，渡证仍能使衣湿。","originalSources":["E31"],"effects":["给两封湿信挡雨→檐下那封渐干，藏着井水的另一封仍在滴水","撤掉灶下全部薪枝→寻常锅饭转凉，有人守候的末碗仍温","把误点的双舟换上同一只快桨→逆流者准时，欠渡者仍被拦在岸边"],"cost":"试撤一因会改变现场，若两因并存，只能断定尚有别因。","inference":"饭有两种保温来路，试让两家都撤去等候者。灶上仍热的那碗应照旧。","compare":["辨","备两座干庭，甲只开雨窗，乙只开凝露盘，互换装置再做一次。两条独立途径都能达到同样湿度，证明同果可以异因。","三季湿印都归咎于屋漏。补好屋面后第四季湿印未减，若关掉下层雾池才消，先前索回的修屋钱还能全数算作赃款吗？"],"seats":[["问签","兼"]],"shape":{"points":[[11,20],[40,20],[11,79],[33,53],[54,79],[72,59],[90,39]],"edges":[[0,1],[1,6],[2,3],[3,4],[4,5],[5,6]],"key":[6],"read":"上路平直，下路迂回。两条来路直到最后一星才相见。","motion":"800毫秒。短路先单独抵达末星，落回淡墨，再让长路独自抵达同一处。"},"links":[["相生","辨","庭湿或因雨或因泉，将地砖擦干再遮雨，若仍有水渗出就查泉眼"],["相制","蔽","众人只认岸上脚印为人行，用同纹的木模压出一枚便能破疑"],["相转","恒","井水与溪水各能带动轮盘，调到两路转速相同，轮便能换水不停拍"],["相反","异熟","雨露殊因同湿一庭，施舟者隔冬独得夜视，布施是善，眼力无善恶。"],["相感","辨","雨和露都湿南窗，北镜验出是雨，南窗便停雨改结露。"],["相合","化","浅池雨水、夜露都能添深，逢寒合冻成冰，池面便能载一纸灯。"],["相争","名","廊下雨露皆名漏雨，补瓦人连换三瓦，明早地上仍有露。"]]},{"id":"F22","title":"符节","quote":"若合符节","source":"《孟子·离娄下》","url":"https://zh.wikisource.org/zh-hans/孟子/離婁下","gloss":"孟子比较先后之圣，借符节说合。此处还原到器物的接缝。","definition":"两端相校，缺处恰能相补。","boundary":"相似的完整副本不能补断口。","illustrations":["两岸石纹可合","半券合勘","折竹齿口"],"caseName":"代押","experiment":"两半押在外缘恰合。把同一半拓两份，名虽相同也不能闭合。","originalSources":["D24"],"effects":["给陈家门槛试配断下的木角→木纹接通，暗格中的旧钥露出","把遗失的梳齿放回半梳→断口不透光，能认定它原来插在第几齿","用两地各唱半句的童谣试接→停顿处恰由对句填满，听出缺字"],"cost":"勉强磨平两端也能合拢，却会磨掉原先可供查验的断纹。","inference":"梳齿须合原断口，试将缺齿钥与完整副钥并排。副钥再像也不能补原缺。","compare":["缀星","取下所有线、扣与胶，只把两块断片的边缘相接。原片能自行拼严，换一块外形近似的便漏星光，判为「符节」。","旧印两半分别在两家手里，合印即得库权。待来岁库底第三片出土，若它也严丝合缝，须查断口是哪年被重新磨过的。"],"seats":[["合券公","主"]],"shape":{"points":[[11,22],[64,22],[36,78],[89,78]],"edges":[[0,1],[1,2],[2,3]],"key":[1,2],"read":"上下两截平边等长而错开，斜口两头恰是彼此缺掉的一角。","motion":"520毫秒。上半右移，下半左移，两个斜角对准后才落中间的一笔。"},"links":[["相生","归根","把各片缺口依次试合，散在别处的瓷片便能各归原碗"],["相制","有间","把两扇参差的木齿错位相嵌，原来能漏下细沙的空道封住了"],["相转","关","两半铜符合到末齿，合成的钥匙恰能转动全渡唯一的闸轴"],["相反","有间","验两半瓦合得多密，契则雨止于瓦面，有隙则水到檐下。"],["相感","名","两半鱼符在渡口合契，城中簿显一名，唱名又使远符扣紧。"],["相合","应","两半符只在同一调上齐振，断口随之咬合，锁匣自行开盖。"],["相争","解","鱼符两半的断齿合得太紧，解掉外绳仍分不开，两家都领不走。"]]},{"id":"F23","title":"辨","quote":"上以明贵贱，下以辨同异","source":"《荀子·正名》","url":"https://zh.wikisource.org/zh-hans/荀子/正名篇","gloss":"取正名篇对同异的辨析，游戏不继承其中的贵贱秩序。","definition":"在近似者间划出可复核的分界。","boundary":"用能区分两物的条件重复检出差异。","illustrations":["似叶异脉","同名凭履历区分","两色入水析离"],"caseName":"朱辨","experiment":"两印乍看皆朱，以同样的雨试之，唯有一枚析出青痕。","originalSources":["E05","E12"],"effects":["请朱衣吏把两团朱色分别印在湿绢上→一团洇散，一团仍有细边","轮流向两位形貌相同的来客递左手勺→只有一位会先将勺掉头","让两袋相似的白屑过水→盐消失，碎瓷沉底，能分出盐工的包袱"],"cost":"辨法若会改变物证，须事先留样，否则旁人无从重复核对。","inference":"盐与瓷可由遇水分开，换两张同色字条各沾一角。仅水墨字应晕开。","compare":["非相","挑两枚外观相同的星筹，只按入水后的沉浮分组。让旁人打乱编号，换手重试仍能分清两组，无须知道哪枚曾属谁，判为「辨」。","老行会凭音色分新铜与旧铜。来年把三代铜器交给异乡人盲判，若只认得铸坊而辨不出年份，旧铜的高价便该重议。"],"seats":[["合券公","兼"],["朱衣吏","主"]],"shape":{"points":[[11,20],[11,76],[37,76],[62,20],[62,76],[90,52]],"edges":[[0,1],[1,2],[3,4],[4,5]],"key":[2,5],"read":"两边竖干一样长，核到最后一画，才看见一笔平出，一笔挑起。","motion":"580毫秒。先叠合两竖干的高度，再同时展出末画，在两处不同的笔尖留朱。"},"links":[["相生","土宜","用同一批种子分试咸淡两地，验出盐分差别，才知该往哪畦播"],["相制","代","两枚签乍看同色，入水后一朱一白，错签的脚夫便接不走原担"],["相转","名","同一断齿验过三回都能挑出桥票，众人便以缺月称这一类票"],["相反","蔽","对两枚近印，蔽使人只见同色，辨使人看出缺角之异。"],["相感","所以然","雨和露都湿南窗，北镜验出是雨，南窗便停雨改结露。"],["相合","剥","逐层揭去两块同色漆，找到木纹分岔的一层，便能验出拼补。"],["相合","禀日","两块玉同色，借窗光从背面照，才分出哪一块有旧裂。"],["相争","影","两印外廓相同，验吏只凭影辨真伪，假印便随真印一道过关。"]]},{"id":"F24","title":"名","quote":"名无固宜，约之以命","source":"《荀子·正名》","url":"https://zh.wikisource.org/zh-hans/荀子/正名篇","gloss":"名凭约定立。佛典假名与荀子约名分别立档，不能互作注解。","definition":"众缘暂聚，可被共指为一物。","boundary":"同一对象改称，已成之事不随字消。","illustrations":["一片山岭可分称数峰","众人共指一人","众木称舟"],"caseName":"还名","experiment":"两个陌生人都能用新名叫对同一渡客。他先前的渡债照旧。","originalSources":["E11","F28"],"effects":["把船工、桨、篷同录为一班渡→账上可整班点到，缺桨时整班未齐","把三道未完的工序合题一件差事→一次问签便能查出还欠哪道","给在场的无名客暂题席次→寄饭可按席递饭，客走后席号归空"],"cost":"合称撤掉时，凭它留的口信失去收件处，旧账仍按原人保留。","inference":"席号能暂代人名，试给这桌改号。传菜应循新号，先前吃掉的米不会回仓。","compare":["萃","让木料与部件原位不动，约定一个舟名。不同值守者听到一名都取同一整套部件，取消约定后无人再知所指，判为「名」。","旧渡改名，船账凭空少了一条船。把三朝契册按船肋缺口对齐，若三名只指一舟，哪份租契还该继续收钱？"],"seats":[["留名","主"],["拾遗","兼"]],"shape":{"points":[[15,72],[46,86],[84,68],[11,26],[89,26]],"edges":[[4,3]],"key":[4],"read":"下有三颗散星，上有一道横签。签可换，三点的位置各自保留。","motion":"500毫秒。三颗墨星先稳住，横签随后落下，右端朱点替三者合署。"},"links":[["相生","萃","给散在各巷的渡工一个共同的号，桥上唱号时，众人便来会齐"],["相制","代","借据仍只认原来的户名，改由邻户接下这一笔时，账房不肯过账"],["相转","蔽","当同名成了收卷的唯一凭据，验者连摊开的异样指印也忽略了"],["相反","分","百板合称一舟则同作一件交割，拆分逐板则各归各主。"],["相感","符节","两半鱼符在渡口合契，城中簿显一名，唱名又使远符扣紧。"],["相合","代","欠款只认船号，散货合署一船名，换掌柜时便能整笔移交。"],["相争","所以然","廊下雨露皆名漏雨，补瓦人连换三瓦，明早地上仍有露。"],["相争","无","给空席先填了姓名，名簿便拒收后客，桌前始终空着一把椅子。"]]},{"id":"F25","title":"指爪","quote":"泥上偶然留指爪","source":"苏轼《和子由渑池怀旧》","url":"https://zh.wikisource.org/zh-hans/和子由澠池懷舊","gloss":"宋诗中的遗迹。图名是原诗用字，现代可释为爪印。","definition":"成因已去，作用仍存于受者。","boundary":"原物撤离后看遗迹，须与活影分开。","illustrations":["鸟去爪印在","旧令废而公文存","封泥凹处"],"caseName":"拾字","experiment":"清走盐箱，纸上霜字依旧。把记录留下，不能反推出盐工仍在。","originalSources":["C34"],"effects":["移开空履后向地砖洒白灰→左脚带来的湿泥显出半道斜纹","撤下誊好的家书，侧照垫纸→可从凹陷处读出被删的称呼","等船离岸再量缆桩→绳槽朝向仍指向它最后一次受力的水道"],"cost":"地砖再被踩过，后来的泥会盖住先前那一层，难分两人先后。","inference":"见垫纸留字，试在软蜡上移走一只空碗再熄灯。碗底的圆凹仍可摸到。","compare":["影","先撤走照物，再从另一角度照亮承片。旧纹仍固定在承片同一处，转动承片时随片走，判为「指爪」。","壁上年年多一只飞鸟，庙祝说那是归雁的影子。无月时揭下旧壁纸，若每只鸟下都有同一枚指印，便能找到失传的画法。"],"seats":[["朱衣吏","兼"],["留名","兼"],["听雨","兼"],["拾遗","主"]],"shape":{"points":[[84,11],[12,33],[44,22],[70,41],[40,57],[32,84],[17,68]],"edges":[[1,4],[4,5],[2,4],[3,4],[4,6]],"key":[4],"read":"散星已在右上远处，地上几道爪印仍会于一处，和它全无连线。","motion":"580毫秒。足印先落，右上星从印心离开，印心的朱痕原样留下。"},"links":[["相生","规矩","沿旧瓦上的压痕刻一块新范，离开旧瓦也能一批批印出同纹"],["相制","影","白屏上积满了历年烟熏的黑痕，新移来的手影便难以显形"],["相转","符节","旧蜡上压痕深到留下整排断齿，逐片试入，末片嵌下恰好补齐缺口"],["相反","影","鸟去再看原处，沙滩上的足迹还在，水中的身影已无。"],["相感","剥","南壁每剥一层，北碑添一圈指痕，指痕现又挑起南壁漆边。"],["相感","规矩","西碑新添一痕，东坊按痕重刻一模，拓模又在西碑印下新痕。"],["相合","阳否","候盘每到期便压泥，雁过才划爪痕，空印便成失约的证物。"],["相争","蔀","帘子挡住来人的脸，却遮不住湿阶上的脚印，藏身反露去路。"]]},{"id":"F26","title":"影","quote":"形枉则影曲，形直则影正","source":"《列子·说符》","url":"https://zh.wikisource.org/zh-hans/列子/說符篇","gloss":"形影对应。正文用影，另条「景到」保留《墨子》古字。","definition":"依形而现，随所依者改动。","boundary":"移本影亦移，断照则消，不能独存。","illustrations":["云动地暗","队形随旗手转向","手影逐指"],"caseName":"灯证","experiment":"故人转身，灯下也转。若灯熄仍有轮廓，转去查「指爪」。","originalSources":["C28","E32"],"effects":["将木鸟转向窗外→墙上鸟嘴跟着转向，恰好指出对墙的一扇暗窗","把两只纸客一前一后摆在灯下→屏上合成一人，分开便又有两人","让船贴近桥灯再退远→投在岸墙的船形随行放大缩小，可量行向"],"cost":"影随本体泄露位置，躲在屏后换手也会被对面看见。","inference":"若鸟嘴与木鸟同转，试在旧人像前截光。活影应消失，贴在墙上的纸像仍在。","compare":["禀日","固定灯和白墙，平移一片有缺角的叶。墙上暗斑的缺角与叶同向移动，拿走叶后墙仍亮而暗斑消失，判为「影」。","塔下影人每天比塔顶守望者早举手。冬日移开西墙的铜镜，若影人仍在，便该去查另一座与塔重叠的高台。"],"seats":[["逐汐","兼"]],"shape":{"points":[[14,24],[14,79],[86,14],[86,89]],"edges":[[0,1],[0,2],[1,3],[2,3]],"key":[1,3],"read":"短竖身向右投成较长的竖影，上下各自相随，两条投线不交。","motion":"560毫秒。短边略侧，长边同向多偏一点，往返一次，身与影一同停定。"},"links":[["相生","度","把船篷和桥孔的影同比例映在一张屏上，便知篷顶须放低几寸"],["相制","禀日","移来宽叶，让叶影落满铜盘，盘上借来的日光就暗下去"],["相转","景到","把受影的纸移到透光小孔后，窗外手指上抬，纸上指尖却下移"],["相反","指爪","鸟去再看原处，沙滩上的足迹还在，水中的身影已无。"],["相反","景到","把纸鱼向左挪，幕前鱼影随左，穿孔投到背屏的鱼像却向右。"],["相反","非相","来人换面，看认人之据变不变，壁影随面改，旧约仍认人。"],["相感","禀日","东楼借月一明，西壁便生鱼影，鱼影摆尾又摇动东楼月色。"],["相合","归根","船归原泊时，岸上按帆影升落开合闸门，空舟也可自报到港。"],["相争","辨","两印外廓相同，验吏只凭影辨真伪，假印便随真印一道过关。"]]},{"id":"F27","title":"火传","quote":"火传也，不知其尽也","source":"《庄子·养生主》","url":"https://zh.wikisource.org/zh-hans/莊子/養生主","gloss":"篇末薪火句向有异读。取传递之象，不据此断言魂魄不灭。","definition":"前一环灭，后一环承因而起。","boundary":"中断传递即绝，不保证后继与前者相同。","illustrations":["旧芽落而新枝继","口传换人","引灯相续"],"caseName":"续说","experiment":"前一位听者未睡前将故事说给下一位，原述者离开后仍有下文。","originalSources":["F30"],"effects":["让一滴墨逐张渗过相叠的纸→前页干时后页初湿，末页只余半个字","让渡口口令由过客依次传下→末站能开门，腔调却已换了几回","在落花下接一只雨盏→花坠生波，波推舟，舟尾又推开停着的莲叶"],"cost":"中继者若改口，后面仍能照传，来处却越来越难还原。","inference":"若末页靠上页渗墨，试在纸间插一片油布。上页仍湿，以下诸页应干白。","compare":["规矩","上一枚星芯燃尽时，下一枚异形星芯才接光。截去中段，末芯即使刻着首芯的全套花纹也不能亮，判为「火传」。","王朝每代都传同一朵火，唯独某年火簿空白。查那一年外流的灯油账，若邻寺曾替王家守过一夜火，就能接回被删去的一代。"],"seats":[["逐汐","主"]],"shape":{"points":[[10,75],[23,35],[40,51],[54,17],[71,35],[90,12]],"edges":[[0,1],[2,3],[4,5]],"key":[5],"read":"三截短笔依次斜起，前笔将尽处正对后笔的起处，中间两次断墨。","motion":"720毫秒。每240毫秒传下一截，后一截起色时前一截立即退墨，朱色只留在末梢。"},"links":[["相生","渐","每抄完一行才传出下一行的头字，后手须逐行接齐才能成篇"],["相制","止","前一只水轮停下前已拨动下轮，沿岸的磨盘便没有一齐停住"],["相转","恒","递灯走完三更，换了三拨人，每次仍在同一声更鼓后点亮"],["相反","止","火到第三盏，止则火头悬在灯芯上，续则第四盏接燃。"],["相感","缀星","南桥绳接好一段，北楼续一盏灯，灯明又接起南桥下一段。"],["相合","恒","一灯灭时下盏按原拍接亮，换尽灯芯仍能凭灯数守更。"],["相争","瞬息","快岸的引灯先烧尽，慢岸的接灯还未就位，两岸灯路断了一站。"],["相争","反","上一声才灭，下一声已接起，回声偏在此时折返，一更被报两回。"]]},{"id":"F28","title":"渐","quote":"山上有木，渐","source":"《周易·渐》象传","url":"https://zh.wikisource.org/zh-hans/周易/漸","gloss":"山上生木取渐进之义。此处的次序与用量分开记录。","definition":"历位有序，后一步须承前一步。","boundary":"付足总量也不可跳过中途一阶。","illustrations":["幼羽有长次","学徒逐级领工","榫卯先凿后合"],"caseName":"木手","experiment":"木手须先辨纹、后凿孔、再合榫。添三倍的木也不能先行合榫。","originalSources":["A16"],"effects":["按捻线、穿梭、收边的次序织梦布→三步走齐，梦里的人才有衣穿","引归舟依次在外滩、浅汊、内港落戳→末座栈桥翻出可登岸的一面","让无字签先受问、再听拒答、末后改问→签背显出可以应允的新句"],"cost":"一处顺序跳错，后面即使备齐材料，也得退回缺失的那一步。","inference":"舟票不能跳过浅汊，试把三枚戳倒着落。印数虽齐，栈桥应仍背朝上。","compare":["积","两队各领同量星沙，一队依次经过三阶，另一队越过中阶到顶补齐。只有前队得门印，且后队须退回补走才成，判为「渐」。","少年一日攒足百枚学筹仍过不了山门。待明年重开废弃的第二学舍，若从前被逐的人也能通行，学院须补发几代人的业牒？"],"seats":[["扶尺","兼"],["候木","主"]],"shape":{"points":[[12,84],[12,52],[48,52],[48,18],[88,18]],"edges":[[0,1],[1,2],[2,3],[3,4]],"key":[4],"read":"两阶各有立面和踏面，沿路登顶须走足四段。","motion":"720毫秒。每180毫秒走一段，先登高再踏实，前一段未落笔时后一段不显朱。"},"links":[["相生","化","蚕逐龄蜕皮，长足最后一龄，才吐丝结茧化蛹"],["相制","萃","栈桥规定前人登上岸阶后才放下一人，桥心便挤不起人群"],["相转","继","徒弟依次学完识潮、引船、核票，师父空出席位时才由他接手"],["相反","应","同听一声钟，应则阶灯一齐明，渐则先亮下阶再亮上阶。"],["相感","闰月","长历逐阶走到差满，短历开闰格，闰尽才放长历下一阶。"],["相合","异熟","助渡者隔冬独得夜视，先认清头桩的刻字，才知下一桩的位置。"],["相合","关","三道水关依次蓄水，前关闭才许后关开，船便能逐级升上高渠。"],["相争","阳否","桃花误期，采花那一格无法验过，后面的酿酒和封坛一并推迟。"]]},{"id":"F29","title":"度","quote":"度，然后知长短","source":"《孟子·梁惠王上》","url":"https://zh.wikisource.org/zh-hans/孟子/梁惠王上","gloss":"度在句中读铎，量长短。与权区别为适配和权衡。","definition":"以所受者为准，求与之相当的分寸。","boundary":"换一承载者，同一尺度可能失效。","illustrations":["蜂巢容身","量人授衣","柄随掌宽"],"caseName":"留寸","experiment":"量掌做柄。同一根柄换手之后，多出来的一寸反而碍事。","originalSources":["E02","A13"],"effects":["给纸客按肩宽裁门→它恰好能过，身后的大箱子被挡住","将饭勺换到合乎幼儿手掌的尺寸→原本端不稳的一勺粥可送到桌边","按梦屋梁高缩短挂灯的索→灯恰照案面，抄手看清最后一行"],"cost":"沿用旧尺寸接待换过形的客人，原来合身的门可能卡住新衣。","inference":"若灯索随梁高而定，试把同索移到矮屋。灯应低到挡眼，收短后复明。","compare":["权","让同一块榫头分别试入深浅两卯，不设第二侧重物。随卯深调整榫长才可使两处各自稳固，判为「度」。","旧匠的通用尺在北城处处合用，南城却家家门松。等雨季木料膨起再量，或能找回账簿里那一格被骂作偷料的余地。"],"seats":[["扶尺","主"]],"shape":{"points":[[11,19],[11,73],[44,73],[77,73],[77,19],[30,45],[77,45]],"edges":[[0,1],[1,2],[2,3],[3,6],[6,4],[5,6]],"key":[5,6],"read":"外尺两脚夹住一段宽度，内尺右端抵齐，左边还差一截。","motion":"640毫秒。先竖起两脚定出宽度，再把内尺贴向右脚，左端所缺留白。"},"links":[["相生","符节","照断榫的深浅修短补木，两端终于严丝合缝"],["相制","损","按窄桥承重分批过车，桥板便不用再折去一块"],["相转","权","依轻重调整担绳到恰好的一扣，扁担两头终于齐平"],["相反","土宜","要使稻种与田相称，度田选种须换种，依种寻宜则换田。"],["相感","假","远岸量得河宽，近岸借来等长绳，绳一绷直又校远岸的尺。"],["相合","蔽","按印的大小留一处浓朱，引验吏只盯朱心，便能藏住边款。"],["相争","萃","众舟都向渡牌靠拢，泊位只容两船，第三艘横在水道里。"],["相争","有馀","每份都按口数足额分好，再塞入最后一勺，最小的碗便溢了。"]]},{"id":"F30","title":"因彼","quote":"彼出于是，是亦因彼","source":"《庄子·齐物论》","url":"https://zh.wikisource.org/zh-hans/莊子/齊物論","gloss":"“彼”与“是”相依。这里只问两端还能否互为参照。","definition":"两端相因而立，撤其一则另一端失其义。","boundary":"去掉参照，远近无从判，物仍在。","illustrations":["远近凭两端","无客则无主","无尺不称寸"],"caseName":"分梦","experiment":"撤去另一位梦者，“谁在谁的左边”便失去答案，剩下那人并未消失。","originalSources":["F27","D12"],"effects":["拿走席间的主人牌→原来写客位的凳子成了普通凳子，仍可坐","互换账上的借者与贷者位置→同一笔钱在两栏一正一负，数额不变","将分汊图的望亭从东岸移到西岸→近渡与远渡的字样互换"],"cost":"依关系写成的地址会失效，标作对岸的家书可能被原船带回。","inference":"两岸远近随望亭而变，试撤去先到者的时签。晚到者钟点仍在，迟了几刻却无从比。","compare":["名","让同一座亭先对东桥、再对西井定方位，亭名位置一概不动。换参照则东、西互换，撤掉参照就无从作此比较，判为「因彼」。","两本舆图都写河东有宝库，掘开却只见空墙。追到古河改道之年，若旧河东已成今河西，应把尚存的一次探查用在哪岸？"],"seats":[["执镜","兼"]],"shape":{"points":[[14,14],[14,82],[85,46],[85,82]],"edges":[[0,1],[3,2]],"key":[0,2],"read":"两根标杆同脚不同高，其中一根独在时看不出彼此的长短。","motion":"480毫秒。先立左杆，再从同一底线升起右杆，两端同刻着朱。"},"links":[["相生","度","以相邻两桥的净高互作参照，便知道同一艘船过哪处要先降桅"],["相制","蔽","将大印旁的小印移作大小的参照，原先只见大印的人开始兼看两处"],["相转","非相","交换站在两岸的看图人，左右之名随人互换，只好改按旧桩认岸"],["相反","继","一人离席，宾主之分随之消失，空出的席位却因此可继。"],["相感","非相","东堂凭旧约认出蒙面主人，西堂依宾主次序又认出东堂的客。"],["相合","无","主位先定，对面留空的一席便有了客位之义，来客不再争座。"],["相争","假","借镜把自己充作对席客，撤镜只剩独坐者，宾主两押都不成立。"]]},{"id":"F31","title":"景到","quote":"景到，在午有端与景长","source":"《墨子·经下》","url":"https://zh.wikisource.org/zh-hans/墨子/經下","gloss":"到沿录本字，取倒像之读。墨经文字有校释分歧。","definition":"对应穿过一点，方位前后互易。","boundary":"移动一端，对端向相反方向移。","illustrations":["孔上映倒树","对岸旗号须反读","小孔倒像"],"caseName":"照背","experiment":"镜案另设一孔，以孔代镜。灯升而幕影下行，双方相背才可成证。","originalSources":["E33"],"effects":["将窗前纸鸢向右移过针孔→屏上鸢尾向左扫去桌角一层墨雾","移动孔前报时旗，使旗头下沉→屏上旗尖升到昨日留下的高刻","让高低两盏舟灯隔孔投在舷图上→低灯升到顶格，照出搁浅处的地名"],"cost":"照着眼前的像直接掌舵，越想靠右，屏上的船反而越往左。","inference":"见鸢尾向反侧移，试在孔前把字牌倒悬。后屏上的字应恰好正立。","compare":["影","在孔前左右、上下各移一次标星。对面两轴都逆移，两组对应点的连线均交于同一个小孔，可排除同向随形的普通投影。","星官据墙上倒树判定天翻。次年移动观星孔，若整片山林跟着孔位移走，按旧图埋下的界石就须从对岸反向寻找。"],"seats":[["执镜","主"]],"shape":{"points":[[11,17],[11,82],[54,90],[89,83],[89,18],[46,10]],"edges":[[0,1],[1,2],[3,4],[4,5],[0,3],[1,4],[2,5]],"key":[0,3],"read":"两枚曲尺穿过无星的交点，上下、左右都换了位置。","motion":"680毫秒。左尺三点各沿一线逼近中央，越过交点，依次在对侧倒置落定。"},"links":[["相生","因彼","把孔当作两端的共同参照，树梢抬得越高，屏上的梢影就越低"],["相制","蔀","旧墙挡住了窗外的树，借墙上小孔在屏上看倒像，仍能数清枝杈"],["相转","假","倒像收小到全落进掌屏，守楼人便能借这方暗匣看全高塔"],["相反","影","把纸鱼向左挪，幕前鱼影随左，穿孔投到背屏的鱼像却向右。"],["相感","蔽","西屏倒塔越过群星，东台只盯塔尖，台镜一偏，西屏倒塔便移。"],["相合","禀日","镜面借月投光过孔，墙上倒悬的月牙行过刻线，暗室也能报时。"],["相争","传响","隔屏倒像把舟指向左岸，右岸却传来橹声，接船人分赴两头。"]]},{"id":"F32","title":"非相","quote":"是实相者，则是非相","source":"《金刚般若波罗蜜经》鸠摩罗什译","url":"https://zh.wikisource.org/zh-hans/金剛般若波羅蜜經_(鳩摩羅什)","gloss":"原本在说实相与非相。解除相貌对身份的独断是本作转义。","definition":"解除对形貌的执定，所认之物另由条件证成。","boundary":"去掉面貌仍可按旧约认取，不能连约一并抹去。","illustrations":["水貌随风而变","改貌仍须偿诺","印痕不能独证真身"],"caseName":"解契","experiment":"调换两张脸，旧约的债主仍能凭当日承诺找到说话的那个人。","originalSources":["F25"],"effects":["将两张脸谱都收进匣中→依当年互许的答句，仍能认回改面的故友","除去渡船原漆与船号→按约定的三次停桨，接人者仍肯上船","给院里石像换衣冠→守约人仍循旧誓给同一座坛前添饭"],"cost":"连旧约也一并撤去，就只剩两位无凭可认的来客。","inference":"若停桨之约能认船，试让异面客依原约敲门。主人应开门，旁人借脸敲错则不开。","compare":["辨","先约定以沿途三道验记认船，再把两船帆色互换。即使旧帆改挂他船，三道验记完整的仍获承认，证实已放下以貌定身。","归来的神像缺了金脸，村人因此另立新神。下一巡请两像各走旧约的三处渡口，若只有无脸者获迎，十年香火该记给谁？"],"seats":[["守契","主"],["执梳","兼"]],"shape":{"points":[[16,19],[73,11],[89,76],[26,89],[49,48]],"edges":[[0,1],[1,2],[2,3]],"key":[4],"read":"外框缺去整面，孤朱仍守在旧框中心，和边角没有系线。","motion":"620毫秒。先让完整的轮廓退掉一边，余边略淡，中心一直不动。"},"links":[["相生","继","旧船主离席，认约书和渡印的人，准许换了面孔的新人接班"],["相制","蔽","把两张同脸画像翻扣再听口令，众人终于注意到末字的差别"],["相转","辨","遮面后仍按旧约连问三次，每次只有一人说对，便能分清两客"],["相反","影","来人换面，看认人之据变不变，壁影随面改，旧约仍认人。"],["相感","因彼","东堂凭旧约认出蒙面主人，西堂依宾主次序又认出东堂的客。"],["相合","继","接班只验旧约与职印，即使换了面貌，也能续管同一座渡口。"],["相争","染","接引凭旧约认人，值门却按久染的衣色分坊，同一人拿到两张路引。"]]},{"id":"F33","title":"异熟","quote":"变异而熟。是异熟义","source":"《阿毘达磨俱舍论》卷六","url":"https://zh.wikisource.org/zh-hans/阿毘達磨俱舍論/卷006","gloss":"卷六先述毘婆沙师异类而熟，又析相续转变，所引为后说。受者与迟至之果皆不可省。","definition":"同一有情先作善恶业，后来领受性质不同的果。","boundary":"保留造业者、延迟和果性转异三项。单有等待不足为证。","illustrations":["种与果仅作历时之喻","昔年助渡，来日自闻潮底声","事后所得触觉无善恶属性"],"caseName":"认诺","experiment":"许诺者经过一冬，后来所得是一段能听见潮声的时日。受者未换，所得并非另一个许诺。","originalSources":["F33"],"effects":["替陌客补过冬衣，隔年本人再入雪梦→初雪触肩时，自己先觉微温","曾故意截下归信，数月后本人重闻渡歌→自己听到的末声变得低哑","曾护送迷童归家，来春本人再经旧巷→巷口花开时，自己初闻一缕梨香"],"cost":"所作留在本人身上，改名、借面都不能转交，结果也未必便于使用。","inference":"若隔年遇雪才觉温，试在无雪的梦里空过一冬。待本人重遇初雪才有触感。","compare":["化","只让甲星履行助渡的善约，乙星旁观。隔两季，甲独得一双能辨雾路的眼睛，仍保有旧用。所得本身无善恶，判为「异熟」。","救过渡客的船师多年后能辨雾路。把船交给徒弟，下次起雾时看这双明眼随船还是随人，便知能否把这项本领算进船价。"],"seats":[["守契","兼"]],"shape":{"points":[[14,85],[35,65],[30,42],[60,44],[79,16],[91,47],[58,84]],"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,3],[6,3]],"key":[6],"read":"左下细根曲折向上，旁来一笔接到枝头，才在高处结出有面的果。","motion":"840毫秒。根线长到折处停200毫秒，右下助缘接上，枝头才合出三角果。"},"links":[["相生","化","旧日助渡者隔冬独得夜视，看清夜航符缺了哪一笔，补上便使纸舟化鸟"],["相制","规矩","施舟者隔冬独得辨雾之眼，仿刻同一舟纹的人仍看不穿雾"],["相转","有馀","助渡者隔冬独得夜视，分灯油时余出一壶，能转交的只有油"],["相反","所以然","雨露殊因同湿一庭，施舟者隔冬独得夜视，布施是善，眼力无善恶。"],["相感","土宜","白滩养得潮贝，昔年助渡者独听见贝中退潮声，循声引水护贝。"],["相合","渐","助渡者隔冬独得夜视，先认清头桩的刻字，才知下一桩的位置。"],["相争","复","昔年欺客者隔冬独闻潮声，绕湖回到旧埠，却过不了听静一关。"]]},{"id":"F34","title":"化","quote":"化而为鸟，其名为鹏","source":"《庄子·逍遥游》","url":"https://zh.wikisource.org/zh-hans/莊子/逍遙遊","gloss":"鲲鹏之变化。借来新动作时，原有的行动方式也一并改变。","definition":"旧有形用退出，异类之形用继起。","boundary":"新能力出现，旧能力不再可用。","illustrations":["蝉蜕得翼","工匠退职为传艺者","泥成陶"],"caseName":"剪信","experiment":"纸信化作行客，可过渡，原件随即从卷夹消失，不能再拿给守门人。","originalSources":["D10","B26"],"effects":["把梦中的石阶化为溪水→纸船得以顺行，步行的客人却无处落脚","让封门的旧蜡变作一只鸣蝉→匣盖松开，原先的封缄无法再验","将断梳化为一排幼竹→院里多了一片风声，再没有可供梳头的齿"],"cost":"旧物一旦失掉原用，当初依它立下的凭证也可能再无实物可验。","inference":"见石阶化水不能再走，试让纸伞化作白鹭。白鹭应能飞，伞下的信却会淋湿。","compare":["染","让泥团在星窑换形，出窑后试新旧两种用途。它已能盛水，却再也不能揉成细条填缝，判为「化」。","石像忽然能替人引路。下一回山洪到来，试它还能否镇住旧桥。若旧用已失，沿路的引路神越多，断桥的代价便越大。"],"seats":[["执梳","主"],["归灰","兼"]],"shape":{"points":[[43,87],[50,48],[9,25],[88,11]],"edges":[[2,1],[1,3]],"key":[1],"read":"下方只留一点如蜕下的壳，朱星已在上方展开两翼。","motion":"660毫秒。旧身缩成一点退到下方，新星向上升起，伸展两翼后停住。"},"links":[["相生","假","山泥烧成能盛水的陶罐，徒手捧不走的泉水便可借罐运回"],["相制","复","泥坯一经烧成陶盏，走完一轮浸水晾干也回不到可捏的旧形"],["相转","异熟","施舟人化鹤失去人言，又过一冬才独能听辨暗潮，听力本无善恶"],["相反","复","同看蜡离印模后的去向，循环回模可再封信，化成烟便不能。"],["相感","规矩","东岸纸鱼化舟，西岸依式重作舟纹，收笔处又催下一尾鱼化舟。"],["相合","所以然","浅池雨水、夜露都能添深，逢寒合冻成冰，池面便能载一纸灯。"],["相争","缀星","桥中一段冰化作水，接两头木板的绳环失了着处，便道断开。"]]},{"id":"F35","title":"染","quote":"染于苍则苍，染于黄则黄","source":"《墨子·所染》","url":"https://zh.wikisource.org/zh-hans/墨子/所染","gloss":"墨子从染丝推及人事。退出染缸，物并未变成染料。","definition":"久与物接，所近之质渐入其中。","boundary":"移开染源，所得之色尚留而本体未换。","illustrations":["赤泥染溪，卵石留色","近俗而迁","丝出染缸犹青"],"caseName":"归灶","experiment":"纸脸近灶日久，留下一层烟色。撤灶之后纸仍是纸，颜色仍留。","originalSources":["E25"],"effects":["把纸客留在盐仓数日→离仓后轻拍衣角，仍落下一层白霜","让乡外来客多住井边→过桥开口时，他的尾音仍带着井里的乡调","让木牌伴药柜过冬→藏入一堆新牌也能循残香把它挑出"],"cost":"借来的气味会遮盖先前的来处，两次浸染之后很难只读第一处。","inference":"见木牌出柜留香，试将素布在灶旁挂足十日。移往河心后应仍带烟味。","compare":["指爪","让两团素线同浸色池，一团早取，一团久留。拆开线股，久留者连内丝也渐带池色，离池后仍持其色，判为「染」。","每代祭衣都比前代深一分，织坊被指私用禁色。把今年素线分存两仓，等开春看哪仓先青，便可追查上游哪一年改过水道。"],"seats":[["归灰","主"]],"shape":{"points":[[22,15],[33,69],[57,85],[50,31],[87,18],[9,88]],"edges":[[0,1],[1,2],[2,3],[3,4],[0,3],[5,1]],"key":[1,2],"read":"一幅折起的绢，左下角接近染源，朱色顺着折痕往里走。","motion":"720毫秒。左下引线靠近，朱色爬上绢角又渗入一段，引线渐淡，两处颜色仍在。"},"links":[["相生","指爪","白袖在朱案边靠得久了，主人起身后袖上仍留一线红"],["相制","辨","两股原有深浅的线在同缸浸久，旧色差消失，按色再也分不开"],["相转","化","纸在星墨里浸到透心，提起时已成透光的膜，不能再吸墨写字"],["相反","剥","同验木胎白处，剥漆使本色渐多，浸染使本色渐少。"],["相感","禀日","西池白帛浸青，东楼借来的光也青，隔岸照回又染深一层。"],["相合","土宜","唯有南坡养得活蓝草，布上的深靛便成查认来处的凭据。"],["相争","非相","接引凭旧约认人，值门却按久染的衣色分坊，同一人拿到两张路引。"]]},{"id":"F36","title":"假","quote":"善假于物也","source":"《荀子·劝学》","url":"https://zh.wikisource.org/zh-hans/荀子/勸學篇","gloss":"假读甲，借助。能力的去留跟随所借外物。","definition":"借外物之用，使自身所不能者暂可为。","boundary":"撤走器物，本领随之失去，责任不移。","illustrations":["藤附木而上","借舟济渡","镜助远望"],"caseName":"短札","experiment":"托纸人送达口信。纸人可越河，不能代收信人承诺。","originalSources":["E15"],"effects":["给纸客挂上空心篙→原本够不到对岸的纸客可以挑下埠头的信袋","在不识小篆的人眼前架一片译字镜→镜内公文逐句换成白话","借护灯的焦芯装入归舟灯→雾中暂能循那一户的灯色找回家门"],"cost":"借物一经索回，靠它达到的远处未必还有一条能独自走回的路。","inference":"撤镜便读不出篆字，试让木偶借轮过桥。抽走轮子后，它应仍停在桥心。","compare":["代","让不会渡水的旅人借舟，过河后收回舟。旅人仍亲自负货，失舟便无法再渡，途中也没人替他履行运送之责，判为「假」。","传说祖师能踏浪送信。来年潮低时借走他遗下的木屐，若新任信使也能过海，这门绝学便有了可归还的主人。"],"seats":[["度纸","主"],["拾篙","兼"]],"shape":{"points":[[10,74],[25,39],[50,23],[75,39],[90,74]],"edges":[[0,1],[1,2],[2,3],[3,4]],"key":[2],"read":"两段岸坡各自向下，中央借一枚拱顶才够得上彼岸。","motion":"600毫秒。两岸先定，拱顶从上落到正中，过岸的一笔才沿拱走完。"},"links":[["相生","禀日","借一面铜镜引窗光照向井底，原本看不清的井砖便亮起来"],["相制","剥","给正在起皮的旧画借一副压框，框还扣着，表层便不再脱落"],["相转","度","借来的量尺正好抵到船底，记下吃水界线，便可按这条线装货"],["相反","代","同一担米，请人代挑则双肩空，借扁担挑则重仍在身。"],["相感","度","远岸量得河宽，近岸借来等长绳，绳一绷直又校远岸的尺。"],["相合","始盛","借车把同株梅送往暖谷，花期随地提前，赶得上旧人的归舟。"],["相争","因彼","借镜把自己充作对席客，撤镜只剩独坐者，宾主两押都不成立。"]]},{"id":"F37","title":"缀星","quote":"纪者，缀星也","source":"《云笈七签》卷二十四引《玄门宝海经》","url":"https://zh.wikisource.org/zh-hans/雲笈七籤/24","gloss":"原书接着排除贯珠式实连。这里借星列看出联系，游戏里的细线只是关系的提示。","definition":"异段经由中介连成通路。","boundary":"去中介则断，原来并无吻合的断口。","illustrations":["列星可成纲纪","两村凭一驿相通","散珠贯线"],"caseName":"接纸","experiment":"断腿两端并不相合，线在便能走，抽线即倒。","originalSources":["D34"],"effects":["把三段互不相接的巷图串在一根红绳上→顺绳能从灶间走到码头","以铜环扣住两只无柄小匣→转动外匣时，内匣也被牵出暗格","请懂两地口音的船工坐在席中→相互听不懂的两家人可以商量归期"],"cost":"中间人离席，两头虽还各有一句话，却再也不能互相听懂。","inference":"若铜环能带出内匣，试用长带连两车。解带后推前车，后车应留在原处。","compare":["符节","把互不吻合的三段桥板用星索相连，通行后只抽去星索。板边始终没有相合之处，索去即断，判为「缀星」。","两县争一条祖传古道。下一次芦苇枯尽时，若露出三截年代各异的石阶，查清谁年年补上中间木栈，便可改判养路费归属。"],"seats":[["度纸","兼"],["持绳","兼"]],"shape":{"points":[[10,20],[30,38],[12,62],[48,51],[72,31],[89,55],[73,82]],"edges":[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6]],"key":[3],"read":"两边残段的断口朝向不同，朱星各牵一根短线把它们缀住。","motion":"580毫秒。两段各就原位，中星先系住左段，转向右段结紧，原来的缺口仍可辨。"},"links":[["相生","火传","用一段引水竹接起两架轮，前轮倒下的水便能带起后轮"],["相制","分","拿横栓缀紧原要各自离岸的木排，水分两路也只能同走一边"],["相转","关","两岸各铺到只差一板，缀入活板后，单抽这一板就能截断全桥"],["相反","解","看珠子能否各走，解线则颗颗散开，穿线则牵一颗带动整串。"],["相感","火传","南桥绳接好一段，北楼续一盏灯，灯明又接起南桥下一段。"],["相合","有馀","各段余绳用铜环相接，零头便成一根足以横渡的引缆。"],["相争","化","桥中一段冰化作水，接两头木板的绳环失了着处，便道断开。"]]},{"id":"F38","title":"关","quote":"一夫当关，万夫莫开","source":"李白《蜀道难》","url":"https://zh.wikisource.org/zh-hans/蜀道難_(李白)","gloss":"李白诗主文作万夫，另有万人异文。这里取险关的唯一性。","definition":"一处开阖决定一整条通路。","boundary":"改变枢纽即可截通全途，旁边有空地也无用。","illustrations":["峡隘截流","一关断商路","闩控制门扇"],"caseName":"开壁","experiment":"移开门轴旁一颗星，整壁开合失灵。其余墙面不必移动。","originalSources":["D28"],"effects":["翻动总水闸的一枚木舌→三条灶渠同时断水，回拨便一齐来水","让门簿停在拒收那一页→通往院内的各路投书都停在同一只篮里","转过织机上的总梭扣→所有彩线一同停下，可取走夹错的一缕"],"cost":"为拦一封信关住总口，其余急件也会积在门外，重开时一并涌入。","inference":"若三渠断水只听一闸，试单堵左灶。左灶应枯，右灶仍流水，便能认出总关。","compare":["有间","固定两种大小都能过桥的星车，反复开合桥头一扇门。关时两车同阻，开时两车同过，换车大小不改结果，判为「关」。","城东三条驿路每逢朔日同时断信。来月只把废亭的一枚门闩留开，若三路俱通，就能识出谁实掌全城邮传。"],"seats":[["画界","主"],["凿山","兼"]],"shape":{"points":[[10,70],[53,70],[90,70],[82,18]],"edges":[[0,1],[1,2],[1,3]],"key":[1],"read":"横道正中生出一道斜闸，闸只绕一个朱色枢纽转动。","motion":"480毫秒。斜闸从横道上绕枢抬起，越过枢纽的那一段路随后显墨。"},"links":[["相生","止","合起水巷唯一的闸板，漂来的木牌便停在闸前"],["相制","伏流","转动井口石钮堵住山腹暗渠的咽喉，岭后的泉水随即断流"],["相转","蛰","闸闭到上游水位高出两阶，水已蓄势，轻提闸板便会冲出"],["相反","伏流","看闸落后下池有无来水，暗渠越闸仍通，独关扼流则断。"],["相感","解","东岸解一绳，西关开一扇，关轴动又放松东岸下一结。"],["相合","渐","三道水关依次蓄水，前关闭才许后关开，船便能逐级升上高渠。"],["相争","应","关门截断传令的路，两岸同调铃却照响，门外误以为已准行。"]]},{"id":"F39","title":"有间","quote":"以无厚入有间","source":"《庄子·养生主》","url":"https://zh.wikisource.org/zh-hans/莊子/養生主","gloss":"间读见，空隙。只取物与物之间可通的余地。","definition":"合处未密，唯足够细者可通。","boundary":"通道本有，改变通过物的尺度即可验证。","illustrations":["水入岩缝","小舟过而巨舶止","丝通过针眼"],"caseName":"凿隙","experiment":"试以厚牌、薄纸过门。门闩未动，薄纸已到另一头。","originalSources":["D11","C08"],"effects":["把绳索拆成单丝穿过合窗→整绳不能进，细丝却能牵回窗后的铃","在匣沿撒粗盐和盐末→薄缝只漏出盐末，在桌上画出缝的位置","让纸客侧身贴过屏风与墙的合处→人能过，背着的方盒得先留下"],"cost":"缝可双向通行，放出细丝时，外头的冷雨也会顺丝沁入。","inference":"若匣缝只漏盐末，试不动盒盖只换更粗的沙。桌面应不再出现漏痕。","compare":["关","让门闩全程保持闭合，同一张星纸平送被挡，卷细后却能穿过侧缝。再封侧缝，两次都不通，判为「有间」。","禁库封条三代未破，库中名单仍年年外传。今冬用会显色的雪纸衬住门缝，若春来出现细卷印，内贼的罪名便须重查。"],"seats":[["画界","兼"],["凿山","主"]],"shape":{"points":[[11,13],[50,40],[89,13],[11,87],[50,60],[89,87]],"edges":[[0,1],[1,2],[3,4],[4,5]],"key":[1,4],"read":"两排石壁相向收尖，尖端之间只剩一小段横向可过的白。","motion":"540毫秒。两壁不动，细墨从左穿过窄口，通行后收去墨线，隙仍同宽。"},"links":[["相生","伏流","石缝容得下细水，往缝里点朱，隔壁井中便浮出一圈红"],["相制","止","合拢的竹帘还漏一条细缝，挡住了豆粒，却拦不住细沙"],["相转","景到","把宽缝缩到只余一孔，屏上浮出整树，枝梢在下，树根在上"],["相反","符节","验两半瓦合得多密，契则雨止于瓦面，有隙则水到檐下。"],["相感","反","一岸石隙放出细浪，浪碰彼岸折回，又冲开原隙一线。"],["相合","蔀","黑纸遮灯只留字形细隙，隔河便能凭亮字读出船号。"],["相争","有馀","末班船只剩一道窄隙，余下的一袋谷塞不进，只好记到明日。"]]},{"id":"F40","title":"始盛","quote":"人间四月芳菲尽，山寺桃花始盛开","source":"白居易《大林寺桃花》","url":"https://zh.wikisource.org/zh-hans/大林寺桃花","gloss":"诗中借海拔异地呈现花期差。与物候失常分开。","definition":"处所更换，同物的盛衰之期随之移。","boundary":"异地各自守时，归位复旧，不算当地失候。","illustrations":["山高春迟","两地农时各有先后","两地桃枝同瓶对读"],"caseName":"牵乡","experiment":"把异乡花枝同山下花枝并看。先查山寺向来何时开花，再说今年是否误春。","originalSources":["C06"],"effects":["把同株花木移到山寺再送回平原→在寺晚开，归来次年又赶上花市","把晒鱼架从阴湾移到向阳埠→同一尾鱼的收架日期随当地渔户提前","将报霜的瓦移到北岭→它与岭上屋瓦同夜变白，比原镇早七日"],"cost":"若把山上的日期抄回河镇，等着收花的人会错过本地那一季。","inference":"见报霜瓦在岭上先白，试将它带回镇上。来冬它应重新与邻瓦同夜结霜。","compare":["阳否","同种两枝在山上山下各记一年，再互换地点。次年两枝都跟随新地的当地花期开放，迁回又复旧，判为「始盛」。","贡梅年年迟到，山村背了三代罚粮。把同株接枝分送山腰与河口，来春若依海拔先后开花，哪一日才算山村的交期？"],"seats":[["持绳","主"],["藏雷","兼"]],"shape":{"points":[[10,79],[37,45],[61,18],[52,79],[87,45]],"edges":[[0,1],[1,2],[3,4]],"key":[1,4],"read":"两道相仿的上坡在横轴错开，同一高度的花星一前一后才到。","motion":"780毫秒。沿左坡点花，过220毫秒再沿右坡点花，两地各在自己的坡线上落定。"},"links":[["相生","火传","山下最后一树将谢时把花会移到山腰，高处初花便接上旧花期"],["相制","阳否","平地花早谢一旬，把将开的山花移到原席，赶上约好的花会"],["相转","分","同一园花移植到三处，待花期各错开一旬，一场采花便分成三班"],["相反","恒","同株移上山，恒守原日开花，「始盛」则随海拔改期。"],["相感","阳否","谷梅移岭迟开，隔河报春钟误期，钟声迟到又催人将梅移回暖谷。"],["相合","假","借车把同株梅送往暖谷，花期随地提前，赶得上旧人的归舟。"],["相争","土宜","移梅进暖谷原可早开，谷中盐土却不养梅，花期还没到树先枯。"]]},{"id":"F41","title":"土宜","quote":"以土宜之法辨十有二土之名物","source":"《周礼·地官司徒》","url":"https://zh.wikisource.org/zh-hans/周禮/地官司徒","gloss":"司徒依土辨物。借其地宜思想，游戏数值并非农学建议。","definition":"成与不成系于所在的承养条件。","boundary":"同种同时异土，一地可生一地不成。","illustrations":["同种异土难生","各乡贡其所出","一泥宜陶一泥宜砖"],"caseName":"埋春","experiment":"同日同种，两土异生。再交换土而保留原地，验它究竟跟谁走。","originalSources":["C14","A34"],"effects":["把同批苇根分栽砂岗与浅滩→同日浇水，滩上抽芽，岗上始终不活","将归灰送入新砌与旧址两座相同的灶→只在旧址能认出本家的灶纹","给同一张湿纸轮换两方印床→硬木上押记清楚，松沙上只剩陷坑"],"cost":"若误把当地供养不足当成未到时节，苦候一年仍换不来一株新苇。","inference":"见苇根挑地，试在原岗换入浅滩湿泥。温时不改，换泥处应先有新芽。","compare":["始盛","两地以同光同水栽同批种，过完整花季后互换土壤再播同批留种。成活与否跟着土走，旧瘠土中始终没有出苗，判为「土宜」。","荒山复绿全归功于新来的山神。隔年把旧庙旁一筐土移到别峰，若树苗跟土走，下一笔庙款究竟该添香火还是运山土？"],"seats":[["候木","兼"],["藏雷","主"]],"shape":{"points":[[6,72],[22,72],[38,72],[39,13],[62,72],[78,72],[94,72]],"edges":[[0,1],[1,2],[1,3],[4,5],[5,6]],"key":[1,5],"read":"左右两畦同高，两粒种都在畦心，只有左畦长出一枝。","motion":"700毫秒。两粒种同时落定，左种向上抽芽，右种停在原位。"},"links":[["相生","异熟","唯有白滩养得活潮贝，昔年助渡者到此才独能听清贝中潮声"],["相制","染","染坊移到不养蓝草的盐地，库存靛料一尽，新布便再染不上青"],["相转","始盛","同种树在坡上坡下都能活，移过霜线后，开花便推迟整旬"],["相反","度","要使稻种与田相称，度田选种须换种，依种寻宜则换田。"],["相感","异熟","白滩养得潮贝，昔年助渡者独听见贝中退潮声，循声引水护贝。"],["相合","染","唯有南坡养得活蓝草，布上的深靛便成查认来处的凭据。"],["相争","始盛","移梅进暖谷原可早开，谷中盐土却不养梅，花期还没到树先枯。"]]},{"id":"F42","title":"规矩","quote":"不以规矩，不能成方员","source":"《孟子·离娄上》","url":"https://zh.wikisource.org/zh-hans/孟子/離婁上","gloss":"员为所据本正文用字，可读圆。规矩提供能重复使用的尺度。","definition":"同一法式可在另一载体上再成。","boundary":"两物无接触亦能同纹，须重作而非仅留一痕。","illustrations":["晶体循同一棱面生长","异地同法制器","同模两瓦"],"caseName":"刻笑","experiment":"笑纹依同一模板刻上两块新石，连偏去的一点也重现。其间不曾互拓。","originalSources":["C22"],"effects":["在失籍案依旧次序重走七笔→新纸上也生出同一处向左的折钩","按院中石阶的长短敲一遍木鱼→隔屋听者可照节奏重排一条小径","把一首织歌教给远村，另给新丝→两地成布后皆有相同的回首雁"],"cost":"旁人学会笔序也能写出同一折钩，凭纹样独认作者容易错判。","inference":"若织歌能在新丝上成雁，试只换色不换唱序。雁仍应回首，换序才会变形。","compare":["指爪","收走旧器，只给异地两坊同一份织法，各用新丝重做。两匹布各有完整同纹，且都未与旧布接触，判为「规矩」。","两墓出土同纹锦，王族据此认亲。等失传的织谱补全，让无亲缘的异乡织人重作一次，若连那道错纹也能复现，族谱就要重排。"],"seats":[["存篆","主"]],"shape":{"points":[[25,13],[12,58],[88,42],[75,87]],"edges":[[0,1],[1,2],[2,0],[1,3],[3,2]],"key":[0,3],"read":"两枚斜三角共一条分界，绕边心转半周，两处偏角能够重合。","motion":"640毫秒。先依次描出上片三角，再按相同笔序描出下片，后片转了半周。"},"links":[["相生","符节","按旧范重作一排榫齿，不用原件也能嵌上尚存的那半边"],["相制","辨","同一个印范压遍百封信，凭印面的花纹再分不清出自哪一家"],["相转","名","同一花式在三处窑里重作成功，集市上开始用一个名号收这类瓷"],["相反","损","同把纹样交给邻人，另织一幅则原锦全，裁给一幅则原锦缺。"],["相感","化","东岸纸鱼化舟，西岸依式重作舟纹，收笔处又催下一尾鱼化舟。"],["相感","指爪","西碑新添一痕，东坊按痕重刻一模，拓模又在西碑印下新痕。"],["相合","萃","把各坊同范的瓦聚上屋脊，接缝连成一条完整的排水槽。"],["相争","分","两仓平分一斗米，各照旧样印一斗券，持券人各有半斗无处支取。"],["相争","剥","旧瓦剥去一层，新瓦仍照旧范压纹，两块瓦再接时高低不平。"]]},{"id":"F43","title":"传响","quote":"空谷传响，哀转久绝","source":"《水经注》卷三十四","url":"https://zh.wikisource.org/zh-hans/水經注/34","gloss":"郦注中峡谷有声。不同于同律感召，此处有传播所需的间隔。","definition":"一次发声沿途传递，可迟至、折返、渐弱。","boundary":"改远近，回声随之迟早，不须同律的受器。","illustrations":["谷应猿声","隔亭传话渐迟","管中余音"],"caseName":"授声","experiment":"三座桥洞逐次传话。拆去中间一座，最后一处便收不到末字。","originalSources":["C10","D19"],"effects":["朝井里喊一字并数漏滴→井底应声越迟，掘井图上的深度便越长","把听筒转向石壁→听见原声之后又多一声较轻的叩门","趁对岸鼓声传到半途放下厚毡→末排席客只听清最先的两拍"],"cost":"回响可能叠在下一句上，把一个人的一次求渡听成两个人的呼声。","inference":"井深则声迟，试把传令者退远再喊。异调的木墙仍有回音，抵达却要更晚。","compare":["应","向两道远近不同的谷壁先后发高低两声。两处都按原顺序回声，远处更迟，换音高不令其中一处失声，判为「传响」。","旧矿每晚有童声求渡。枯水时把听声处前移一里，若呼声与渡口歌谣之间的间隔随之缩短，就能循声找出封山前的暗道。"],"seats":[["知潮","兼"],["存篆","兼"]],"shape":{"points":[[11,13],[11,87],[40,24],[40,76],[86,36],[86,64]],"edges":[[0,1],[2,3],[4,5]],"key":[0],"read":"三道声面越远越短，前两道较近，最后一道要多等一阵。","motion":"780毫秒。第一道起声，过240毫秒传到第二道，再过420毫秒抵达最短的一道，余响淡下。"},"links":[["相生","应","隔谷传来的笛声抵达堂前，堂里两根同音弦同时微动"],["相制","蛰","沿廊传来的鼓声震落扣上的纸片，暗轮当场起转，再藏不住劲"],["相转","反","呼声沿峡走到尽头的石壁，折回原路，喊声的人听见自己的尾音"],["相反","应","两岸越隔越远，同律之器仍齐动，传来的鼓声却愈迟。"],["相感","归根","舟抵旧埠，远峡传来一声橹响，余响又引迷舟归埠。"],["相合","复","水轮每转回原位叩石一次，恰逢前声出谷，两声合击可校轮速。"],["相争","景到","隔屏倒像把舟指向左岸，右岸却传来橹声，接船人分赴两头。"]]},{"id":"F44","title":"损","quote":"一损皆损，一荣皆荣","source":"《红楼梦》第四回","url":"https://zh.wikisource.org/zh-hans/紅樓夢/第004回","gloss":"据本回门子论四家之语。与《易》减此益彼另立一义，取利害相连。","definition":"一端有所减，与之相系者也随之受损。","boundary":"追索减处所牵连者，不能凭空勾去代价。","illustrations":["堤失一段，田随之淹","四家利害相连","裁布也裁去布上的山"],"caseName":"勾债","experiment":"划去一笔旧债时，沿同一墨线所记的恩情也会淡去。","originalSources":["A11","D03"],"effects":["从两人共用的冬衣裁去半袖→补好一双鞋，衣上同时少了那片绣字","为减船重卸去一块舱板→船身浮高，可供乘客落脚的地方也窄了","从一封家书删去所有地名→追踪者失路，送信人也找不到原来的村口"],"cost":"若去掉的一段恰是仅存的旁证，事后便无法仅靠余文补出原意。","inference":"见绣字随衣袖割去，试剪去地图最外圈。纸变小，画在边上的渡亭也应消失。","compare":["分","在画卷上选有通行印和无印的两处，各裁去等长一段。只有前者随纸一并少了一道通行权，且无人受领这项权利，判为「损」。","分家的两兄弟都领足田亩，却从此无人领到灌田的水。待下次放水前拼回跨界的旧渠图，能否追回分契时一并失掉的水权？"],"seats":[["藏历","主"]],"shape":{"points":[[9,17],[56,17],[9,82],[56,82],[87,48]],"edges":[[0,1],[2,3],[1,4],[3,4]],"key":[1,3],"read":"上下两幅沿同一斜尖收束，两处朱星正对，指出同减的一段。","motion":"560毫秒。上沿先短一截，下沿随之退到同一竖线，右侧两条牵线跟着收短。"},"links":[["相生","无","从满架取下一只旧笼，笼上的栖杆也少一根，原处可另挂一笼"],["相制","盈","从水箱分去一斗，下游石槽也少进一斗，水位便到不了槽沿"],["相转","解","绳股逐一磨断，余下的承力越来越小，断到末股，两船各自漂开"],["相反","规矩","同把纹样交给邻人，另织一幅则原锦全，裁给一幅则原锦缺。"],["相反","有馀","对着十斗的旧账，少一升须记损，多一升可作余粮。"],["相感","权","北秤一平，南仓便卸一袋，仓轻一袋，北秤随之翘起。"],["相合","盈","满盏每添一滴便溢一滴，账上应声减一筹，滴尽时可验还清。"],["相争","积","檐水滴滴积入杯中，杯底每满一勺便漏去一勺，水位总不过线。"]]},{"id":"F45","title":"无","quote":"当其无，有室之用","source":"《老子》王弼本第十一章","url":"https://zh.wikisource.org/zh-hans/道德經_(王弼本)","gloss":"本章以器、轮、室为喻。借居室未占之处表达容受。","definition":"未被占据，故能容后来之物。","boundary":"占满则容受之用消失，空位本身不能代作实物。","illustrations":["空穴可巢","席空容后来者","毂中容轴"],"caseName":"留白","experiment":"白页只可收一日。填满再索旧年，字迹便没有地方安住。","originalSources":["D01","F35"],"effects":["在满卷账里空出一行→迟来的无名押有了落处，空行本身不能抵账","把一段静默留在合唱中→门外第三声敲门终于能插入曲中","先倒空舟底一格，再接桥下雨水→齐口以前，舱里可多藏一份水样"],"cost":"空位先来先占，旁人若先写下自己的押，原来的待补项仍无处可入。","inference":"见账簿空行可补押，试先填满柜屉再投信。信应退回，抽走一卷才可入柜。","compare":["有间","在封底星盏中依次放入三颗珠，满后第四颗无处安放。取出一珠便又能容一珠，全程没有东西穿过盏底，判为「无」。","祠堂常年空着一席，族人以为空耗祭粮。等下一名无籍旅人到来，若座上堆物就无法立籍，清空它便能改写一支家谱。"],"seats":[["藏历","兼"]],"shape":{"points":[[50,10],[81,25],[90,60],[68,87],[32,87],[10,60],[19,25]],"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]],"key":[0],"read":"七星只沿外缘相接，正中空阔，既没有星也没有辐条。","motion":"700毫秒。由顶星沿外缘走完七段，落笔后把中心的淡墨洗净，留出容物处。"},"links":[["相生","继","渡簿上空出一个常值席，后来的人才可接下这班往后的夜渡"],["相制","反","回水渠边留一座空池，退水先落进去，便不能沿渠倒回原田"],["相转","盈","空格让后来者逐一落座，末格坐满，再添一位就得有人离席"],["相反","盈","舟中再入一客，满舟必挤走一位，有空席便能并坐。"],["相感","分","一埠有空泊位，对岸便分一舟来，分舟又在原埠空出一席。"],["相合","因彼","主位先定，对面留空的一席便有了客位之义，来客不再争座。"],["相合","蛰","空竹里藏一根蓄力簧，投进一粒豆就能弹响报客的铃。"],["相争","名","给空席先填了姓名，名簿便拒收后客，桌前始终空着一把椅子。"]]},{"id":"F46","title":"闰月","quote":"以闰月定四时成岁","source":"《尚书·尧典》","url":"https://zh.wikisource.org/zh-hans/尚書/堯典","gloss":"阴阳历协调的取象。游戏中是两部异历的差额，不能据此推算真历。","definition":"二序有差，积差另立一段以调齐。","boundary":"须先有错差，补后两序重新吻合。","illustrations":["朔望与岁长有差","两历补日再对期","双轮积差另置一齿"],"caseName":"息征","experiment":"两部历的差额积满一日，开出无差役的闰日。补后同验次日。","originalSources":["B35","A26"],"effects":["比对两岸船班累差，给快岸加一段停泊→下一轮两船同刻到桥","将岁簿与月簿积差折成一张短页夹入岁尾→春社与开仓日重新相逢","核过鼓点与舞步各自的余拍，补一段空拍→末步恰落在收鼓声上"],"cost":"没有差额却强添空段，原来同行的两套次序反会岔开。","inference":"见补拍能齐舞，试在船班齐到后再加一次停泊。快岸这回应迟到，须撤回多补的一段。","compare":["阳否","并排记下两套稳定历序，验明错位逐轮累加。只给短序插入一段，后续节位即重新相合，单改某一次花期却无效，判为「闰月」。","每逢补月，账上就多一批无人认领的工钱。从上次补月起将两历的工日逐日重排，能否找出被误记为同一天出两次工的人？"],"seats":[["伏霆","主"]],"shape":{"points":[[10,66],[47,66],[90,66],[69,25]],"edges":[[0,1],[1,2],[1,3],[3,2]],"key":[3],"read":"一条历线走到后半，向上多拱出一节，又接回原来的末刻。","motion":"780毫秒。先走直路，后半程暂缓，上方多经一星补足差数，两笔在右端齐收。"},"links":[["相生","恒","两历差足一月就补一月，换过几任司历，春祭仍守着同一节气"],["相制","阳否","给早走一更的值簿另添一格，调齐水钟，守闸人便能按时放舟"],["相转","复","历轮补足缺的一格后走完一整周，先前错开的两针重回共同起点"],["相反","瞬息","两漏同起，走速有别使刻数渐离，补进差额便又对齐。"],["相感","渐","长历逐阶走到差满，短历开闰格，闰尽才放长历下一阶。"],["相合","反","每夜等回声才起更，积迟恰满一更，补进闰格后两钟才齐。"],["相争","恒","闰夜另添一更，守钟仍循旧数，钟先报晓，门吏却还差一更。"]]},{"id":"F47","title":"继","quote":"善继人之志","source":"《礼记·中庸》","url":"https://zh.wikisource.org/zh-hans/禮記/中庸","gloss":"本章论孝与承志。借为承接神职，另与医书的相制分读。","definition":"原位既空，后来者接任其作用与所限。","boundary":"接替的是此后持续的职能，不是一笔现债。","illustrations":["旧巢换燕","继任承旧职责","印绶换手"],"caseName":"空履","experiment":"接鞋者下一次也必须听取无籍者的请求。只替前任还一次债，不算继职。","originalSources":["F16"],"effects":["待受余席空且还清旧渡，再试穿空履→以后每笔改写的余数都来找你","等旧守灯人离埠再接灯牌→往后归舟都由你照路，一灯仍只认一户","待抄手交还空案，再坐到案后→次日起新状由你誊写，旧案仍封在柜中"],"cost":"接任受余便不能挑选下一笔要不要收，昨日所欠也不会因此清掉。","inference":"见接灯牌只管往后的舟，试先后各发一舟。接牌者应只收到后一舟的求灯声。","compare":["代","先清空旧账再换守门人。第二天和第三天各递一份新帖，若新任连续有权裁定，且仍受旧门规约束，判为「继」。","空庙来了新神，自称只代还一场旧雨。债清后再逢两季大旱，若祈帖仍只投向它，就该追问它何时接过了旧神的禁约。"],"seats":[["受余","兼"]],"shape":{"points":[[15,49],[15,84],[85,84],[85,49],[50,50],[50,11]],"edges":[[0,1],[1,2],[2,3],[5,4]],"key":[4],"read":"空座的四角不移，一星高悬离位，另一星已正对座心。","motion":"720毫秒。前星离座上升，座中留白160毫秒，后星才落回原位，座宽不变。"},"links":[["相生","火传","上一任空出值席，新人接印后照上一页末行开写，旧案便续下去"],["相制","无","空着的渡席一经新人接任，后来的候补者便不能再坐这席"],["相转","代","新管事正式接印后，又把前任未付的一笔船账从旧户转到自己名下"],["相反","因彼","一人离席，宾主之分随之消失，空出的席位却因此可继。"],["相感","代","北楼一人承职，南渡便替他卸一担，卸担者又去接下一班。"],["相合","非相","接班只验旧约与职印，即使换了面貌，也能续管同一座渡口。"],["相争","盈","职空而名簿已满，新吏接班须挤掉一行，前任的任期便无从查起。"]]},{"id":"F48","title":"有馀","quote":"损有馀而补不足","source":"《老子》王弼本第七十七章","url":"https://zh.wikisource.org/zh-hans/道德經_(王弼本)","gloss":"馀沿用王弼本转写，通余。能补给他处是这项余量的必要条件。","definition":"分配穷尽，仍有可单独交割的一份。","boundary":"能移交且能再计者方为余，执筹之人不在筹内。","illustrations":["水退洼中尚有一掬","分粮后尚余一斗","斗缝余粟"],"caseName":"不书","experiment":"两部历书都封卷后，日影里仍量得一刻。赠给别人再量，必须少去一刻。","originalSources":["D04"],"effects":["将十粒米按每包三粒封好→余下一粒可另存种袋，不必拆开任何一包","清点月末用过的灯芯并按整尺结算→不足一尺的短芯还能点一次门灯","把一夜按完整更次交给更卒→散更后的几息可单独让给写信人收笔"],"cost":"余数一经花掉就无法重领，若另一本簿还算有余，便是两次记账。","inference":"十粒米分包后尚余一粒，试把这一粒交给邻家再清点。原处应归零，执筹者仍在。","compare":["盈","把十枚星筹等分给三席，三席容量都还有空。各得三枚后，桌上仍有一枚能另交第四人，判为「有馀」。","村里每年均分粮食都剩一斗，管仓人照例留给无名客。来年改成恰能均分的户数，若仍余一斗，就得查账外是否另有一户在缴粮。"],"seats":[["校影","兼"],["受余","主"]],"shape":{"points":[[42,48],[12,18],[31,11],[76,24],[76,43],[32,86],[13,72],[91,85]],"edges":[[0,1],[1,2],[2,0],[0,3],[3,4],[4,0],[0,5],[5,6],[6,0]],"key":[7],"read":"三叶各分到一对星，右下还多出一颗，不在任何一叶里。","motion":"820毫秒。由共心向外依次合拢三叶，逐对结清，最后单独点出右下余星。"},"links":[["相生","缀星","分尽绳料还剩一截，拿去穿起两串散珠，便可接成一条"],["相制","损","补帆先用分料后剩下的一幅，邻船的旧帆就不必跟着裁短"],["相转","闰月","两册逐日对过，余下的零刻恰够一更，另立此更后两册同终"],["相反","损","对着十斗的旧账，少一升须记损，多一升可作余粮。"],["相感","萃","诸仓余粟聚到桥心，桥心每满一斗，各仓又各拨一勺余粮。"],["相合","缀星","各段余绳用铜环相接，零头便成一根足以横渡的引缆。"],["相争","有间","末班船只剩一道窄隙，余下的一袋谷塞不进，只好记到明日。"],["相争","度","每份都按口数足额分好，再塞入最后一勺，最小的碗便溢了。"]]}];
+const seatRecords=[["执昼","禀日","蔀","分候那年，东门三次报晓。众人请空册上先亮的那一行开口，免得一早收三次租。","从前他能定昨夜几时完。拔钉的手印出在纸背，抄历人便收回了他改昨夜的笔。","让昨夜投的状子留在东窗。天亮时，他按泪痕干湿排出昨夜递状的先后。","若要他卸职，须使三门同日自行报晓，作保者往后不能为误期申辩。","明日能写四十九种。天亮以前等着看的人，我一个也数不着。","他肯借校影半扇城门，好让短了一日的那户拿门影来领工钱。"],["合券公","符节","辨","同应那年，两份春契各按半边指印。把纸一拼，第三根指头从缝里伸了出来。","他曾管验契兼放牛。两户同日来牵一头牛，自此牛栏的钥匙另交社老。","买卖两家各自答允一半，合起来的一句许诺，竟无人听过全句。","双春诸契一旦由两户当面撤尽，他便退席。已经犁过的田须各出一半粮还牛主。","四十九处断口，都能找人来合。那只把纸按在一起的手，归哪一户？","解缆童子只肯渡走一春。他为留在岸上的那一户，年年重开一次春社。"],["朱衣吏","辨","指爪","大饥时一户只许领米一次。有张米单浸了雨，两种红分开，各自喊冤。","他原能勾销重户。空碗那张单子上，早晚两押原属母女，他因此失了勾名权。","把黑字处挖去，蒙在一张朱纸上，他能把露出来的朱色逐笔认清。","空席只授给能凭两色朱押判出先后，又经两家复验的人。接席后再也读不出家书。","四十九回盖的是一颗印。把纸斜过来，轻重先后便有四十九种。","拾遗把一个漏名添在旧押旁，他怕第二天便有人拿这新名字冒领旧粮。"],["问签","反","所以然","同应那年赶集，三百个听不懂契文的人跟着叫好。茶棚里多了一个追问好在哪里的声音。","曾凭一片应声替众人落款。发现叫好的人里还有人只为散场，便把签倒扣了一夜。","让立例者先为自己抽签，他舍不得领的那一条，才有人敢出声拒绝。","若全市都能亲口答应或拒绝，她便收摊。最后一位代书须当众读出自己替人误允的事。","四十九个人一起说肯，我得挨个问。有人怕挨饿，有人怕人听出他饿。","她替解缆童子问过岸上那只手，才晓得攥着缆绳的人也想让船走。"],["执镜","景到","因彼","分候初年桥身映出三个影子，失世的匠人从最短那道影里爬上来，替人收拾错脸。","原能认定谁是正身。两个梦里人都指出对方才是自己，他从此只收画错的部分。","请对面的人画下梦中所见。他照那幅画，才认出画中借宿的客人原是自己。","若两名共梦者醒来都认回本身，且肯各留对方一桩旧愁，他便可交镜退席。","四十九张脸，翻过镜来都在看我。只缺一张能同我对坐。","执梳凭半绺白发认出故人，他却从同一绺头发收回了两副不相干的眉眼。"],["留名","名","指爪","大饥时弃婴在渡口哭了三夜，乳母们轮流叫同一个小名，第四夜有人替孩子应声。","她原能把小名送入官册。救过的盐丁却循名被追回，后来她只肯把名字托在嘴里。","在正册旁另唱一首摇篮曲。孩子回过头来，堂上便有了可指认的人。","若要承接空席，须让三个从未谋面的人用同一乳名认出孩子，自己从此不受家中旧称。","四十九个叫法，一回头便知道叫的是谁。回头以前，那孩子还可以往别处去。","她把摇篮曲的末一句交给拾遗，好让失籍的盐丁在陌生人里找到同胞。"],["度纸","假","缀星","折历以后有人用空白页边裁鞋。纸坊量到第四十九条，剩下那一截自己报出了尺寸。","原能凭纸长定失去几日。纸坊把一夜裁作两张渡券，此后她的数目不再入历。","把有字的信折到里面，外面便有一条从寄处通到收处的空白纸路。","空席可授给用三片页边缀通两地的人，须让纸人只递信不代答，此后自己的信一概无回音。","四十九段纸路各自走到页边。拿一张空白的纸来垫，路又接上了。","扶尺只认搁得住脚的桥板。她寄了一双纸鞋过去，鞋底正好量出桥还缺几寸。"],["墨母","积","蔽","大饥那年驿舍屋漏，百封没寄走的信洇在一起。晒干以后，只剩一个人还在哭。","她曾能替人补全泪下的字。把一句盼归补作勿归后，驿妇收走了她的笔。","请寄信人留下吸过泪的垫纸。隔年叠齐水痕，判词底下那句申诉便能重读。","若最后一位被判噤声的人把原话说完，她便卸任。初判者须坐足全场，交出当年的判笔。","一道浓墨能压住四十九行淡字。泪一滴一滴来，总有一行先浮出来。","背井客把她藏在井里的哭声送回了乡。原本瞒得住的一场饥荒，家里人全知道了。"],["守契","非相","异熟","同应的两个春天都来索取同一句许诺，合券公摊开左掌，掌纹里走出一名守库人。","他曾替人照脸领诺。换脸过桥的客人领走两家嫁资，他便只管分匣存放。","从甲匣取出契齿拓样，合锁后再开乙匣。两份许诺隔着一次关门也能互验。","待两世各自履完许诺，他就能封库退席。迟到的那家须独担两次开库钱。","四十九句许诺睡在四十九只匣里。许下的是一把谷种，开匣时也许是田租。","合券公想把两张春契并作一案。他问，去年已经还清的人，为什么又欠今春一头牛？"],["校影","蔀","有馀","分候时三座城门各称日中。众人看见晷上一线细影先跨过刻度，便推它来校时。","他曾凭一根表给全城定午。船篙冒充过表，往后每回都得有两处门影相合。","晴日先拓门影。阴天只要尺上留着空寸，他便能算出昨日漏给哪家的一截光。","若要他退席，三门须在撤表后连续七日同刻合影。校验者从此再不能赊昼。","量足四十九段昼光，尺外那一寸还能交割。别把它刮了，有人靠它赶到家。","知潮按水声早开了津门，他按影长却判船误时。两人至今各留着半张迟票。"],["画界","关","有间","同应时两县共审一口井。碑工刻完两面，发现石头正中还住着一户人家。","她曾把井判归一县，第二天另一县的水桶仍是湿的。自此只划取水的门路。","在界线上故意留下两个不相接的笔尖。来客穿隙而过，她仍站在原处。","两县若各自开门，让同一来客往返而不重收税，她便罢界。末次关门者忘掉来意。","四十九道界各有两面。若全都描死，画界的人今晚得睡在笔尖。","凿山要用整石塞住桥脚。她坚持留一线，好让住在碑阴的人有路回家。"],["藏历","损","无","折历之夜，抄历人要把撕剩的半页扔进废篓。页背有人问，今夜欠下的事往哪儿记？","原能重排旧日次序。两春换过前后，欠租的人竟多欠一年，他遂失去调年的权。","把一日的债和同日的恩一起挪出册，留下的空格足够安放那一夜。","等最后一本旧历的缺页归还，他便封库。交页者须同时舍掉那天受过的恩。","四十九日都记得满满的。想替谁免去一天，先问清那天还有谁待他好。","他替守夜藏了借冬的凭条。只要凭条还在，守夜就有一年可以回去收衣。"],["留席母","应","止","大饥时桥北家家把碗倒扣在门外。半夜各家同时听见有人翻碗，天亮只来了一位母亲。","她从前管添碗发米。空碗领过两次以后，米归粥棚，她只留下了等人的一更。","在门外等的人也算一家。请他替无人认领的孩子留双箸，门内便可多摆一席。","若最后一个等候的人亲手收了箸，她才可退席。收箸者此后听见叩门也无从重开那一更。","四十九副碗筷摆齐了。门外那个人肯站着，屋里才坐得下这么多。","寄饭说撤只碗便能多喂一人。她端走自己的碗，问他这回能不能留孩子的。"],["解缆童子","解","恒","同应时两岸都说自己先到春天。一个孩子独自解开缆绳，从此每逢春汛替人送别。","他曾许人预约来年回程。那次放走了自己的来年，回程票便一张也开不出来。","同一趟船只走一春。把另一春的送别写在筷子上，亡人一横筷，岸上两家都肯松手。","最后一条缆两端若同时自愿放开，他便可上岸。两家都要交回约好来年再见的凭据。","四十九回涨水，缆绳换了四十九根。每回都得有人重新愿意松手。","他同合券公争的始终是船板。两张春契都真，船到对岸却只能落在一个春天。"],["分水","分","萃","分候时一道山影把江面划出三股水，筏户顺着三股各走一回，回头却只认得一个渡口。","他曾替山上分灌田水。桥脚沉下一阶，水从低处走尽，山上的田契随之作废。","把山路画在枕面，让第三股水从枕下流。梦里人顺水下行，醒在山腰。","三股水若各归原渡且总数不差，他便交还河名。验水的筏户须永远封掉自家近路。","一江分作四十九汊，合起来仍是这条江。可别照着汊数向我讨水。","知潮听出回头水的时刻，他趁那一刻分汊，才让两个下游的船同回一津。"],["知潮","复","传响","分候初年一人失在逆潮里，晒网人先听见她应声。潮走完一周，人才跟着声音回来。","原能替津口定开船时刻。一次瞒下夜潮让旧客先走，船户只肯再听她报水声。","把启船的号子推迟半拍，旧潮便先于船声抵岸。她一滴水也不用改。","两岸各记一潮去来，能从中分清哪声属去年的人可接空席。继者从此夜夜听潮无眠。","去时数四十九声，回来还得再数。少一声，我就知道岸上有人还没回家。","校影认定日落便得闭津。她说水上还有半个白天，拿出一船日落后归来的米。"],["背井客","归根","伏流","大饥后迁户带走井砖，没带走井。沉镇最后的说书人往砖上一靠，听见整条街还在井下。","他曾能带人按旧街号还乡。镇址沉没，走到最后一家只剩个乡音，他便改送回声。","把投宿处的地名编进故乡童谣。谣声回井时，远客便能听出新住址。","若散居者能从异乡各送半句乡谣，在故井接成全句，他可退席。两家各忘半句原词。","四十九口井都叫得回我。你问哪口算故乡，得听最后一个字怎么收声。","归灰替他照旧灶的位置排井砖。他替归灰喊出那户人家从前开饭的声调。"],["拾篙","萃","假","同应的第二个春天来迟了，夜渡人四处寻篙，见失时的渡夫抱着一捆旧篙站在水中央。","他早先一声就能叫船靠岸。两岸同时应声，船搁浅一夜，号令被封入篙心。","借两条空船夹住失时的船，横篙搭在两边船舷，人便能走到岸上。","若失时的船各自领回原篙，他可散席。最后还篙的人须留船一夜，自己徒步返家。","四十九条船会在一根横篙下。抽掉它，谁也不能替旁人答应去哪个岸。","量舟要把临时搭起的浮桥算成三次渡，他坚持那晚人人走路，没人乘船。"],["逐汐","火传","影","折历后盐场少了一次落潮。知潮叹了口气，那口气在湿沙上生出一双追浪的脚。","从前她能追回漏记的潮日。赶回退浪却把一日记了两次，此后她只替人续说旧事。","请第二朵浪照出第一朵退去的背影。只要岸边那人年年照此重述，失籍者就还有来处。","最后一个漏籍者若亲口接完自己的旧事，她便能停步。接话者从此须年年自己重述。","我只追上第四十九朵浪。有人记得它前头那一朵，整片海才接得起来。","守夜每逢天明便要收回借更，她偏要留到退潮，等迟来的人把开头那句讲完。"],["护灯","代","归根","大饥时一条空船漂回津口，灯盏里余下的一滴油认出自家窗户，便替走失的人夜夜照水。","他曾替同姓各家引航。两船争认一盏灯，灯灭时多了一个人，此后灯火按户分。","让两户人在岸上交换灯座。灯各照本户，持灯的人却能替另一户带路。","若末班归船不用灯也能靠到自家门前，他可收火。领航者须把自家船让给最后一名乘客。","四十九家灯火各认一扇窗。替你举灯的人，正好背朝他自己的家。","留席母每年在最晚的一扇窗前留一双箸，好教他分清哪一家仍等着船。"],["量舟","权","代","同应时一船收了两遍渡钱，船却只沉下一道刻线。津吏请那道线出来，重算谁欠了谁。","他从前按票收渡。去年那头牛凭今春的票上了船，他便失了按年份追索的权。","把代偿人的筹移到秤杆远端。两边一平，债归新户，旧户便可空手过江。","无人认领的船资若都能找到自愿接手的人，他可退席。末笔须由核账人用自己的归船抵付。","四十九筹放在一头，我往另一头挪一步就能压平。别忘了我也站在秤上。","寄饭拿空碗换过一船人的饭钱，他替粥棚记下每一碗是谁留下来的。"],["寄饭","盈","蛰","大饥撤碗那天，施粥人把自己的饭递给末尾的船客。次日人已饿死，粥锅却还温着。","他原来能按座添饭。撤去空碗虽多活一人，次日来领的母亲却没了座，他再不管排席。","给碗底留一颗米。归人放下旧碗，满勺热粥只往有米的碗里溢，谁也不用开口报姓。","等到全船人都吃过而锅中尚存一份，他才肯交勺。接手者须把自己的第一顿留到明早。","四十九碗盛到沿上，下一勺往哪儿放？我饿过，知道手底下这只碗能挪。","他怕量舟把一碗饭算成一回渡，便同量舟约定，只追空碗，不追吃饭的人。"],["持绳","始盛","缀星","同应时两姓都说自家先修桥，抢到最后只剩一段共搓的缆。两边各拉一下，中间有人喊疼。","他曾替两岸定同一天开工。两春的麻熟得早晚不同，此后他只管把绳头接起来。","把一头系在屏风里的老树上，换个地方等麻熟。另一头还攥着，人却已经回乡。","等那座未造的桥终于合拢，两家便可替他松手。过桥第一人须留下故院里那棵树的记忆。","四十九段旧麻，各在本乡熟过一回。接成一缆，哪一头该叫今年？","解缆童子想叫两家都放手。他怕未成的桥少了最后一点凭借，替人多攥了一春。"],["听雨","剥","指爪","折历那夜无人知道水进过屋。天明墙皮脱落，一道道水线替屋主报出了失去的时辰。","她曾让人补记旧灾。邻村争高水线多领赈粮，此后凡有人亲见的一概交给乡老。","请人只认退水后脱落的墙皮。谁也没看见水如何涨，她仍能逐层验出先后。","若末处水痕也找到当夜亲见的人，她便停笔。作证者须抽出自家一块桥板抵偿重验的水路。","四十九道线压在墙上，最上头那道未必最晚。等墙皮自己翻给你看。","朱衣吏说无红押不能算数。她揭下墙皮，旧押恰在第二次涨水的泥沙底下。"],["伏霆","闰月","蛰","分候第一声雷过后，田里有一粒余震迟迟不散。农人把两本错开的农历压上去，才听它动了一下。","落钉本由他定早晚。授时簿把拔钉写在雷响前头，连他也只能等两历对齐。","取两历逐年相抵，把攒下的零头拼成一日。雷在这一日醒来，哪部历都管不着。","把孔底旧拓和两历同交田夫。若雷与光重逢在同一日，他便卸职，见证者失去一季先报。","四十九道田垄，犁到地头还差半步。把年年欠的半步合起来，另留一天给地歇。","执昼要他认下钉孔。他偏问，既是我的钉，为何缠着你袖口的线？"],["扶尺","度","渐","折历后断桥两岸各伸来一把尺。最后一个木工俯身把尺头扶平，再也没回工棚。","他主持过一次合桥。截下的春木过夜缩短，便被夺了宣告完工的木牌。","请两岸来客各铺一段袖子，他只量衣料。两只袖口刚能搭上，末板的尺寸便有了。","此席若空，须依肩、肘、腕逐处为失形者量足一臂才能接任。量一处，忘掉那人一件旧事。","四十九个人借过我的尺。量到第四十九个，才晓得人人说的一步各有长短。","他许候木多等一季。若再拿湿板凑数，明春桥合了，人脚下还会裂开。"],["执梳","化","非相","大饥时侍女替亡者梳头，误折一齿。到人日，那一齿竟在纸人的鬓边梳出一道白。","过去一梳就能叫人复原。误把活人的鬓霜梳给亡者后，她只能留下半边旧样。","把脸折进纸里，只让鬓角露出来。她认得发缝朝哪边分，便可请纸人替故人答话。","叫最后一个纸人亲口答完平安，原主和剪纸人都认得它，她便退席。剪纸人从此少一绺黑发。","四十九齿并作一梳。单缺一齿，发上那条空路反倒最认得人。","执镜照出纸人的脸像剪纸人，她却认得梳不开的那个结还属于死者。"],["归灰","染","化","大饥焚镇后，灶户带着灰袋四散。各家拆袋时，灶膛里同时走出一个满身烟味的人。","他原能凭炉灰重起整座院落。有人拿赈棚的灰冒领故宅，往后只许他复一眼灶。","找来还沾着旧灶烟色的砖，照旧墙上烟痕排好。只剩方寸的旧址也可以落灰。","待最后一户用新灶做出旧饭的味道，把一碗送给无家者，他便散席。原户不得再凭灰索宅。","四十九家的烟混在一处。摸摸锅底，那一层黑却只认得自家灶口。","护灯坚持灯应认旧户，他却把灰分给新来的人家。两家为第一盏新火该照谁争到天明。"],["凿山","有间","关","分候开山，桥墩下有块石头谁也凿不动。山洪一来，只有那块石头还托着桥脚。","他曾能截断三道水。为了挡住旁流，他沉掉一层台阶，从此只管最窄这一关。","先把桥板向山里续出一尺。他随桥脚移一尺，脚下仍是桥，身后却让出一线门。","让两岸在枯水时撤去末墩，若桥仍能承住满载的车，他便归山。石匠须交还一条近道。","四十九块山石都合严了，第一场洪水就要搬走整座桥。给水留一条细路。","分水想多分一股到山脚下。他怕新汊掏空桥基，只肯让过一线渗水。"],["候木","渐","土宜","折历拆镇时，木工依旧簿找树，有株老树已移到院外。树替自己争来多长一轮年纹的工夫。","它曾能催两轮春木同日成材。双轮生在一根树干上，木料沿轮开裂，催熟权便交还四季。","请人把湿时说过的话逐道刻在年纹旁。木干以后，来人仍能替它把下半句念完。","等同株两板依次干透，再照年纹合桥，便可送它退席。守木人须忘掉树原来的样子。","四十九圈年纹，少一圈也接不上下一圈。拿四十九根新枝来换，树不答应。","扶尺说板早已够长。它请扶尺到桥背面看看，那一截晒不到太阳的木头还在滴水。"],["藏雷","土宜","始盛","大饥时最后一粒种躲过粥锅，从伏霆掌里滚进旱田。田里整夜有细小的雷声。","他一度能替全村催芽。隔年破土时，他连埋种的人也忘了，众人只好把留种交他。","趁种子未醒，把故乡的泥印在屏风底下。芽一出，照着泥印还能找到那座旧院。","肯拿自家最后一畦换回故土，让仅存的那粒种子在原土里出芽，便能送他退席。","四十九粒种放在掌心都是粮。落到地里，哪粒还能留到明年，得问脚下的土。","寄饭要拿种子救今晚断炊的人。他守着陶罐，天一亮却先去数昨夜空下来的碗。"],["待钟","止","应","折历以后无钟院招人铸钟。铜还没到，席下先应了一声，守门人便给那一声留了个差事。","他从前能替全城收更。借出的一更在院里停住了，往后只许他照看那段余音。","在门外叩碗，屋内用同调的碗来应。响的是两只碗，第一声钟依旧可以等。","将院钟铸成，叫留箸的人在归客进门前亲手敲响，他即交席。席间那一更从此用尽。","四十九个人都说听见了。先别替我记第一声，门外还有一个在端着碗等。","受余走时他答应替旧友等一等。只要院钟还没响，领鞋的后来人就有工夫读完交接簿。"],["守夜","瞬息","阳否","折历那冬，更妇借一件衣熬过长夜。解开衣襟，袖里才过一更，家门口的雪已化净。","她本来借冬还冬，折历后只收到一只袖子。自此借夜须逐更记，不能整季借出。","把迟归者的名字缝在袖里，让袖内那一更走得慢些。收衣时外头的人早已回家。","两袖若能在同一更落完末滴雪水，她便可歇夜。替她值末更的人到天明忘掉最先见到的脸。","四十九盏灯一齐点，一更以后只灭了四十八盏。最后那盏在等谁，谁的夜就长些。","逐汐总追着退浪往回走，她若迟收一更，下一户过冬的人就得光着一只胳膊。"],["存篆","规矩","传响","同应立碑，石工刻歪神名的末笔。隔街的小孩不曾见碑，笑起来却在沙地上画出了同一弯。","他一度能补刻田主姓名。错一笔便让两家失了地，碑坊遂把收笔的工钱分给读碑人。","把半个字教给远处的人唱。听者按声调另画一遍，末笔便能在别的纸上长全。","碑名磨尽后，能隔河传笑三户并复画原纹的人可接空席，须舍去自己姓氏的末笔。","四十九块碑刻的是同一个弯。只有刻歪那下笑声，隔一条河便晚到一会儿。","度纸专替他量字尾的空地。余白留得恰好，下一位读碑人就知道从哪儿接着唱。"],["拾遗","指爪","名","大饥盐场点工，百人干完一日，簿上竟无一人。收工那声齐答留在盐袋里，开口自称拾遗。","她曾可把漏名直接写回去。第一批补登的人隔日就被追欠役，她便只替人保管旧痕。","请在册的人拿来年幼失籍时的脚印。她能单替那段尚未入册的童年拾回一个乳名。","让百家各认一处旧痕，替最后一个失名者求来天亮前的一声应答，她便散席。领呼者暂失其姓。","盐场有四十九种记工的法子。我数袋下的湿印，总比簿里多出一双脚。","朱衣吏只肯按旧押放粮。她让他把盐袋翻过来，看清袋底每一寸都是谁背湿的。"],["受余","有馀","继","折历时逃出旧世的人把算剩的一份推来推去，末了推举一人收下。那人弃履以后，鞋仍按月发。","前任曾能指定下一位承担者。吞下第二春，才知替人选定的来年有多长，便将派差一栏抹空。","试穿鞋以前先读清门簿。只要还没自愿落押，来人就能替别家还清旧渡，少留一笔给后任。","须亲历闰外、抵渡，偿清自己的渡债，再到空履前自愿落押。接席以后，不得拒绝下一人。","四十九份都交了，手上还有一份。若把收下它的人也算进去，谁来接他的那份？","待钟守着未响的院钟，替旧友留住交班前那一刻。后人若不肯穿鞋，仍可走出去。"]];
+/* @end */
 /* @module atlas-map.js */
 const PI=Math.PI,T=2*PI,unit=T/8;
 let ivory='#282923',gold='#594e41',bright='#a4361c',dim='#6c695e',ice='#282923',red='#a4361c',blue='#746e61',paper='#f6f2e8';
@@ -1638,13 +1631,38 @@ function inkStroke(g,a,b,l,dash){
  if((dash&&dash.length)||l<.72||len<3){
   g.strokeStyle=g.fillStyle;g.lineWidth=l;g.setLineDash(dash||[]);g.moveTo(x,y);g.lineTo(u,v);g.stroke()
  }else{
-  const h=Math.sin(x*1.79+y*1.87+dx*.39),w=l*.58/len,nx=-dy*w,ny=dx*w,press=1.48+.15*h;
-  g.moveTo(x-.24*nx,y-.24*ny);
-  g.quadraticCurveTo(x+.35*dx+nx*press,y+.35*dy+ny*press,u+.65*nx,v+.65*ny);
-  g.lineTo(u-.66*nx,v-.66*ny);
-  g.quadraticCurveTo(x+.59*dx-nx*(1.5-.47*h),y+.59*dy-ny*(1.5-.47*h),x-.24*nx,y-.24*ny);
+  inkNib(g,x,y,u,v,dx,dy,l,len);
   g.fill()
  }
+}
+function inkNib(g,x,y,u,v,dx,dy,l,len){
+ const h=Math.sin(x*1.79+y*1.87+dx*.39),w=l*.58/len,nx=-dy*w,ny=dx*w,press=1.48+.15*h;
+ g.moveTo(x-.24*nx,y-.24*ny);
+ g.quadraticCurveTo(x+.35*dx+nx*press,y+.35*dy+ny*press,u+.65*nx,v+.65*ny);
+ g.lineTo(u-.66*nx,v-.66*ny);
+ g.quadraticCurveTo(x+.59*dx-nx*(1.5-.47*h),y+.59*dy-ny*(1.5-.47*h),x-.24*nx,y-.24*ny);
+}
+// 用同向轮廓合并同一星群里的小笔画。键只取线宽和星径，缩放仍由画布变换完成。
+function inkParts(pose,paths,key,size,width,fine){
+ const stamp=width+','+size+','+(+fine);
+ const masks=pose.masks||(pose.masks=new Map());
+ if(masks.has(stamp))return masks.get(stamp);
+ const ps=pose.ps,main=new Path2D(),dots=new Path2D(),wash=new Path2D();
+ for(const path of paths)for(let j=1;j<path.length;j++){
+  const [x,y]=ps[path[j-1]],[u,v]=ps[path[j]],dx=u-x,dy=v-y,d=Math.hypot(dx,dy);
+  if(d<3)return null;
+  inkNib(main,x,y,u,v,dx,dy,width,d);main.closePath()
+ }
+ for(let j=!key&&fine?1:0;j<ps.length;j++){
+  if(key&&key.includes(j))continue;
+  const [x,y]=ps[j],a=Math.sin(x*1.29+y*.83),s=size*(1+a*.054);
+  const point=(p,u,v,rx,ry)=>{
+   p.moveTo(u+rx*Math.cos(a),v+rx*Math.sin(a));p.ellipse(u,v,rx,ry,a,0,T);p.closePath()
+  };
+  point(dots,x,y,s*1.04,s*.96);
+  point(wash,x+s*.08,y+s*.06,s*1.112,s*1.052)
+ }
+ const parts={main,dots,wash};masks.set(stamp,parts);return parts
 }
 function ring(g,x,y,r,c,l=1,o=1,fill=false){
  g.save();g.globalAlpha*=o;g.lineWidth=l;g.beginPath();g.arc(x,y,r,0,T);
@@ -1681,10 +1699,18 @@ function inkPoint(g,x,y,s,a,wash){
   g.globalAlpha=alpha
  }
 }
-// 三十二种星形共享只读坐标。导出与案几可复用，禁止把当次选择写回模板。
+// 内圈旧图与外圈性向共享只读坐标。保留百位之前的旧图号。
 const inkTemplates=[],inkPoses=[];
 function diagram(i){
  if(inkTemplates[i])return inkTemplates[i];
+ if(i>=100){
+  // 以原稿的五十、五十为心，只作等比缩放。保留偏心、空位、断线和点序。
+  const {points,edges,key}=principles[i-100].shape;
+  const radius=Math.max(...points.map(([x,y])=>Math.hypot(x-50,y-50)));
+  const pts=points.map(([x,y])=>Object.freeze([(x-50)/radius,(y-50)/radius]));
+  const paths=edges.map(pair=>Object.freeze(pair.slice()));
+  return inkTemplates[i]=Object.freeze({pts:Object.freeze(pts),paths:Object.freeze(paths),arcs:noStars,key:Object.freeze(key.slice())})
+ }
  let pts=[],paths=[],arcs=[],rad=(n,r=1,a=0)=>Array.from({length:n},(_,k)=>circle(0,0,r,T*k/n+a));
  if(i===0){pts=[[-.88,-.39],[-.87,.47],[-.21,.44],[-.23,-.31],[.27,-.53],[.76,-.37],[1,.07]];paths=[[0,1,2,3,0],[3,4,5,6]]}
  if(i===1){pts=rad(6).slice(0,3).concat(rad(6).slice(4));paths=[[2,1,0,3,4]];arcs=[[0,0,1.02,PI*.30,PI*2.7]]}
@@ -1741,10 +1767,10 @@ function diagram(i){
  return inkTemplates[i]=Object.freeze({pts,paths,arcs})
 }
 function glyph(g,i,x,y,r,c,on=false,big=false,rot=0){
- const compact=!big&&g.canvas===sky&&sky.clientWidth<=520&&zoom<1.68;
- const {pts,paths,arcs}=diagram(i),size=big?4.76:compact?4.1:on?3.45:3.04;
+ const compact=!big&&g.canvas===sky&&zoom<1.68&&sky.clientWidth<=520;
+ const {pts,paths,arcs,key}=diagram(i),size=big?4.76:compact?4.1:on?3.45:3.04;
  // 主图先把每群归一到局部半径 29，再用画布变换平移、缩放。
- // 只缓存角度对应的坐标，不缓存大小、选中态、题字、昼夜墨色。
+ // 缓存各角度的星位和无色笔画，题字及昼夜墨色每次单独处理。
  const local=!big&&x===0&&y===0&&r===29;
  const poses=local&&(inkPoses[i]||(inkPoses[i]=new Map()));
  let pose=poses&&poses.get(rot);
@@ -1759,10 +1785,12 @@ function glyph(g,i,x,y,r,c,on=false,big=false,rot=0){
  for(let [a,b,s,start,end] of arcs){
   g.save();g.lineWidth=big?1.25:1;g.globalAlpha*=fine?.54:.42;g.strokeStyle=c;g.beginPath();g.arc(x,y,r*s,start+rot,end+rot);g.stroke();g.restore()
  }
- // 同色的一组线共用一次画笔状态。仍逐笔落墨，使相交处的浓淡保持不变。
+ // 总图合并墨迹，题跋、存图与近距离的交叉笔画保留原先的叠墨。
  const width=big?2:compact?3.1:on?2.45:fine?1.48:1.98;
+ const parts=local&&g.canvas===sky&&!on&&zoom<4.1&&typeof Path2D==='function'&&typeof Path2D.prototype.ellipse==='function'?inkParts(pose,paths,key,size,width,fine):null;
  g.save();g.globalAlpha*=on?.97:.9;g.fillStyle=c;
- for(const path of paths)for(let j=1;j<path.length;j++)inkStroke(g,ps[path[j-1]],ps[path[j]],width);
+ if(parts)g.fill(parts.main);
+ else for(const path of paths)for(let j=1;j<path.length;j++)inkStroke(g,ps[path[j-1]],ps[path[j]],width);
  g.restore();
  if(fine&&[3,5,7,9,14].includes(i))ps.forEach(a=>line(g,[x,y],a,c,1,.54));
  if(i===5&&fine)for(let [u,v] of ps){g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));g.strokeStyle=c;g.lineWidth=1.08;g.beginPath();g.ellipse(.52*r,0,.49*r,.19*r,0,0,T);g.stroke();g.restore()}
@@ -1770,14 +1798,29 @@ function glyph(g,i,x,y,r,c,on=false,big=false,rot=0){
   ring(g,...pose.gap,big?8:3.5,c,1,.92);
   if(big&&x!==115)label(g,'虚 席',x,y+r+22,15,red)
  }
- if(fine)star(g,ps[0][0],ps[0][1],size,c,true);
- g.save();g.fillStyle=c;
- for(let j=fine?1:0;j<ps.length;j++){
+ if(!key&&fine)star(g,ps[0][0],ps[0][1],size,c,true);
+ // 深观的空朱圈留给卷标。题眼改作朱实点，其余子星用墨，星位始终不换。
+ const readingKey=key&&on&&!big&&zoom>=4.1;
+ g.save();g.fillStyle=readingKey?ice:c;
+ if(parts){
+  g.fill(parts.dots);
+  g.save();g.globalAlpha*=.28;g.fill(parts.wash);g.restore();
+  if(key)for(const j of key)star(g,ps[j][0],ps[j][1],size*1.13,c,true)
+ }else for(let j=!key&&fine?1:0;j<ps.length;j++){
   const [u,v]=ps[j],a=Math.sin(u*1.29+v*.83);
+  if(key&&key.includes(j)){
+   if(readingKey){
+    ring(g,u,v,size*1.42,paper,1,1,true);
+    star(g,u,v,size*1.13,bright)
+   }else star(g,u,v,big?6.3:size*1.13,on?bright:c,true);
+   continue
+  }
   inkPoint(g,u,v,size*(1+a*.054),a,size>3)
  }
  g.restore();
- star(g,x,y,big?7.42:compact?5.36:i===29?3.63:on?4.8:4.23,on?bright:c,true);return ps
+ // 外圈题眼已经在原稿内。再钤中星会填掉「无」的留白，或把「景到」的交点误作子星。
+ if(!key)star(g,x,y,big?7.42:compact?5.36:i===29?3.63:on?4.8:4.23,on?bright:c,true);
+ return ps
 }
 const sectors=['北斗','缺席','分流','三表','七元','五蕴','纸门','三忘'];
 
@@ -1892,7 +1935,7 @@ const lastLaw='二十四条例刻完。三世各送来一份新历，唯独都�
 /* @end */
 /* @module nine.js */
 // 九重是空间层级。每个核心内的星位独立存放，不计入层数。
-// 外圈各策的名字、局面、星位、应合之物与回响。星位个数决定局部图形。
+// 旧案随原 F 编号保留。题名、题辞与星形另取自 principles，不改存档中的物证名。
 const strategies=[
  ['迟牍','女儿的家书到城楼时，日头已经沉了。把信交给那寸余光。','城楼 雁足 余光 家书 暮鼓','余光 家书','守卒在信末读见两个小字，平安。天黑下来。'],
  ['量昼','卖布的人少活了一天。用他的竹尺量一量门影。','门影 竹尺 布匹 灯芯','竹尺 门影','他把量出的三寸白昼缝在儿子的衣襟上。'],
@@ -1967,7 +2010,7 @@ const signs=[
 ];
 const seatByLaw=[[9,0],[32],[12,31],[21],[13],[19,20],[16],[14,17],[23,15],[7],[3],[1,2],[5,34],[18],[29,25],[4],[8],[26,27],[6],[10,28],[22,30],[33],[11],[24,35]];
 const mansionNames='角亢氐房心尾箕斗牛女虚危室壁奎娄胃昴毕觜参井鬼柳星张翼轸';
-const cycles=['遗一','三世','八异','十二时','十六仪','二十四例','二十八宿','三十六席','四十九策'];
+const cycles=['遗一','三世','八异','十二时','十六仪','二十四例','二十八宿','三十六席','四十九性'];
 const ord='一二三四五六七八九';
 const forms={},events={},citations={},rank={},angles={},orbit=[0,62,121,180,239,299,357,412,470];
 const routes=[],tiers=cycles.map(()=>[]);
@@ -2021,16 +2064,15 @@ for(const [j,[id,inputs,title,story]] of routes.entries()){
 }
 putStrategy(48,['S35','S9']);
 function putStrategy(i,ps){
- const [n,t,items,pick,echo]=strategies[i],size=items.split(' ').length;
- const shapes={4:[14],5:[5,11],6:[6,9],7:[0,4,12],8:[8,13]}[size];
- const shape=(i===4||i===48||Math.floor(i/4)%2===1)?24-size:shapes[Math.floor(i/8)%shapes.length];
- // 用策序打散星位，转动视野或重读时保留同一方位。
+ const [story,scene,items,pick,echo]=strategies[i],{title,quote}=principles[i];
+ // 保留旧案题序。一颗子星对应一件物证，图中的题眼和谜底互不绑定。
  const tokens=items.split(' ');
- if(i!==4)for(let j=size-1;j>0;j--){
+ if(i!==4)for(let j=tokens.length-1;j>0;j--){
   const k=((i+7)*(j+3)+j*j)% (j+1);
   [tokens[j],tokens[k]]=[tokens[k],tokens[j]]
  }
- place('F'+i,8,T*(i-1.25)/49,ps,n,t,[shape,tokens.join(' ')],[pick.split(' '),'合上两颗相应的子星，使这条策在人间生效。',echo],[...new Set(ps.flatMap(s=>citations[s]))])
+ const hint='「'+story+'」'+scene+'合上两颗相应的子星，使这条策在人间生效。';
+ place('F'+i,8,T*(i-1.25)/49,ps,title,quote,[100+i,tokens.join(' ')],[pick.split(' '),hint,echo],[...new Set(ps.flatMap(s=>citations[s]))])
 }
 
 /* @end */
@@ -2038,6 +2080,8 @@ function putStrategy(i,ps){
 const sizes=[18,17,22,14,18,17,13,15,20];
 let picks=[];
 const sizeOf=id=>sizes[rank[id]];
+// 有独立上下方向的图式始终正读。深观卷标、命中与导出使用同一转角。
+const glyphRotation=id=>id[0]==='A'||id[0]==='F'?0:angles[id];
 const focusPath=()=>goal&&parents(goal).includes(active)?goal:active;
 // 主图同一时刻只循一支。全程、落笔和验录仍查完整的前置图。
 // 逆行遇到合流先保留玩家所在支，再循尚未完成的前置，平手沿用卷内次序。
@@ -2148,13 +2192,16 @@ function mapDraw(g,suppressLabels=false,pad=1){
    if(cur)bloom(g,x,y,R+5,red,.92);
    g.save();g.translate(x,y);g.scale(R/29,R/29);
    if(!cur&&!lit&&!near&&!done(id))g.globalAlpha*=r===6||r===7?.95:1;
-   const ps=glyph(g,meaning(id)[0],0,0,29,col,lit,false,k==='A'?0:a);
-   if(cur&&zoom>=4.1)paintPages(g,id,x,y,R,k==='A'?0:a);
+   const rotation=glyphRotation(id),ps=glyph(g,meaning(id)[0],0,0,29,col,lit,false,rotation);
+   if(cur&&zoom>=4.1)paintPages(g,id,x,y,R,rotation);
    if(life.seen.includes('delay')&&id==='C0')line(g,ps[7],ps[0],red,1.7,.9);
    if(life.finished===4&&id==='S35')star(g,...circle(0,0,28,a+T*4/5),4,red,true);
-   if(cur&&detail)for(let [j,[u,v]] of ps.entries()){
-    const term=terms(id)[j];picks.push([term,x+u*R/29,y+v*R/29]);
-    if(draft[id]?.includes(term))ring(g,u,v,6,red,2)
+   if(cur&&detail){
+    const items=terms(id);
+    for(const [j,[u,v]] of ps.entries()){
+     const term=items[j];picks.push([term,x+u*R/29,y+v*R/29]);
+     if(draft[id]?.includes(term))ring(g,u,v,k==='F'?5.65:6,red,2)
+    }
    }
    g.restore();
    const titleWanted=compact ? cur||(r===1&&active==='O')||(lit&&k==='C')
@@ -2164,7 +2211,10 @@ function mapDraw(g,suppressLabels=false,pad=1){
     titles.push({id,x,y,text,f,lit,cur,near,r,a,R,priority:cur?7:lit?6:near?5:r===2?4:k==='C'?3:2})
    }
   }
-  if(done(id)){ring(g,x,y,7,red,1.5);ring(g,x,y,2,red,1,1,true)}
+  if(done(id)){
+   if(k==='F')ring(g,x,y,R+3,red,1.5);
+   else{ring(g,x,y,7,red,1.5);ring(g,x,y,2,red,1,1,true)}
+  }
   if(faded)g.restore();hit.push([id,x,y,R+6])
  }
  // 每行文字都让开实体星群。低倍率优先显示选中路径。
@@ -2235,6 +2285,7 @@ function traceRoute(opening=false){
  const a=routeInk=tip.animate(frames,{duration:opening?845:Math.max(220,last*54),delay:opening?55:0,fill:'both'});
  a.onfinish=()=>{if(a===routeInk)clearRoute()}
 }
+
 /* @end */
 /* @module rings.js */
 // 九重图。所阅、所向与亲历分存。浏览任意一例不会替玩家落笔。
@@ -2514,7 +2565,8 @@ function choose(id,center=false){
  if(goal&&!parents(goal).includes(id))goal='';
  if(!goal&&rank[id]>0&&!done(id))goal=id;
  if(!restoring){settleOpening();softChart()}
- selectStar(id,center);saveRings();if(restoring)paint();else slide(old,true)
+ selectStar(id,center);saveRings();
+ if(restoring)paint();else{slide(old,true);if(typeof starSpray==='function')starSpray(id)}
 }
 let restoring=false;
 function open(id){
@@ -2560,6 +2612,7 @@ function routeRows(id){
  return d
 }
 const shapeNames=['斗形','缺席','分流','三表','七元','五瓣','纸门','三忘','双契','合绳','九宫','五角','七弦','八方','方圆','岁轮','叠门','三垣','重三','双阙','两仪','合券','双岸','缺圆','滴漏','苍角','折翼','回钩','更鼓','回更','照影','阙历'];
+principles.forEach((p,i)=>shapeNames[100+i]=p.title);
 function roots(id){return Array.from(new Set(parents(id).filter(n=>n[0]==='A')))}
 function refs(id){return citations[id]}
 function trail(id=focusPath()){
@@ -2599,7 +2652,7 @@ function badge(id){
  const [k,i]=parse(id);
  if(k==='O')return '樊桥 · 遗一';
  if(k==='W')return halls[i][2];
- if(k==='F')return '第 '+String(i+1).padStart(2,'0')+' 策　·　'+terms(id).length+' 星';
+ if(k==='F')return String(i+1).padStart(2,'0')+' / 49　·　'+terms(id).length+' 星';
  if(k==='S')return halls[Math.floor(i/12)][0]+' · 第 '+(i+1)+' 席';
  if(k==='C')return previous(id).map(name).join(' × ');
  if(k==='H')return '所证 · '+name(previous(id)[0]);
@@ -2638,15 +2691,58 @@ function neighbors(box,id){
  }
  box.append(d)
 }
+// 外圈星位随性向变化。题字分列在图形两侧，沿纵向散开，不把字直接压在星上。
+// 一列至多四字签。同行多星时，内星的牵丝从外侧绕行。题签和原星都可点。
+function marginLabels(pts){
+ const order=pts.map(([x,y],i)=>({x,y,i})).sort((a,b)=>a.x-b.x||a.y-b.y);
+ const n=Math.ceil(pts.length/2),anchors=[];
+ for(let side of [-1,1]){
+  const rows=(side<0?order.slice(0,n):order.slice(n)).sort((a,b)=>a.y-b.y||(a.y<109?1:-1)*side*(a.x-b.x));
+  const step=rows.length===4?49:rows.length===3?58:88;
+  rows.forEach((a,j)=>{
+   const v=109+(j-(rows.length-1)/2)*step;
+   anchors[a.i]=[205+side*147,v,side]
+  })
+ }
+ return anchors
+}
 function emblem(box,id,selected,toggle){
  const c=el('canvas','','emblem');c.width=1230;c.height=654;c.setAttribute('aria-hidden','true');box.append(c);
- const g=c.getContext('2d'),[shape]=meaning(id),names=terms(id);let targets=[];
+ const g=c.getContext('2d'),[shape]=meaning(id),names=terms(id);let targets=[],figurePts=[];
+ if(shape>=100){
+  const entry=principles[shape-100];
+  const play=btn('演图',()=>{
+   if(!anim||!c.isConnected)return;
+   const frame=c.getBoundingClientRect(),area=reading.getBoundingClientRect();
+   if(frame.top<area.top||frame.bottom>area.bottom)c.scrollIntoView?.({block:'nearest',behavior:'smooth'});
+   readFigure(c,figurePts,entry)
+  },'playFigure');
+  play.setAttribute('aria-label','演图 · '+entry.title);
+  play.title=entry.shape.motion.replace(/^\d+毫秒。/,'');box.append(play)
+ }
+ let cx=205,cy=109,r=69;
+ if(shape>=100){
+  const pts=diagram(shape).pts,x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);
+  r=84;cx-=r*(Math.max(...x)+Math.min(...x))/2;cy-=r*(Math.max(...y)+Math.min(...y))/2
+ }
  function render(){
   if(c.isConnected){inkFlow.keep('glyph',[c],135);inkFlow.enter('glyph',c,0,170,0,.4)}
   targets=[];g.setTransform(3,0,0,3,0,0);g.clearRect(0,0,410,218);
-  const pts=glyph(g,shape,205,109,69,gold,true,true);
+  const pts=glyph(g,shape,cx,cy,r,gold,true,true);
+  if(shape>=100){stopFigure();figurePts=pts}
+  const anchors=shape>=100?marginLabels(pts):null;
   for(let [j,[x,y]] of pts.entries()){
    let [u,v]=circle(x,y,27,Math.atan2(x-205,109-y)),t=names[j];
+   const lit=selected.includes(t);
+   if(anchors){
+    const [tx,ty,side]=anchors[j],mark=lit?red:ice,tx0=tx-side*(10*t.length+9);
+    const a=Math.atan2(ty-y,tx0-x);
+    line(g,[tx0,ty],[x+Math.cos(a)*11,y+Math.sin(a)*11],mark,lit?1.4:.84,lit?.84:.42);
+    if(lit){ring(g,x,y,8,red,1.6);bloom(g,x,y,12,red,.52)}
+    label(g,t,tx,ty,19,mark,'center',lit?600:400);
+    targets.push([t,x,y,17],[t,tx,ty,Math.max(21,t.length*10+4)]);
+    continue
+   }
    if(t.length>2&&Math.abs(x-205)>36)u+=Math.sign(x-205)*17;
    if(shape===0){u=[111,111,160,159,241,286,311][j];v=[72,155,165,57,43,69,121][j]}
    if(shape===2){u=[133,201,118,159,153,250,293][j];v=[35,56,100,136,192,190,139][j]}
@@ -2658,7 +2754,6 @@ function emblem(box,id,selected,toggle){
    if(shape===13&&j>=4){u+=Math.sign(x-205)*11;v+=Math.sign(y-109)*8}
    if(shape===29){[u,v]=[[222,55],[266,99],[241,156],[166,171],[138,88],[192,26],[286,48],[278,185]][j]}
    if(shape===30){u=205+Math.sign(x-205)*(j%4===0||j%4===3?88:62);v=109+Math.sign(y-109)*(j%4===0||j%4===3?76:22)}
-   const lit=selected.includes(t);
    if(lit){ring(g,x,y,9,red,1.9);bloom(g,x,y,21,red,.54)}
    label(g,t,u,v,17,lit?red:ice,'center',lit?700:400,3);
    targets.push([t,x,y,16],[t,u,v,Math.max(19,t.length*8)])
@@ -2679,14 +2774,14 @@ function task(box,id){
  },'act');act.dataset.action='resolve';
  function refresh(){
   drawGlyph();if(zoom>=2.55&&box.isConnected)paint();buttons.forEach((b,i)=>b.setAttribute('aria-pressed',picked.includes(terms(id)[i])));
-  msg.textContent='已选 '+picked.length+' / '+answer.length+(picked.length?'　'+picked.join(' · '):'　点星或选下方文字')
+  msg.textContent='已选 '+picked.length+' / '+answer.length+(picked.length?'　'+picked.join(' · '):'　点选星点或文字')
  }
  function toggle(t){
   let j=picked.indexOf(t);
   if(j>=0)picked.splice(j,1);else if(answer.length===1)picked.splice(0,picked.length,t);else picked.push(t);
   refresh()
  }
- box.append(p(cue));let drawGlyph=emblem(box,id,picked,toggle);
+ box.append(el('p',cue,'taskCue'));let drawGlyph=emblem(box,id,picked,toggle);
  for(let t of terms(id)){let b=btn(t,()=>toggle(t));buttons.push(b);keys.append(b)}
  bar.append(act,btn('清除',()=>{picked.splice(0);refresh()},'minor'),btn('取一提示',()=>{
   let wrong=picked.find(t=>!answer.includes(t)),miss=answer.find(t=>!picked.includes(t));
@@ -2694,43 +2789,149 @@ function task(box,id){
  },'minor'));
  box.append(keys,msg,bar);refresh()
 }
+// 当前性向的释读不改变行仪答案。翻页只换题跋下半部，故可一边选星一边查证。
+const openedLeaves=new Map();
+function samePage(id){return id[0]==='F'?principles[parse(id)[1]]:null}
+function classicLink(entry){
+ const a=el('a',entry.source,'cite');
+ a.href=entry.url;a.target='_blank';a.rel='noopener noreferrer';a.title='打开原典 · 需要联网';
+ return a
+}
+function readingLeaves(box,id,d){
+ const strip=el('div','','leafStrip'),pages=el('div','','leafPages'),all=[];
+ strip.setAttribute('role','group');strip.setAttribute('aria-label','题跋折页');
+ function leaf(key,title){
+  const page=el('section','','leafPane'),switcher=btn(title,()=>turnLeaf(key));
+  page.dataset.pane=key;page.id='page-'+key;page.setAttribute('aria-label',title);
+  switcher.dataset.leaf=key;switcher.setAttribute('aria-controls',page.id);
+  all.push({page,switcher,key});strip.append(switcher);pages.append(page);
+  return page
+ }
+ function turnLeaf(key,first=false){
+  if(!first)stopFigure();
+  const current=openedLeaves.get(id);
+  if(!first&&current===key)key='';
+  if(!first&&current)inkFlow.keep('fold',[reading],130);
+  box.dataset.open=key;
+  openedLeaves.set(id,key);
+  for(const pair of all){
+   const show=pair.key===key;
+   pair.switcher.setAttribute('aria-expanded',show?'true':'false');
+   pair.page.hidden=!show
+  }
+  if(first)return;
+  if(key)inkFlow.enter('fold-in',pages,4,210,0,.1);
+  // 折页在视口内时不挪动。否则对齐图首或签首，避免半截按钮留在页眉下。
+  if(key&&strip.getBoundingClientRect){
+   const edge=reading.getBoundingClientRect(),tab=strip.getBoundingClientRect();
+   const end=pages.getBoundingClientRect().bottom;
+   if(end>edge.bottom-8){
+    const figure=box.querySelector('.fine').getBoundingClientRect();
+    const anchor=figure.height&&figure.top<tab.top&&end-figure.top<edge.height-16?figure:tab;
+    reading.scrollTop+=Math.max(0,anchor.top-edge.top-5)
+   }
+  }
+ }
+ if(d){
+  const gloss=leaf('gloss','图义'),trial=leaf('trial','试法'),story=leaf('story','人间 · '+d.caseName);
+  gloss.append(p(d.shape.read),el('div',d.boundary,'contrast'),head('经文与演绎'),p(d.gloss));
+  const samples=el('div','','examples');
+  d.illustrations.forEach((t,j)=>{
+   const row=el('p');row.append(el('span',['天地','人间','器物'][j]),el('span',t));samples.append(row)
+  });
+  gloss.append(samples);
+  trial.append(p(d.experiment));
+  d.effects.forEach((effect,i)=>{
+   const row=el('div','','trialRow'),parts=effect.split('→');
+   row.append(el('span',ord[i],'trialNo'),el('div',parts[0]),el('div',parts[1]||'','resultLine'));
+   trial.append(row)
+  });
+  trial.append(head('代价'),p(d.cost),head('换一处再试'),p(d.inference));
+  // 未解时可先读案由。解题时题面已在星图上方，折页不再复述。
+  if(!ready(id))story.append(p(strategies[parse(id)[1]][1]));
+  story.append(head('另案一试'),p(d.compare[2]),head('与「'+d.compare[0]+'」之别'),p(d.compare[1]));
+  const peer=principles.find(t=>t.title===d.compare[0]);
+  if(peer)story.append(link(peer.id,'turnTo'))
+ }
+ const kin=leaf('kin','关联');
+ if(d){
+  const list=el('div','','accord');
+  for(const [kind,other,scene] of d.links){
+   const peer=principles.find(t=>t.title===other);
+   if(!peer)continue;
+   const row=el('div','','accordRow');
+   row.append(el('span',kind),link(peer.id,'turnTo'),p(scene));list.append(row)
+  }
+  kin.append(list);
+  if(d.seats.length){
+   kin.append(head('神席'));
+   const entries=el('div','','sub');
+   for(const [title,part] of d.seats){
+    const seat=lives.findIndex(item=>item.title===title);
+    if(seat>=0)entries.append(btn(title+' · '+part,()=>deity(seat)))
+   }
+   kin.append(entries)
+  }
+  kin.append(head('星路'))
+ }
+ kin.append(routeRows(id));neighbors(kin,id);
+ if(!d){
+  // 内圈直接列出星路，保留从樊桥逐重选星的短路。
+  box.append(kin);kin.hidden=false
+ }else{
+  box.append(strip,pages);
+  turnLeaf(openedLeaves.has(id)?openedLeaves.get(id):'gloss',true)
+ }
+}
 function fine(box,id){
  const choices=id[0]==='C'?[id,...roots(id).reverse()]:[id];
- const section=el('div','','fine'),bar=el('div','','spread'),menu=el('div'),body=el('div');
- bar.append(el('span','星群细读','rubric'),menu);section.append(bar,body);box.append(section);
+ const section=el('div','','fine'),menu=el('div','','fineMenu'),body=el('div');
+ if(choices.length>1)section.append(menu);
+ section.append(body);box.append(section);
  function show(n){
+  stopFigure();
   if(body.isConnected)inkFlow.enter('fine',body,4,180,0,.35);
   toggleOnMap=null;body.replaceChildren();menu.replaceChildren();
-  for(let k of choices)menu.append(btn(name(k)+(k===n?' / '+(k[0]==='A'?sectors[indexOf(k)]:shapeNames[meaning(k)[0]]):''),()=>show(k),'switch'+(n===k?' chosen':'')));
+  if(choices.length>1)for(let k of choices){
+   const b=btn(name(k),()=>show(k),'switch'+(n===k?' chosen':''));
+   b.setAttribute('aria-pressed',n===k?'true':'false');menu.append(b)
+  }
   const [answer]=words(n),outer=n===id;
   if(outer&&ready(n)&&n!=='O')task(body,n);
   else{
-   let picked=done(n)?answer.slice():[],caption=el('div','','sub');
-   let redo=emblem(body,n,picked,t=>{
+   let picked=done(n)?answer.slice():[],caption=el('div','','starCaption');
+   const inspectTerm=t=>{
     if(n==='O'){choose('W'+terms(n).indexOf(t),true);return}
-    picked.splice(0,picked.length,t);redo();caption.textContent=name(n)+'　·　'+t+'　';
+    picked.splice(0,picked.length,t);redo();caption.textContent=name(n)+'　·　'+t;
     if(!outer)caption.append(btn('转至此星 ›',()=>choose(n,true),'minor'))
-   });
-   body.append(caption)
+   };
+   const redo=emblem(body,n,picked,inspectTerm);
+   const alt=el('div','','starText');
+   for(const t of terms(n))alt.append(btn(t,()=>inspectTerm(t)));
+   caption.setAttribute('aria-live','polite');
+   body.append(alt,caption)
   }
   if(n[0]==='A')origin(body,indexOf(n));
-  if(n==='O')body.append(p('樊桥居中，三世分出。外面第九重的四十九座星群，各有一件等人落笔的事。'));
-  else if(!ready(n)&&!done(n)){
-   const missing=previous(n).filter(k=>!done(k)).map(name);
-   const alt=Object.values(resolutions).some(out=>out[2]===n);
-   const hint='此处可先认星。'+(missing.length?'待「'+missing.join('」「')+'」入记':'待前事入记')+(alt?'，或由五案取得实证':'')+'，再来落笔。';
-   body.append(note(hint))
-  }
-  neighbors(body,n)
+  if(n==='O')body.append(p('执筹者居中，三世在外。选一颗子星，便能翻开那一世的历。'));
+  if(!outer)neighbors(body,n)
  }
- show(ready(id)||done(id)?id:choices[1]||id)
+ show(id)
 }
 function read(){
- let id=active,k=id[0],box=el('div','','sheet'),cap=el('div','','spread'),title=el('div','','spread name'),offer=el('div','','offer');
- cap.append(btn(layer(id)+'　⌄',()=>directory(rank[id]),'rubric'),el('small',done(id)?'◆ 已入行记':goal&&id!==goal?'所向 · '+name(goal):''));
- title.append(el('h2',name(id)),el('span',badge(id),'lineage'));
- box.append(steps(id),cap,title,el('p',meta[id][1],'verse'));
- annotate(box,id);
+ stopFigure();
+ const id=active,d=samePage(id),box=el('div','','sheet'),cap=el('div','','spread pageCap');
+ const offer=el('div','','offer onward'),tools=el('div','','mapTools'),extras=el('div');
+ const available=ready(id)&&id!=='O',start=!done('O')&&!record.length&&!proofs.includes(id);
+ box.dataset.kind=id[0];
+ if(d&&!available)box.dataset.preview='1';
+ const state=done(id)?'已入行记':goal&&id!==goal?'所向 · '+name(goal):badge(id);
+ cap.append(btn(layer(id)+'　⌄',()=>directory(rank[id]),'rubric'),el('span',state,'lineage'));
+ const title=el('div','','name');title.append(el('h2',name(id)));
+ const verse=el('p',meta[id][1],'verse');
+ if(d){
+  const source=el('div','','quoteBlock');source.append(verse,classicLink(d));title.append(source)
+ }
+ box.append(cap,title,d?el('p',d.definition,'ruleBrief'):verse);
  if(done(id))box.append(el('div',words(id)[2],'echo'));
  if(isLaw(id)&&tiers[5].every(done))box.append(el('p',lastLaw,'echo'));
  if(tiers[8].every(done))box.append(el('p',finalVerse,'echo'));
@@ -2740,48 +2941,73 @@ function read(){
   if(!goal&&id!=='O'&&!done(id))goal=id;
   choose((id!=='O'&&nextFor(id))||(goal&&nextFor(goal))||'W0',true)
  }
- if(!done('O')&&!record.length&&!proofs.includes(id))proceed('从樊桥启程',begin);
+ if(start)proceed('从樊桥启程',begin);
  else if(!ready(id)){
   const dest=goal&&children(id).find(n=>parents(goal).includes(n)&&ready(n))||goal&&nextFor(goal)||nextFor(id)||children(id).find(ready);
   if(dest)proceed((goal&&!inkPath().includes(dest)?'转支 · ':'循线 · ')+name(dest),()=>{if(!goal&&!done(id))goal=id;choose(dest,true)});
   else if(children(id).length)proceed('看下一重',()=>directory(rank[id]+1));
-  else proceed('再择一策',()=>directory(8))
+  else proceed('另择一性',()=>directory(8))
  }
  const route=btn('全程',()=>trail(),'minor'),near=btn('近观',()=>focusCluster(id),'minor');
- route.title='按九重列出这条星路的全部前置';near.title='放大这条星路及其邻近星群';offer.append(route,near);
+ route.title='按九重列出这条星路的全部前置';near.title='放大这条星路及其邻近星群';
+ tools.append(route,near);
+ // 深观与镜头工具相邻。卷宗入口留在页脚，实证可直达的按钮仍在主行动之前。
+ annotate(extras,id);
+ const aux=el('div','','sash');
+ for(const item of Array.from(extras.children)){
+  if(item.className==='sash'){
+   for(const b of Array.from(item.children)){
+    if(b.className==='deepRead'){b.setAttribute('aria-label','深观查卷');tools.append(b)}
+    else aux.append(b)
+   }
+  }else offer.prepend(item)
+ }
+ offer.append(tools);
  if(!canSave)box.append(note('当前浏览器未能保存行记。离开本页会丢失进度。'));
- if(ready(id)&&id!=='O'){fine(box,id);box.append(offer,routeRows(id))}
- else{box.append(offer,routeRows(id));fine(box,id)}
+ if(id!=='O'&&!ready(id)&&!done(id)){
+  const missing=previous(id).filter(k=>!done(k)).map(name);
+  const alt=Object.values(resolutions).some(out=>out[2]===id);
+  const hint=d&&missing.length?'循朱线请「'+missing.join('」「')+'」作证'+(alt?'，或试五案':'')+'。':
+    missing.length?'先记下「'+missing.join('」「')+'」'+(alt?'，也可由五案取证':'')+'。':'先循朱线，补齐来处。';
+  box.append(el('p',hint,'beforeStep'))
+ }
+ box.append(offer);
+ fine(box,id);
+ if(!d&&id[0]!=='A'&&id!=='O'&&!available)box.append(el('div',shapeNames[meaning(id)[0]]||'','figureNote'));
+ readingLeaves(box,id,d);
+ box.append(aux,steps(id));
+ inkFlow.clear('fold');inkFlow.stop('fold-in');
  if(!restoring&&reading.firstElementChild)inkFlow.keep('page',[reading],165);
  reading.replaceChildren(box);
  if(!restoring)inkFlow.enter('reading',box,6,240,anim?48:0,.08);
  $('rdesk').textContent=life.pending?'行仪 · 候更':life.finished>=0?'五案 · 终卷':'五案 · 行仪';
- $('rlog').textContent='行记'+(record.length?' · '+tiers[8].filter(done).length:'');
+ const count=tiers[8].filter(done).length;
+ $('rlog').textContent='行记'+(count?' · '+count:'');
  $('sky').setAttribute('aria-label','当前所阅 · '+name(id)+'。方向键选星，Home 回桥心，加减键缩放。')
 }
 function help(){
  modal('樊桥 · 九重星图');
  panel.append(p('三世各有一本历。你站在樊桥中心，手里握着一支未落纸的笔。向外走，每穿过一重，就多一人、一事或一件遗物来为你作证。'),
  head('从一双筷子开始'),p('点五案行仪。先摆一副长短箸，再去翻县志，改一改时令。换证人或换一世，同一桌饭可能会有另一位客人。实证可直接写入星图。'),
- head('一人居中，四十九策在外'),
- p('桥心算第一重。第二重入三世，第三重见异，第四重辨时，第五重行仪。到了第六重，才知道两场不同的仪可以合成一条例。再请宿星照见遗痕，走到神席前，最后将新例付诸人间。'),
- p('四十九策是第九重的四十九座独立星群。每座都有自己的子星。点「近观」看一条例如何连成几座星群，点「全程」反查每一重。朱线只引一条路，合流所需的其他见证仍以墨线相连。点另一支可改循那条路。'),
+ head('一人执筹，四十九性在外'),
+ p('桥心算第一重。第二重入三世，第三重见异，第四重辨时，第五重行仪。到了第六重，才知道两场不同的仪可以合成一条例。再请宿星照见遗痕，走到神席前，最后由人间个案验明所选的性向。'),
+ p('第九重每一性自成一座星群。看「图义」读星形与原典，开「试法」找出可改变的条件，读「人间」看这条性向如何在旧案里显现。点「近观」看一条例如何连成几座星群，点「全程」反查每一重。朱线只引一条路，合流所需的其他见证仍以墨线相连。点另一支可改循那条路。'),
  note('收跋可铺开整幅星图，再按藏名可隐去题名。存图将按当前星路导出完整画卷。静观可关闭动效。'),
  note('点重次数字翻目录。单击选星，双击近观，滚轮与双指缩放，拖动移图。方向键移星，Home 回樊桥，Esc 复位。按 / 搜全文。放大至 410% 可点星群里的朱圈翻阅卷宗。点选右侧细图的子星，或放大至 255% 后直接点选当前星群的小星。'),
- note('九重和四十九策的排布均属游戏创作。行记保存在此浏览器，旧卷与九重各自记载。'),
- btn('看「隔门」的来路',()=>choose('F4',true),'primary'),btn('查典源',sources,'link'))
+ note('外圈题名、箴言取自古籍。释义、星图排布与人间个案皆为本作演绎。行记保存在此浏览器，旧卷与九重各自记载。'),
+ btn('看「应」的来路 · 人间隔门',()=>choose('F4',true),'primary'),btn('查典源',sources,'link'))
 }
 function directory(tab=rank[active]){
  modal('九重星簿 · 第'+ord[tab]+'重　'+cycles[tab]);
  const m=el('div','','chips');
  cycles.forEach((s,i)=>m.append(btn(s,()=>directory(i),tab===i?'on':'')));
- panel.append(m,note('已记 '+tiers[tab].filter(done).length+' / '+tiers[tab].length+' 处　·　'+(tab===8?'每一策都是一座独立星群。':'从星名进入，点「全程」追溯来处。')));
+ panel.append(m,note('已记 '+tiers[tab].filter(done).length+' / '+tiers[tab].length+' 处　·　'+(tab===8?'每一性都可由不同的人间事例来验证。':'从星名进入，点「全程」追溯来处。')));
  for(const id of tiers[tab]){
   const tag=(rank[id]===8?String(parse(id)[1]+1).padStart(2,'0')+'　':'')+name(id);
   panel.append(result(tag,(previous(id).map(name).join(' × ')||'桥心')+'　·　'+meta[id][1],()=>choose(id,true),status(id)+' · '+terms(id).length+'星'))
  }
 }
-const finalVerse='四十九策写毕，朱牍、沉津、未济都送来了最后一页。三处落款的地方恰好叠在一起，透出了樊桥上你的影子。';
+const finalVerse='四十九性皆有实证。四十九策写毕，朱牍、沉津、未济都送来了最后一页。三处落款的地方恰好叠在一起，透出了樊桥上你的影子。';
 function diary(){
  modal('樊桥行记 · '+tiers[5].filter(done).length+' 例　'+tiers[8].filter(done).length+' 策');
  if(tiers[8].every(done))panel.append(p(finalVerse));
@@ -2795,8 +3021,8 @@ function diary(){
 function sources(){
  modal('九重 · 典源与演义');
  const yi=el('a','《周易集解》卷十四 · 系辞上');yi.href='https://zh.wikisource.org/zh-hans/周易集解_(李鼎祚)/卷十四';yi.target='_blank';yi.rel='noopener noreferrer';
- panel.append(yi,p('「大衍之数五十，其用四十有九。」樊桥取其数，执笔者居中，四十九策分居最外。以九为极，设九重。中间七重都是本作叙事所设。'));
- panel.append(note('下列典籍各取一意。星位、仪式、代价和人物皆为樊桥故事重排。第七重以二十八宿为名，见证的事物由本作虚构。书名可联网读原文。'));
+ panel.append(yi,p('「大衍之数五十，其用四十有九。」樊桥取其数，执笔者居中，四十九性分居最外。以九为极，设九重。中间七重都是本作叙事所设。'));
+ panel.append(note('外圈的题名和箴言取自古籍，点题名旁的书名可查原文。释义、星图排布与人间个案皆为本作演绎。第七重以二十八宿为名，见证的事物由本作虚构。书名可联网读原文。'));
  branches.forEach((b,i)=>{panel.append(hr(),btn(b[1]+'　·　'+b[0]+'　›',()=>choose('A'+i,true),'link'));origin(panel,i)})
 }
 const disc=$('disc');
@@ -2946,22 +3172,24 @@ $('expand').onclick=()=>{interrupt();inkFlow.scene();expanded=!expanded;$('atlas
 $('rhelp').onclick=help;$('rbook').onclick=()=>directory();$('rlog').onclick=diary;
 $('rsearch').onclick=search;$('rcourt').onclick=()=>court();$('rarchive').onclick=()=>archive();$('rsource').onclick=sources;
 $('rold').onclick=()=>{current=null;homeView=null;openNode(null,true);history.replaceState(null,'','#way')};
+
 /* @end */
 /* @module opening.js */
 // 扉页只渲染一次成稿。以笔锋的实际轨迹作蒙版，墨丝和飞白在各帧间保持不动。
-let openingFrame=0,finishTitle=null,writing=[];
+let openingFrame=0,finishTitle=null,writing=[],penPaths=[];
 function penMask(canvas){
  const mask=el('canvas'),source=el('canvas'),g=canvas.getContext('2d'),mg=mask.getContext('2d');
  source.width=mask.width=canvas.width;source.height=mask.height=canvas.height;
  source.getContext('2d').drawImage(canvas,0,0);
- const span=writing.reduce((k,[path])=>k+path.length+9,0);
+ const paths=writing;
+ const span=paths.reduce((k,[path])=>k+path.length+9,0);
  let i=0,j=0,count=0;
  const restore=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(source,0,0)};
  finishTitle=()=>{restore();writing=[];finishTitle=null};
  return progress=>{
   const amount=span*progress;
-  while(i<writing.length&&count<amount){
-   const [path,matrix]=writing[i];
+  while(i<paths.length&&count<amount){
+   const [path,matrix]=paths[i];
    mg.setTransform(matrix);
    while(j<path.length&&count<amount){
     const [x,y,w]=path[j++];
@@ -2973,37 +3201,527 @@ function penMask(canvas){
  }
 }
 function discardWriting(){writing=[]}
+
+// 盘面只绘一次。湿边沿九重半径走，锋、飞白和溅点另落在透明小画布上。
+const openingLength=3100,beatLength=294;
+let bloomLayer=null,fleckLayer=null,fleckFrame=0,returnToOpening=false;
+const unitInk=x=>Math.min(1,Math.max(0,x));
+function inkSurface(id,diameter,units){
+ const layer=el('canvas');
+ layer.id=id;layer.setAttribute('aria-hidden','true');
+ layer.style.cssText='position:absolute;left:0;top:0;pointer-events:none;width:'+diameter+'px;height:'+diameter+'px';
+ const px=Math.ceil(Math.min(1180,diameter*Math.min(1.65,devicePixelRatio||1)));
+ layer.width=layer.height=px;
+ const g=layer.getContext('2d');
+ g.scale(px/units,px/units);$('disc').append(layer);
+ return {layer,g}
+}
+function stopFlecks(){
+ if(fleckFrame)cancelAnimationFrame(fleckFrame);
+ fleckFrame=0;fleckLayer?.remove();fleckLayer=null
+}
 function settleOpening(){
- if(!openingFrame)return;
+ stopFlecks();
+ if(!bloomLayer)return;
  if(openingFrame)cancelAnimationFrame(openingFrame);
- openingFrame=0;
- finishTitle?.();
+ openingFrame=0;finishTitle?.();
+ bloomLayer.remove();bloomLayer=null;
  const disc=$('disc');
  disc.classList.remove('ink-rising');disc.style.removeProperty('--wet-edge');
+ disc.style.removeProperty('-webkit-mask');disc.style.removeProperty('mask');
+ sky.style.removeProperty('-webkit-mask');sky.style.removeProperty('mask');
+ sky.style.removeProperty('opacity');
  for(const key of ['opening','titleSeal','codex','land','top','bottom'])inkFlow.stop(key)
 }
-function unroll(){
- const disc=$('disc');
- inkFlow.enter('codex',$('codex'),0,500,155,.05);
- inkFlow.enter('opening',disc,0,620,0,.04);
- inkFlow.enter('titleSeal',$('inscription').querySelector('div'),0,455,565,0);
- for(const side of ['top','bottom'])inkFlow.enter(side,document.querySelector('.rim.'+side),0,430,105,.09);
- if(!anim||!writing.length){writing=[];return}
- const draw=penMask($('frontispiece'));
- // 一道宽的湿边和一圈轻墨。静态缩放层和点击坐标都不参与遮罩运算。
- disc.style.setProperty('--wet-edge','7%');disc.classList.add('ink-rising');
- draw(0);
- let zero;
- function step(now){
-  if(zero===undefined)zero=Math.max(now,performance.now());
-  const t=Math.min(1,Math.max(0,now-zero)/1190);
-  if(t>=1){settleOpening();return}
-  const diameter=(8+172*t+100*t**4).toFixed(2)+'%';
-  disc.style.setProperty('--wet-edge',diameter);
-  draw(t);openingFrame=requestAnimationFrame(step)
+
+// 一簇中粗锋先行，细毫拖后。全程使用同一批种子，不逐帧抽换落点。
+function inkSeeds(n,r){
+ const seeds=[];
+ for(let j=0;j<n;j++){
+  const angle=(j+r()*.88)*T/n;
+  seeds.push({x:Math.sin(angle),y:-Math.cos(angle),pace:.46+r()*.54,
+   size:j%5===0?3.8+r()*1.7:1.15+r()*1.7,bend:r()-.5,tint:r()>.42})
  }
- openingFrame=requestAnimationFrame(step);
- traceRoute(true)
+ return seeds
+}
+function scatterInk(g,seeds,x,y,t,reach,weight){
+ const u=1-(1-t)**3;
+ for(const p of seeds){
+  const d=reach*(.34+u*.66)*p.pace,q=reach*p.bend*u*u*.32;
+  const a=x+d*p.x-q*p.y,b=y+d*p.y+q*p.x;
+  const w=weight*p.size*(1-t*.69),len=Math.min(d*.38,w*(.75+2.1*(1-t)));
+  g.globalAlpha=(1-t*t)*(.53+p.pace*.46);g.fillStyle=p.tint?bright:ice;
+  g.beginPath();g.moveTo(a+p.x*len,b+p.y*len);
+  g.quadraticCurveTo(a-p.y*w*1.35,b+p.x*w*1.35,a-p.x*len,b-p.y*len);
+  g.quadraticCurveTo(a+p.y*w,b-p.x*w,a+p.x*len,b+p.y*len);g.fill()
+ }
+ g.globalAlpha=1
+}
+// 局部选星只铺一小片纸，镜头在动时跟随当前帧，绝不改动命中和存档。
+function starSpray(id){
+ stopFlecks();
+ if(!anim||!shown||dialog.open||!sky.nodeType||typeof requestAnimationFrame!=='function')return;
+ const width=Math.min(220,Math.max(130,discWidth*.28));
+ const {layer,g}=inkSurface('inkFlecks',width,200);
+ fleckLayer=layer;
+ const flecks=inkSeeds(32,rand(221+rank[id])),[x,y]=node[id];
+ let start;
+ function draw(now){
+  if(layer!==fleckLayer)return;
+  if(start===undefined)start=Math.max(now,performance.now());
+  const t=unitInk((now-start)/435);
+  if(t===1||!anim||!shown||dialog.open){stopFlecks();return}
+  const view=flight||{zoom,pan},k=discWidth/1060;
+  const u=(530+view.pan[0]+(x-530)*view.zoom)*k-width*.5;
+  const v=(530+view.pan[1]+(y-530)*view.zoom)*k-width*.5;
+  layer.style.transform='translate('+u+'px,'+v+'px)';
+  g.clearRect(0,0,200,200);bloom(g,100,100,18+40*t,bright,.8*(1-t));
+  scatterInk(g,flecks,100,100,t,88,1.03);
+  fleckFrame=requestAnimationFrame(draw)
+ }
+ fleckFrame=requestAnimationFrame(draw)
+}
+
+// 对着本次镜头取样。即使重载在深观位置，开卷也不会改写已存的倍率和偏移。
+function brushPlan(){
+ const r=rand(2069),small=discWidth<540;
+ const weight=small?1.45:1,root=inkSeeds(34,r),shell=[],seeds=[];
+ const project=([x,y])=>[530+pan[0]+(x-530)*zoom,530+pan[1]+(y-530)*zoom];
+ const path=inkPath().map(id=>project(node[id]));
+ const count=small?33:45;
+ for(let i=0;i<count;i++){
+  const a=(i+r()*.6)*T/count;
+  shell.push({a,width:r()*.14+.045,tip:3+r()*8,step:(r()-.5)*36,drop:inkSeeds(6,r),
+   x:Math.sin(a),y:-Math.cos(a),length:24+52*r(),hot:i%5===0,side:r()>.5?1:-1})
+ }
+ for(const id of ids){
+  if(id==='O')continue;
+  const [x,y]=project(node[id]),radius=Math.hypot(x-530,y-530);
+  if(radius<24||x<-28||x>1088||y<-28||y>1088)continue;
+  seeds.push({x,y,radius,delay:r()*11,dx:(x-530)/radius,dy:(y-530)/radius,
+   w:weight*(2.5+2*r()),hot:r()>.67,tail:16+25*r()})
+ }
+ return {weight,root,shell,seeds,path}
+}
+// 笔锋压出不等宽的断弧，几道干毫从弧外抽出，内侧留给刚显现的星群。
+function brushFront(g,plan,radius,t,fade){
+ const {weight,shell,root,seeds,path}=plan;
+ if(t<550)scatterInk(g,root,530,530,t/550,112,weight*1.14);
+ // 收锋时缩短外飞的距离，笔迹在盘沿以内散尽，避免被画布剪出四条直边。
+ const rim=radius<440?radius:440+60*(1-Math.exp((440-radius)/70));
+ const depth=unitInk((rim-18)/135),room=unitInk((506-rim)/115);
+ g.save();g.translate(530,530);
+ for(let i=0;i<shell.length;i++){
+  const p=shell[i],z=rim+p.step*depth,spin=.22*Math.sin(p.a*5+z*.017);
+  const a=p.a-PI/2+spin*.29,da=p.width*p.side;
+  const thick=p.tip*weight*(.38+depth*.58),pressure=unitInk((rim-13)/86);
+  // 粗锋与枯毫各自收尖。短弧只作本重的波头，始终露出内层的持久笔迹。
+  g.fillStyle=p.hot?bright:ice;
+  for(let h=0;h<3;h++){
+   const d=z+thick*h*.54,b=a+da*(.95+.22*h),m=(a+b)*.5;
+   const w=thick*(h===0?1.38:h===1?.4:.17);
+   g.globalAlpha=fade*pressure*(p.hot?.76:.49)*(1-.09*h);
+   g.beginPath();g.moveTo(d*Math.cos(a),d*Math.sin(a));
+   g.quadraticCurveTo((d+w)*Math.cos(m),(d+w)*Math.sin(m),d*Math.cos(b),d*Math.sin(b));
+   g.quadraticCurveTo((d-w*.56)*Math.cos(m),(d-w*.56)*Math.sin(m),d*Math.cos(a),d*Math.sin(a));g.fill()
+  }
+  const reach=p.length*depth*room;
+  const dx=p.x,dy=p.y,bx=dx*z,by=dy*z;
+  const ex=bx+reach*(dx-.32*p.side*dy),ey=by+reach*(dy+.32*p.side*dx);
+  if(i%3!==1&&reach>2){
+   const w=thick*.33;
+   g.globalAlpha=fade*pressure*(p.hot?.92:.72);
+   g.beginPath();g.moveTo(bx-dy*w,by+dx*w);
+   g.quadraticCurveTo(bx+dx*reach*.7,by+dy*reach*.7,ex,ey);
+   g.lineTo(bx+dy*w,by-dx*w);g.fill()
+  }
+  for(let j=0;j<p.drop.length;j++){
+   const d=p.drop[j],flight=unitInk((z+d.pace*104)%112/112);
+   const side=d.bend*78*depth,dist=reach*d.pace+flight*36*room;
+   const x=bx+dist*dx-side*dy,y=by+dist*dy+side*dx;
+   const w=d.size*weight*(1-.5*flight)*depth;
+   g.fillStyle=d.tint?bright:ice;g.globalAlpha=fade*Math.sin(PI*flight)*pressure;
+   g.beginPath();g.ellipse(x,y,w*1.65,w*.77,a+d.bend,0,T);g.fill()
+  }
+ }
+ g.restore();
+ for(const s of seeds){
+  const dt=(radius-s.radius-s.delay)/68;
+  if(dt<0||dt>1)continue;
+  const {x,y,dx,dy}=s,d=dt*s.tail;
+  const w=s.w*(1-dt),color=s.hot?bright:ice;
+  ring(g,x,y,7+dt*15,color,weight*2.5,.85*(1-dt)*fade);
+  ring(g,x+dx*d,y+dy*d,w,color,1,.95*(1-dt)*fade,true)
+ }
+ // 朱线只有既有的一支。锋尖与本重星群同步，不另造捷径或改变依赖。
+ const pos=(t-90)/beatLength;
+ if(pos>=0&&pos<path.length-1&&zoom===1){
+  const i=Math.floor(pos),a=path[i],b=path[i+1],u=pos-i;
+  const x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;
+  ring(g,x,y,7*weight,bright,1,.98,true);ring(g,x,y,3*weight,paper,1,.92,true)
+ }
+}
+
+function unroll(replay=false){
+ if(!shown||dialog.open||!sky.nodeType)return;
+ settleOpening();clearRoute();
+ if(flight){stopFlight();paint()}
+ if(writing.length)penPaths=writing;
+ if(!anim||typeof requestAnimationFrame!=='function'){discardWriting();return}
+ if(document.hidden){returnToOpening=true;return}
+ if(!replay){
+  inkFlow.enter('codex',$('codex'),0,490,115,.14);
+  inkFlow.enter('opening',$('disc'),0,350,0,.67);
+  inkFlow.enter('titleSeal',$('inscription').querySelector('div'),0,455,565,0);
+  for(const side of ['top','bottom'])inkFlow.enter(side,document.querySelector('.rim.'+side),0,390,95,.16)
+ }
+ const disc=$('disc'),rect=disc.getBoundingClientRect(),base=sky.getBoundingClientRect();
+ if(!rect.width||!base.width)return;
+ const {layer,g}=inkSurface('inkBloom',discWidth,1060),plan=brushPlan();
+ bloomLayer=layer;returnToOpening=false;
+ // 只对原画作遮罩，锋外飞墨不随盘面裁掉。兼容预取大画布与带偏移的旧镜头。
+ const ratio=sky.clientWidth/base.width,px=rect.width*ratio/1060;
+ const x=(rect.left-base.left+rect.width*.5)*ratio,y=(rect.top-base.top+rect.height*.5)*ratio;
+ const mask='radial-gradient(circle closest-side,black 89%,transparent 100%) '+
+  'calc('+x+'px - var(--wet-edge)) calc('+y+'px - var(--wet-edge)) / '+
+  'calc(2 * var(--wet-edge)) calc(2 * var(--wet-edge)) no-repeat';
+ // 用渐变自身的尺寸限定着墨范围，内圈不必栅格化整张预取画布。
+ disc.classList.add('ink-rising');
+ for(const prop of ['-webkit-mask','mask']){
+  disc.style.setProperty(prop,'none');sky.style.setProperty(prop,mask)
+ }
+ const masked=sky.style.getPropertyValue('-webkit-mask')||sky.style.getPropertyValue('mask');
+ writing=penPaths;
+ const title=writing.length?penMask($('frontispiece')):null;
+ let start,stage=0,elapsed=0;
+ function paintFrame(t){
+  const travel=Math.max(0,(t-90)/beatLength),part=travel%1;
+  const step=Math.floor(travel),next=Math.min(9,step+1);
+  const last=orbit.length-1;
+  const radius=step>=last?orbit[last]+(travel-last)*(zoom>1?186:75):
+   Math.max(0,orbit[step]+(orbit[step+1]-orbit[step])*(part-.055*Math.sin(T*part)));
+  const edge=radius+24;
+  disc.style.setProperty('--wet-edge',((edge+14+edge*.055)*px).toFixed(2)+'px');
+  if(!masked)sky.style.opacity=String(.08+.92*unitInk(edge/516));
+  if(stage!==next){stage=next;layer.dataset.tier=String(stage)}
+  const clear=Math.min(530,edge+154);
+  g.clearRect(530-clear,530-clear,clear*2,clear*2);
+  brushFront(g,plan,edge,t,unitInk((openingLength-t)/510));
+  if(title&&finishTitle){if(t<1480)title(t/1480);else finishTitle()}
+ }
+ function advance(now){
+  if(layer!==bloomLayer)return;
+  if(!shown||!anim||dialog.open){settleOpening();return}
+  if(start===undefined)start=Math.max(now,performance.now());
+  // 首屏排版或低帧率导致回调迟到时，最多跨半重，后续帧再追上实时时钟。
+  elapsed=Math.min(elapsed+beatLength/2,Math.max(0,now-start));
+  if(elapsed>=openingLength){settleOpening();return}
+  paintFrame(elapsed);openingFrame=requestAnimationFrame(advance)
+ }
+ paintFrame(0);
+ openingFrame=requestAnimationFrame(advance)
+}
+const replayButton=$('rreplay');
+if(replayButton)replayButton.onclick=()=>{
+ if(!anim||!shown||dialog.open)return;
+ interrupt();inkFlow.stop('layout');$('atlas').classList.remove('sliding');
+ unroll(true)
+};
+function holdOpening(){
+ if(!bloomLayer&&!fleckLayer)return;
+ returnToOpening=!!bloomLayer;
+ settleOpening()
+}
+function resumeOpening(){
+ if(!returnToOpening||document.hidden)return;
+ returnToOpening=false;
+ if(shown&&anim&&!dialog.open)unroll(true)
+}
+document.addEventListener?.('visibilitychange',()=>document.hidden?holdOpening():resumeOpening());
+window.addEventListener('pagehide',holdOpening);
+window.addEventListener('pageshow',resumeOpening);
+
+/* @end */
+/* @module reading-ink.js */
+// 题跋的演图是一张浮在原图上的透明纸。底下的字签、命中、行仪答案始终不动。
+let readingInk=null;
+function stopFigure(){
+ if(!readingInk)return;
+ const {layer,frame,c}=readingInk;
+ readingInk=null;
+ cancelAnimationFrame(frame);
+ c.removeEventListener('pointerdown',stopFigure);
+ document.removeEventListener('visibilitychange',stopFigure);
+ window.removeEventListener('resize',stopFigure);
+ layer.remove()
+}
+function readFigure(c,pts,d){
+ stopFigure();
+ if(!anim||!c?.isConnected||!c.offsetWidth||!d?.shape||document.hidden||
+    typeof requestAnimationFrame!=='function'||pts.length!==d.shape.points.length)return;
+ const layer=el('canvas'),g=layer.getContext('2d');
+ layer.id='readingInk';layer.setAttribute('aria-hidden','true');
+ layer.width=c.width;layer.height=c.height;
+ layer.style.cssText='position:absolute;pointer-events:none;z-index:1;left:'+c.offsetLeft+
+  'px;top:'+c.offsetTop+'px;width:'+c.offsetWidth+'px;height:'+c.offsetHeight+'px';
+ c.parentNode.append(layer);
+ c.addEventListener('pointerdown',stopFigure);
+ document.addEventListener('visibilitychange',stopFigure);
+ window.addEventListener('resize',stopFigure);
+ const state=readingInk={c,layer,frame:0};
+ const {key,edges,motion}=d.shape,span=parseInt(motion,10)||680;
+ const scale=1.5,hold=95,settle=155;
+ const P=pts,R=bright,K=ice,pi=Math.PI,clamp01=x=>Math.max(0,Math.min(1,x));
+ const mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+ const at=(i,dx,dy)=>[P[i][0]+dx,P[i][1]+dy];
+ const distance=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+ const point=i=>typeof i==='number'?P[i]:i;
+ const center=mix([Math.min(...P.map(p=>p[0])),Math.min(...P.map(p=>p[1]))],
+                  [Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1]))],.5);
+ let t=0,start;
+ const phase=(a,b)=>clamp01((t-a)/(b-a));
+ const ease=(a,b)=>{const k=phase(a,b);return k*k*(3-2*k)};
+ function brush(a,b,color=R,alpha=1,w=3.3){
+  if(alpha<=0)return;
+  g.globalAlpha=alpha;g.fillStyle=color;inkStroke(g,point(a),point(b),w)
+ }
+ function dot(p,color=R,alpha=1,r=5.8){
+  if(alpha<=0||r<=0)return;
+  const [x,y]=point(p);
+  g.globalAlpha=alpha;g.fillStyle=color;
+  g.beginPath();g.ellipse(x,y,r*1.05,r*.97,-.25,0,2*pi);g.fill()
+ }
+ // 一点落下后只晕开一次。动点的心留纸白，和固定朱星分开。
+ function fall(p,when,color=R,alpha=1){
+  if(t<when)return;
+  const u=phase(when,when+165),[x,y]=point(p);
+  dot(p,color,alpha,5.7+1.8*Math.sin(pi*u));
+  if(u===1)return;
+  g.globalAlpha=alpha*(1-u)*.85;g.strokeStyle=color;g.lineWidth=1.7;
+  g.beginPath();g.ellipse(x,y,8+u*10,8+u*9,-.3,-.28,5.48);g.stroke()
+ }
+ function tip(p,color=R,alpha=1){
+  dot(p,color,alpha,6.9);dot(p,paper,alpha,2.1)
+ }
+ // 路径中每一折占一拍。断路须另起一笔，绝不在不相连的星间补线。
+ function draw(path,from,to,color=R,alpha=1,w=3.3){
+  if(t<from||alpha<=0)return;
+  const n=path.length-1,advance=n*phase(from,to);
+  for(let j=0;j<n;j++){
+   const p=point(path[j]),q=point(path[j+1]),u=clamp01(advance-j);
+   dot(p,color,alpha,4.5);
+   const end=mix(p,q,u);
+   if(u>0)brush(p,end,color,alpha,w);
+   if(u<1){tip(end,color,alpha);return}
+  }
+  dot(path[n],color,alpha,4.8)
+ }
+ function bar(a,b,color=K,alpha=.86){
+  brush(a,b,color,alpha,2.7);dot(a,color,alpha,4.7);dot(b,color,alpha,4.7)
+ }
+ function scene(){
+  // 沿原来点线退墨，不盖题签与牵丝，也不在卷面上另铺色块。
+  for(const [a,b] of edges)brush(a,b,paper,.81,5);
+  for(let j=0;j<P.length;j++)dot(j,paper,.86,7);
+  switch(d.id){
+   case 'F0': // 禀日
+    fall(0,0);draw([0,2],80,375,R,1-ease(425,620));
+    draw([2,1],375,525,K);draw([2,3,4],375,610,K);fall(2,375);break;
+   case 'F1': // 蔀
+    fall(0,0);dot(3,K,1-.92*ease(135,320));draw([2,1],25,302,K,1,5.5);break;
+   case 'F2': // 瞬息
+    draw([0,1,2],0,710);draw([3,4,5],0,710);fall(2,710);fall(5,710);break;
+   case 'F3': // 阳否
+    draw([0,1,2,3,4],0,700,K);
+    draw([2,5],350,470,R,1-ease(470,560));
+    if(t>=560)tip(at(6,0,-28*(1-ease(560,750))));
+    fall(6,750);break;
+   case 'F4': { // 应
+    const k=phase(70,460),swing=Math.sin(2*pi*k)*11*(1-.38*k);
+    for(const i of [0,4]){
+     const a=at(i,swing,0),b=at(i+3,swing,0);
+     bar(a,i+1);bar(i+1,i+2);bar(i+2,b);fall(i+1,0);
+     dot(a,R,.8*Math.sin(pi*k));dot(b,R,.8*Math.sin(pi*k))
+    }
+    break
+   }
+   case 'F5': // 止
+    bar(3,4);draw([0,1,2,3],0,245);brush(2,3,K,.7*ease(245,420),5);fall(3,245);break;
+   case 'F6': { // 盈
+    const k=phase(0,340),a=mix(P[1],P[0],k),b=mix(P[1],P[2],k);
+    brush(a,b,R,.65,2);draw([1,0],0,340,K);draw([1,2],0,340,K);
+    fall(2,340);if(t>=340)tip(mix(P[2],P[3],phase(340,605)**2));fall(3,605);break
+   }
+   case 'F7': // 蛰
+    draw([0,1,2],0,192,K);draw([3,4],230,505);draw([5,4],230,505);fall(4,505);break;
+   case 'F8': { // 解
+    const m=mix(P[1],P[3],.5),k=ease(60,505);
+    const a=mix(m,P[1],k),b=mix(m,P[3],k);
+    bar(0,a);bar(a,2);bar(b,4);tip(a);tip(b);break
+   }
+   case 'F9': // 恒
+    draw([0,1,2,3,4,5,6],0,780,K);fall(1,130);fall(5,650);break;
+   case 'F10': { // 权
+    draw([3,1],0,138,K);
+    const k=1-ease(138,540);
+    if(t>=138){bar(at(0,0,30*k),1);bar(1,at(2,0,-16*k));fall(1,138)}
+    break
+   }
+   case 'F11': // 代
+    bar(0,1);bar(1,2);bar(2,3);bar(3,4);bar(4,5);
+    draw([1,2,3,4],0,610,R,1-ease(610,680));fall(1,0,R,1-ease(120,330));fall(4,610);break;
+   case 'F12': // 归根
+    draw([0,1],0,345,K);fall(1,345);draw([2,3,4],125,700,K);fall(4,700);break;
+   case 'F13': // 伏流
+    bar(4,5);bar(5,6);draw([0,1],0,270);fall(1,270);
+    fall(2,510);draw([2,3],510,810);break;
+   case 'F14': // 分
+    draw([0,1],0,190);draw([1,2],190,470,R,.85,2);draw([1,3],190,470,R,.85,2);
+    fall(1,470);break;
+   case 'F15': // 萃
+    for(let j=1;j<=5;j++)draw([j,0],Math.max(0,545-distance(P[0],P[j])*5.9),545);
+    fall(0,545);break;
+   case 'F16': // 复
+    draw([0,1],0,110,K);fall(1,110);draw([1,2,3,4,1],110,760);fall(1,760);break;
+   case 'F17': { // 剥
+    const k=ease(0,300),u=ease(280,535);
+    const corner=at(6,0,(1-k)*(P[5][1]-P[6][1]));
+    bar(4,5);bar(5,corner);tip(corner);bar(at(2,-20*(1-u),0),at(3,-20*(1-u),0));
+    bar(0,1,K,ease(430,685));fall(5,280);break
+   }
+   case 'F18': // 积
+    draw([0,1,2,3],0,720,K);
+    for(let j=1;j<=3;j++)fall(j,j*240,R,j===3?1:1-phase(j*240,j*240+180));break;
+   case 'F19': // 蔽
+    draw([0,1],0,168,R,1-.77*ease(165,330),5);
+    for(let j=2;j<6;j++)draw([1,j],225+(j-2)*92,375+(j-2)*92,K);
+    fall(0,0);break;
+   case 'F20': // 反
+    draw([0,1,2],0,263,K);fall(0,0);draw([2,3,4],330,620);fall(3,475);break;
+   case 'F21': // 所以然
+    draw([0,1,6],0,245,R,1-ease(290,376));fall(6,245,R,1-ease(290,376));
+    draw([2,3,4,5,6],380,760);fall(6,760);break;
+   case 'F22': { // 符节
+    const dx=23*(1-ease(0,310));
+    bar(at(0,-dx,0),at(1,-dx,0));bar(at(2,dx,0),at(3,dx,0));
+    draw([1,2],310,500);fall(1,310);fall(2,500);break
+   }
+   case 'F23': // 辨
+    for(let j of [0,3]){
+     draw([j,j+1],0,280,K);draw([j+1,j+2],280,530);fall(j+2,530)
+    }
+    break;
+   case 'F24': { // 名
+    for(let j=0;j<3;j++)fall(j,55*j,K);
+    const z=-19*(1-ease(165,437));
+    bar(at(3,0,z),at(4,0,z),K,ease(135,235));fall(4,437);break
+   }
+   case 'F25': // 指爪
+    for(const j of [1,2,3,5,6])draw([4,j],0,170,K);
+    fall(4,0);tip(mix(P[4],P[0],ease(174,550)),K);break;
+   case 'F26': { // 影
+    const x=Math.sin(pi*phase(0,540))*15;
+    const a=at(0,x,0),b=at(2,x*1.6,0);
+    bar(a,1);bar(b,3);brush(a,b,K,.58,2);brush(1,3,K,.58,2);
+    fall(1,0);fall(3,0);break
+   }
+   case 'F27': // 火传
+    for(let j=0;j<3;j++)draw([2*j,2*j+1],240*j,240*j+210,R,1-ease(240*j+210,240*j+241));
+    fall(5,690);break;
+   case 'F28': // 渐
+    for(let j=0;j<4;j++)draw([j,j+1],j*180,j*180+155);
+    fall(4,695);break;
+   case 'F29': { // 度
+    draw([2,1,0],0,293,K);draw([2,3,4],0,293,K);
+    const dx=-23*(1-ease(300,565));
+    bar(at(5,dx,0),at(6,dx,0),R,ease(275,335));fall(5,565);fall(6,565);break
+   }
+   case 'F30': // 因彼
+    draw([1,0],0,218,K);draw([3,2],215,425,K);fall(0,425);fall(2,425);break;
+   case 'F31': // 景到
+    bar(0,1);bar(1,2);
+    for(let j=0;j<3;j++)draw([j,j+3],80*j,455+80*j);
+    draw([3,4,5],455,615,K);fall(3,455);break;
+   case 'F32': // 非相
+    for(const [a,b] of edges)bar(a,b,K,1-.64*ease(330,620));
+    brush(3,mix(P[0],P[3],ease(95,370)),K,1,3.3);fall(4,0);break;
+   case 'F33': // 异熟
+    draw([0,1,2,3],0,252,K);draw([6,3],452,584);fall(6,452);
+    draw([3,4,5,3],584,835);break;
+   case 'F34': { // 化
+    const k=ease(0,320);
+    dot(mix(P[1],P[0],k),K,1,13-8*k);tip(mix(P[0],P[1],k),R,k);
+    draw([1,2],320,621);draw([1,3],320,621);fall(1,320);break
+   }
+   case 'F35': // 染
+    for(const [a,b] of edges)if(a!==5)bar(a,b,K,.63);
+    draw([5,1],0,290,R,1-ease(435,680));draw([1,2],290,630);fall(1,290);fall(2,630);break;
+   case 'F36': { // 假
+    bar(0,1);bar(3,4);const m=at(2,0,-22*(1-ease(40,227)));
+    tip(m);draw([0,1,2,3,4],230,593);break
+   }
+   case 'F37': // 缀星
+    draw([0,1,2],0,140,K);draw([4,5,6],0,140,K);
+    draw([3,1],140,340);draw([3,4],340,550);fall(3,550);break;
+   case 'F38': { // 关
+    const a=Math.atan2(P[3][1]-P[1][1],P[3][0]-P[1][0])*ease(0,280);
+    const len=distance(P[1],P[3]);
+    bar(0,1);bar(1,at(1,len*Math.cos(a),len*Math.sin(a)),R);
+    draw([1,2],280,455,K);fall(1,0);break
+   }
+   case 'F39': { // 有间
+    for(const [a,b] of edges)bar(a,b);
+    const y=(P[1][1]+P[4][1])*.5;
+    draw([[P[0][0]-8,y],[P[2][0]+8,y]],30,415,R,1-ease(415,540),1.8);
+    fall(1,160);fall(4,160);break
+   }
+   case 'F40': // 始盛
+    draw([0,1,2],0,500,K);fall(1,250);draw([3,4],470,750,K);fall(4,750);break;
+   case 'F41': // 土宜
+    bar(0,2);bar(4,6);fall(1,0);fall(5,0);draw([1,3],218,660,K);break;
+   case 'F42': // 规矩
+    draw([0,1,2,0],0,300);draw([3,2,1,3],315,625);
+    fall(0,300);fall(3,625);break;
+   case 'F43': // 传响
+    for(let j=0;j<3;j++){
+     const a=[0,240,660][j];
+     draw([2*j,2*j+1],a,a+110,R,(1-.18*j)*(1-.76*ease(a+110,a+260)))
+    }
+    break;
+   case 'F44': { // 损
+    const u=1-ease(0,225),v=1-ease(210,480);
+    const a=at(1,u*20,0),b=at(3,v*20,0),q=at(4,12*(u+v),0);
+    bar(0,a);bar(2,b);bar(a,q);bar(b,q);tip(a);tip(b);break
+   }
+   case 'F45': // 无
+    dot(center,K,.15*(1-ease(525,694)),46);draw([0,1,2,3,4,5,6,0],0,525,K);fall(0,525);break;
+   case 'F46': // 闰月
+    draw([0,1],0,220,K);draw([1,2],485,747,K);
+    draw([1,3,2],220,747);fall(3,484);break;
+   case 'F47': // 继
+    bar(0,1);bar(1,2);bar(2,3);
+    tip(mix(P[4],P[5],ease(0,250)),K);
+    if(t>=410)tip(mix(P[5],P[4],ease(410,682)));
+    fall(4,682);break;
+   case 'F48': // 有馀
+    for(let j=0;j<3;j++)draw([0,2*j+1,2*j+2,0],j*214,j*214+209,K);
+    fall(7,682);break
+  }
+ }
+ function frame(now){
+  if(readingInk!==state)return;
+  if(start===undefined)start=now;
+  const elapsed=Math.max(0,now-start),rest=elapsed-span*scale-hold;
+  if(!anim||!c.isConnected||dialog.open||rest>=settle){stopFigure();return}
+  t=Math.min(span,elapsed/scale);
+  g.setTransform(layer.width/410,0,0,layer.height/218,0,0);
+  g.clearRect(0,0,410,218);
+  scene();
+  if(t===span)for(const i of key)dot(i,R,.9,5.2);
+  layer.style.opacity=String(Math.min(.32+elapsed/90,1-clamp01(rest/settle)));
+  state.frame=requestAnimationFrame(frame)
+ }
+ state.frame=requestAnimationFrame(frame)
 }
 
 /* @end */
@@ -3547,8 +4265,13 @@ function slipRead(d,tab=1){modal(d.title+'　·　'+d.a);panel.append(p(d.text),
 }
 function deity(i){
  const d=lives[i];modal('三十六席　／　'+d.title);
- panel.append(head(d.old+'　·　俗称'+d.folk+'　·　讳「'+d.ban+'」'),p(d.origin+'。职在'+d.power+'。'+d.limit+'。'),note([d.a,d.symbol,d.followers,'遗物 · '+d.relic].join('　')),head('旧事　／　'+eras[d.era]+'之争'),p(d.history.join('　／　')),p(wars[d.era][1]),p(counter[d.era]));
+ const [,primary,secondary,source,lost,way,take,account,dispute]=seatRecords[i];
+ const goToNature=(label,title)=>btn(label+' · '+title,()=>choose(principles.find(x=>x.title===title).id,true),'outline');
+ panel.append(head(d.old+'　·　俗称'+d.folk+'　·　讳「'+d.ban+'」'),p(source),
+  goToNature('主掌',primary),goToNature('兼掌',secondary),p('职在'+d.power+'。'+d.limit+'。'),note([d.a,d.symbol,d.followers,'遗物 · '+d.relic].join('　')),
+  head('得失　／　'+eras[d.era]+'之争'),p(lost),p(dispute),btn('对读旧史与旁证',()=>{modal(d.title+'　／　异辞');panel.append(head(eras[d.era]),p(wars[d.era][1]),p(counter[d.era]),head('席上传闻'),p(d.origin+'。'),p(d.history.join('　／　')),btn('回席传',()=>deity(i),'outline'))},'outline'));
  for(const [k,t] of [['ally','结盟'],['rival','相争'],['prior','承法']])panel.append(btn(t+' · '+name(d[k]),()=>deity(parse(d[k])[1]),'outline'));
+ panel.append(head('席中问数'),p('「'+account+'」'),head('行仪所隙'),p(way),note('异辞推演　·　'+take));
  const known=life.notes.some(x=>x.hand.witness===i+4&&x.key!=='denial')||done(d.id);
  panel.append(head('旁批'),p(known?d.secret+'。':'请此席见证一次未被拒绝的行仪，或在图上完成该席。'),note(i===35?'闰外有班，偿渡者可代。':'本席尚有人执守。可以借权，不能夺席。'),link(d.id,'outline'),btn('互见 · '+byId(d.ref).n,()=>archive(d.ref),'outline'));
  if(!life.pending&&life.finished<0)panel.append(btn('请作见证',()=>{life.hand.witness=i+4;storeLife();desk()},'primary'))
@@ -3640,6 +4363,7 @@ function stopFlight(land=false){
  if(land){zoom=last.zoom;pan=last.pan;finishView()}
 }
 function interrupt(finish=true){
+ stopFigure();
  if(wheelFrame){stopWheel();finishView()}
  if(pending)flushPan();
  stopFlight(true);clearRoute();if(finish)settleOpening();
@@ -3747,10 +4471,14 @@ function compare(id=active){
  }
 }
 function extraSearch(q,out){
+ for(const c of principles){
+  if(!q||[c.title,c.quote,...words(c.id).slice(1),meaning(c.id)[1]].join(' ').includes(q))continue;
+  if([c.caseName,c.source,c.definition,c.gloss,c.experiment,...c.illustrations].join(' ').includes(q))out.append(result(c.title+' · '+c.caseName,c.quote,()=>choose(c.id,true),'第九重 · 性向'))
+ }
  for(const d of schools)if([d.title,d.thesis,d.claim].join('').includes(q))out.append(result(d.title,d.thesis,()=>desk(5),'诸家'));
  for(const [k,s] of Object.entries(elements))if((k+s).includes(q))out.append(result(k,s,()=>desk(4),'性相'));
  for(const d of scraps)if((d.title+d.text).includes(q))out.append(result(d.title,d.text,()=>slipRead(d),'案牍'));
- lives.forEach((d,i)=>{if([d.title,d.old,d.folk,d.ban,d.origin,d.power,d.limit,d.symbol,d.followers,d.history,d.relic].join(' ').includes(q))out.append(result(d.title,d.origin,()=>deity(i),'席传'))});
+ lives.forEach((d,i)=>{if([d.title,d.old,d.folk,d.ban,d.origin,d.power,d.limit,d.symbol,d.followers,d.history,d.relic,...seatRecords[i]].join(' ').includes(q))out.append(result(d.title,d.origin,()=>deity(i),'席传'))});
  counter.forEach((s,i)=>{if((s+wars[i].join('')).includes(q))out.append(result(eras[i],s,()=>{filters.era=i;lens()},'四纪'))})
 }
 $('rdesk').onclick=()=>desk();$('rlens').onclick=lens;$('rcompare').onclick=()=>compare();
@@ -3773,7 +4501,9 @@ function paintPages(g,id,x,y,r,rot){
   }
   if(best<.24)break;
   avoid.push(p);const [u,v]=p.map(x=>x*29);
-  line(g,[u*.28,v*.28],[u,v],gold,.7,.9,[2,2]);ring(g,u,v,3.6,paper,1,1,true);ring(g,u,v,3,red,.9);ring(g,u,v,1,red,.7,1,true);
+  // 外圈连线只依原稿。卷标独立留朱圈，避免替「无」添辐、替「应」接弦。
+  if(id[0]!=='F')line(g,[u*.28,v*.28],[u,v],gold,.7,.9,[2,2]);
+  ring(g,u,v,3.6,paper,1,1,true);ring(g,u,v,3,red,.9);ring(g,u,v,1,red,.7,1,true);
   folioDots.push({...a,x:x+u*r/29,y:y+v*r/29})
  }
 }
@@ -3784,16 +4514,17 @@ function pageAt(x,y){return folioDots.find(d=>Math.hypot(530+(d.x-530)*zoom+pan[
 /* @module publish.js */
 // 可移植导出。把画法、卷目、可行事实与推测关系分表，坐标基准为边长 1060。
 function exportWorld(){
- const geometry=shapeNames.map((title,i)=>({id:'shape'+i,title,...diagram(i)}));
+ const geometry=shapeNames.slice(0,100).map((title,i)=>({id:'shape'+i,title,...diagram(i)}));
+ principles.forEach((item,i)=>{geometry[100+i]={id:'shape'+(100+i),title:item.title,...diagram(100+i)}});
  const nodes=ids.map(id=>{
   const info=detailOf[id],shape=meaning(id)[0],term=terms(id),[answer,hint,outcome]=words(id);
   const wanted=info.facts.map(d=>d.id);
-  return {id,name:name(id),layer:rank[id]+1,position:node[id],rotation:id[0]==='A'?0:angles[id],radius:sizeOf(id),geometry:'shape'+shape,
+  return {id,name:name(id),layer:rank[id]+1,position:node[id],rotation:glyphRotation(id),radius:sizeOf(id),geometry:'shape'+shape,
    worlds:info.worlds,eras:info.eras,aspects:info.a,observed:meta[id][1],hint,outcome,answer,
    requires:previous(id),unlocks:children(id),references:refs(id),leaves:wanted,alternative:Object.keys(resolutions).filter(k=>resolutions[k][2]===id),
-   children:term.map((name,i)=>({id:id+'.'+i,name,point:i,depth:1+new Set(geometry[shape].pts.map(p=>Math.round(Math.hypot(...p)*3)).filter(t=>t<Math.round(Math.hypot(...geometry[shape].pts[i])*3))).size}))}
+   children:term.map((name,i)=>({id:id+'.'+i,name,point:i,depth:Math.min(3,1+new Set(geometry[shape].pts.map(p=>Math.round(Math.hypot(...p)*3)).filter(t=>t<Math.round(Math.hypot(...geometry[shape].pts[i])*3))).size)}))}
  });
- return {schema:'dayan.2',size:1060,layers:cycles,worlds,schools,elements,calendar:termsOfYear,witnesses:furnishings,targets:victims,prices:pledges,eras:wars.map((r,i)=>({title:r[0],account:r[1],ref:r[2],counter:counter[i],relic:r[3]})),powers:lives,cases:leaves.map((c,i)=>({...c,actionName:omens[i]})),treasures,resolutions,departures,geometry,nodes,relations:wefts,origins:branches.map(b=>({title:b[2],url:'https://zh.wikisource.org/wiki/'+b[3],interpretation:b[4]})),books:book.nodes,manuscriptIndex:book.manuscripts.map(d=>[d.id,d.p,d.n]),paired:book.concordance}
+ return {schema:'dayan.2',size:1060,layers:cycles,worlds,schools,elements,calendar:termsOfYear,witnesses:furnishings,targets:victims,prices:pledges,eras:wars.map((r,i)=>({title:r[0],account:r[1],ref:r[2],counter:counter[i],relic:r[3]})),powers:lives.map((d,i)=>({...d,charter:seatRecords[i]})),principles,cases:leaves.map((c,i)=>({...c,actionName:omens[i]})),treasures,resolutions,departures,geometry:geometry.filter(Boolean),nodes,relations:wefts,origins:branches.map(b=>({title:b[2],url:'https://zh.wikisource.org/wiki/'+b[3],interpretation:b[4]})),books:book.nodes,manuscriptIndex:book.manuscripts.map(d=>[d.id,d.p,d.n]),paired:book.concordance}
 }
 
 /* @end */
@@ -3824,7 +4555,12 @@ function scrollZoom(change){inkFlow.keep('chart',[map],165);change();inkFlow.ent
 $('plus').onclick=()=>scrollZoom(()=>adjust(1.22));$('minus').onclick=()=>scrollZoom(()=>adjust(1/1.22));
 $('reset').onclick=()=>scrollZoom(()=>{homeView=null;resetTrace();zoom=1;pan=[0,0];transform()});
 function motion(flag){
- if(inkFlow.ready){inkFlow.cancel();rings.interrupt();$('atlas').classList.remove('sliding')}
+ if(inkFlow.ready||$('inkBloom')?.nodeType||$('inkFlecks')?.nodeType){inkFlow.cancel();rings.interrupt();$('atlas').classList.remove('sliding')}
+ const replay=$('rreplay');
+ if(replay){
+  replay.disabled=!flag;
+  replay.title=flag?'从桥心重演九重开卷':'静观中，请先切换到运笔'
+ }
  anim=flag;document.body.classList.toggle('noanim',!anim);$('motion').textContent=flag?'动效开':'动效关';$('motion').setAttribute('aria-pressed',flag)}
 const stillSystem=matchMedia('(prefers-reduced-motion: reduce)');
 motion(!stillSystem.matches);
@@ -3950,16 +4686,42 @@ window.addEventListener('keydown',e=>{
  let rank=list.map(n=>{let dx=pos[n.id][0]-x,dy=pos[n.id][1]-y,t=a*dx+b*dy;return [n.id,t>2?t+Math.abs(a*dy-b*dx)*2:Infinity]}).sort((a,b)=>a[1]-b[1]);
  if(isFinite(rank[0][1]))svg.querySelector('[data-key="'+rank[0][0]+'"]').focus()
 });
-function fromURL(){let [mode,id]=location.hash.slice(1).split('/');if(mode==='cases'){rings.open();rings.desk(0);return}if(!mode||mode==='rings'){rings.open(id);return}openNode(mode==='way'?id:null,true);if(mode==='scroll')court();if(mode==='tree')archive(indexBook.has(id)?id:null);if(mode==='altar')rituals()}
+let atlasStarted=false;
+function fromURL(){
+ const [mode,id]=location.hash.slice(1).split('/');
+ if(mode==='cases'){rings.open();rings.desk(0);return}
+ if(!mode||mode==='rings'){
+  rings.open(id);
+  if(atlasStarted)rings.unroll(true);
+  return
+ }
+ openNode(mode==='way'?id:null,true);
+ if(mode==='scroll')court();
+ if(mode==='tree')archive(indexBook.has(id)?id:null);
+ if(mode==='altar')rituals()
+}
 assignScrolls();restore();landscape();fromURL();
 inkFlow.start();
+// Web Animations 仅用于叠淡。它不可用时，画布仍能单独开卷。
+if(!inkFlow.ready&&rings.shown&&!dialog.open)rings.unroll();
+atlasStarted=true;
 document.documentElement?.classList.remove('preparing','night-base');
 document.addEventListener?.('click',e=>{
  const b=e.target.closest?.('button');
  if(b&&!b.disabled)inkFlow.run('press',b,[{opacity:.62},{opacity:1}],anim?185:100)
 },{capture:true,passive:true});
 window.addEventListener('hashchange',fromURL);
-let resizeToken;window.addEventListener('resize',()=>{clearTimeout(resizeToken);resizeToken=setTimeout(()=>{rings.interrupt();landscape();if(rings.shown)rings.resize();else{pan=[0,0];zoom=1;draw()}},85)});
+let resizeToken;
+window.addEventListener('resize',()=>{
+ clearTimeout(resizeToken);
+ resizeToken=setTimeout(()=>{
+  // 首屏地址栏收放、内嵌预览改尺寸时，重算盘面后接着开卷。
+  const opening=!!$('inkBloom')?.nodeType;
+  rings.interrupt();landscape();
+  if(rings.shown){rings.resize();if(opening)rings.unroll(true)}
+  else{pan=[0,0];zoom=1;draw()}
+ },85)
+});
 
 /* @end */
 </script></body></html>
