@@ -519,6 +519,166 @@ body.noanim #inkShade.open{transition-delay:0s!important}
 #reading .playFigure:hover:before,#reading .playFigure:hover:after{background:currentColor}
 .noanim #reading .playFigure{display:none}
 
+/* @end *//* @module weave.css */
+/* 共用纸色。题跋先读一句和一个动作，物证待行仪或翻到图义时才落在纸上。 */
+#reading .sheet{display:flex;flex-direction:column;gap:0;min-width:0}
+#reading .sheet>.name{margin:clamp(18px,3.2vh,35px) 0 20px}
+#reading .sheet .quoteBlock .verse{font-size:clamp(21px,1.64vw,28px);letter-spacing:.07em}
+#reading .sheet .ruleBrief{font-size:clamp(17px,1.24vw,21px);line-height:1.86;letter-spacing:.035em}
+#reading .sheet .onward{margin:clamp(16px,3.3vh,36px) 0 11px;gap:10px}
+#reading .sheet .mapTools{gap:clamp(9px,1vw,15px);min-width:fit-content;justify-content:flex-start;flex:none;margin:0;max-width:none}
+#reading .deepRead:after{content:''}
+#reading .sheet:not([data-preview])>.mapTools{order:4;justify-content:center;margin-top:10px}
+#reading .sheet .nextStars{line-height:1.65;display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;margin:11px 0}
+#reading .nextStars button{padding:6px 0;letter-spacing:.08em;font-size:16px;color:var(--ink)}
+#reading .nextStars button:hover{color:var(--red)}
+#reading .nextStars button::after{content:" ›";font-size:14px;color:var(--red)}
+#reading .sheet[data-preview]>.fine{order:2}
+#reading .sheet[data-preview]:not([data-open=gloss])>.fine{display:none}
+#reading .sheet>.leafStrip{order:1;margin-top:12px;position:relative}
+#reading .sheet>.leafPages{order:3}
+#reading .sheet>.leafStrip:has(:only-child){justify-content:flex-start}
+#reading .leafStrip button:only-child:after{content:"　⌄";position:static}
+#reading .leafStrip button[aria-expanded=true]:only-child:after{content:"　⌃";background:none}
+#reading .sheet>.leafStrip button{padding-inline:0}
+#reading .sash{margin-top:13px}
+#reading .sheet .keyrow{row-gap:1px}
+#reading .sheet .fine .clue{font-size:14px}
+#reading .sheet .fine .taskCue{margin-top:10px}
+#reading .sheet .fine .taskCue+.emblem{max-width:min(340px,37vh)}
+#reading .seeFigure{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:13px;text-align:left;border-block:1px solid var(--rule);width:100%;padding:14px 3px;margin:clamp(18px,4vh,42px) 0 9px;min-height:88px;background:transparent}
+#reading .seeFigure::before{content:'';position:absolute;left:0;width:100%;top:0;bottom:0;background:linear-gradient(90deg,transparent,var(--rule),transparent);opacity:0;transition:opacity .22s}
+#reading .seeFigure:hover::before{opacity:.35}
+#reading .swatch{width:clamp(53px,5.1vw,76px);height:auto;flex-shrink:0}
+#reading .figureCard{display:flex;flex-direction:column;align-items:start;gap:3px;flex:1}
+#reading .figureCard strong{font:400 clamp(22px,1.8vw,29px)/1.4 var(--kai);letter-spacing:.13em;color:var(--ink)}
+#reading .figureCard small{font-size:13px;letter-spacing:.11em;color:var(--dim)}
+#reading .openFigure{font-size:15px;color:var(--red);letter-spacing:.07em;white-space:nowrap}
+#reading .sheet[data-kind=O] .nextStars{order:0}
+#reading .sheet[data-kind=S] .name h2{font-size:clamp(30px,3vw,46px)}
+#reading .echo{font-family:var(--kai)}
+#rnav button{font-size:14px;color:var(--dim)}
+#inscription{z-index:1}
+#atlas #firmament,#atlas #codex{transition:opacity .23s ease}
+#atlas.weaving #firmament,#atlas.weaving #codex{opacity:0;pointer-events:none}
+#loom[hidden]{display:none}
+#loom{position:absolute;inset:0;display:grid;grid-template-columns:inherit;z-index:4;font-family:var(--song);--kai:"Kaiti SC","STKaiti","KaiTi","KaiTi_GB2312",var(--font);--song:"Songti SC","STSong","Noto Serif SC","SimSun",serif}
+#loom .silk{display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;padding:clamp(24px,4.7vh,58px) 3vw 3.4vh}
+#loom .silkHead,#loom .loomEnd,#loomSwitch{display:flex;align-items:center;justify-content:space-between}
+#loom .silkHead{flex:none;font-size:15px;letter-spacing:.22em}
+#loom .silkHead button,#loom .loomEnd button{padding:7px 0;color:var(--dim);font-size:15px}
+#loom .silkHead button:hover,#loom .loomEnd button:hover,#loom .loomEnd button[aria-pressed=true]{color:var(--red)}
+#loomSwitch{flex:none;gap:0;flex-wrap:nowrap;max-width:850px;width:100%;margin:0 auto}
+#loomSwitch button{position:relative;font-size:15px;padding:10px 0;white-space:nowrap}
+#loomSwitch button::before{display:block;content:'';width:6px;height:6px;background:var(--dim);transform:rotate(45deg);margin:0 auto 9px;opacity:.42}
+#loomSwitch button[aria-pressed=true]{color:var(--red)}
+#loomSwitch button[aria-pressed=true]::before{background:var(--red);opacity:1}
+#woven{flex:1;min-height:0;position:relative}
+.constellation{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:manipulation}
+.constellation .softPath{stroke:var(--ink);stroke-width:12;opacity:.07}
+.constellation .hardPath{stroke:var(--ink);stroke-width:2.4}
+.constellation .filled{stroke:var(--red);stroke-width:2.6}
+.constellation .grain{fill:var(--dim);color:var(--dim)}
+.constellation .guide{stroke:var(--dim);stroke-width:1.4;opacity:.65}
+.constellation .oldSeat{stroke:var(--dim);stroke-width:1.25;fill:none}
+.constellation .sidePath{stroke:var(--dim);stroke-width:1.75;stroke-dasharray:7 7;opacity:0;transition:opacity .25s}
+.crossed .sidePath{opacity:.85}
+.constellation .joint{cursor:pointer;outline:none;color:var(--ink)}
+.constellation .joint .heart{fill:currentColor}
+.constellation .joint .edgeDot{stroke:currentColor;stroke-width:1.3;fill:var(--paper)}
+.constellation .joint .outside{fill:none;stroke:currentColor;stroke-width:1;opacity:.65}
+.constellation .joint.known .edgeDot{stroke-width:3}
+.constellation .joint:hover,.constellation .joint:focus-visible,.constellation .joint.special{color:var(--red)}
+.constellation .joint:focus-visible .touch{stroke:var(--red);stroke-dasharray:3 3}
+.constellation text{fill:currentColor;font:23px var(--kai);letter-spacing:.09em;stroke:var(--paper);stroke-width:5;paint-order:stroke;stroke-linejoin:round;transition:opacity .25s;opacity:var(--titleOpacity,1)}
+.constellation text.figureSeal{font-size:16px}
+.blind .constellation text{opacity:0}
+#loom .leaves{display:flex;flex-direction:column;min-width:0;min-height:0;margin:5vh 0 3.6vh;padding:0 3.8vw 0 3.1vw;border-left:1px solid var(--rule);overflow:auto;scrollbar-width:thin}
+#loom .loomMain{margin:auto 0;padding:15px 0 24px}
+#loomCap,#loom .loomStatus{font-size:14px;letter-spacing:.12em;color:var(--dim);line-height:1.75}
+#loomName{margin:17px 0 18px;font:400 clamp(39px,4.6vw,76px)/1.24 var(--kai);letter-spacing:.14em}
+#loom p{font:17px/1.9 var(--song);text-align:left;letter-spacing:.045em;margin:0}
+#loom p.loomVerse{font:22px/1.6 var(--kai)}
+#loom p.loomHint{margin:20px 0 25px}
+#loomChoices{display:flex;gap:14px}
+#loomChoices button{flex:1;font:20px/1.55 var(--kai);letter-spacing:.16em;border:1px solid var(--rule);padding:8px 12px}
+#loomChoices button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+#loomResult{padding:20px 0 0;min-height:190px}
+#loomResult .commitStar{font-size:17px;color:var(--red);padding:11px 0}
+#loom .loomStatus{font-size:13px;letter-spacing:.04em;margin-top:10px}
+#loom .loomEnd{border-top:1px solid var(--rule);padding:9px 0 0}
+@media(min-width:821px) and (max-height:775px){
+ #reading .sheet>.name{margin:12px 0}
+ #reading .sheet .onward{margin:13px 0 6px}
+ #reading .seeFigure{margin:18px 0 0;min-height:76px;padding:9px 0}
+}
+@media(max-width:820px) and (orientation:portrait),(max-width:620px){
+ #reading .sheet>.name{margin:6px 0 8px}
+ #reading .sheet .quoteBlock .verse{font-size:18px}
+ #reading .sheet .ruleBrief{font-size:15.5px;line-height:1.65}
+ #reading .sheet .onward{margin:10px 0 4px;gap:6px}
+ #reading .seeFigure{margin:10px 0 1px;min-height:60px;padding:5px 0;gap:10px}
+ #reading .swatch{width:46px}
+ #reading .figureCard{gap:0}
+ #reading .figureCard strong{font-size:20px;line-height:1.15}
+ #reading .figureCard small{font-size:12px}
+ #reading .openFigure{font-size:14px}
+ #reading .sheet>.leafStrip{margin-top:3px}
+ #reading .sheet .mapTools{gap:10px}
+ #reading .sheet .mapTools button{font-size:14px}
+ #reading .sheet .act{padding:7px 10px}
+ #reading .sheet .fine .taskCue+.emblem{max-width:min(265px,31vh)}
+ #loom{grid-template-columns:100%;grid-template-rows:min(55dvh,114vw) minmax(0,1fr)}
+ #loom .silk{padding:6px 4vw 0}
+ #loom .silkHead,#loom .silkHead button,#loom .loomEnd button{font-size:13px;padding:4px 0}
+ #loomSwitch{margin-top:2px}
+ #loomSwitch button{padding:6px 0;font-size:clamp(11px,3.33vw,15px);letter-spacing:.025em}
+ #loomSwitch button::before{margin-bottom:6px;width:5px;height:5px}
+ .constellation text{font-size:28px}
+ #loom .leaves{margin:0 5vw;padding:0 0 14px;border:0;border-top:1px solid var(--rule)}
+ #loom .loomMain{padding:14px 0 10px;margin:0}
+ #loomCap{float:right;font-size:12px;letter-spacing:.06em;padding-top:7px}
+ #loomName{font-size:30px;margin:0 0 6px}
+ #loom p{font-size:15px;line-height:1.7}
+ #loom p.loomVerse{display:inline;font-size:17px}
+ #loom p.loomHint{margin:6px 0 11px}
+ #loomChoices button{font-size:17px;padding:6px}
+ #loomResult{padding-top:10px;min-height:0}
+ #loomResult .commitStar{font-size:16px;padding:5px 0}
+ #loom .loomStatus{margin-top:2px}
+ #loom .loomEnd{padding-top:6px;margin-top:auto}
+}
+@media(max-height:530px) and (min-width:621px),(min-width:621px) and (max-width:820px) and (orientation:landscape){
+ #loom .silk{padding:4px 10px}
+ #loomSwitch button{font-size:12px;letter-spacing:0}
+ #loom .leaves{margin:0}
+ #loomName{font-size:30px;margin:6px 0}
+ #loom p{font-size:15px}
+ #loomResult{min-height:0}
+}
+.constellation .neighbor{color:var(--red);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s,visibility .24s}
+.crossed .constellation .neighbor{visibility:visible;opacity:1;pointer-events:all}
+.constellation .otherPath{stroke:var(--red);stroke-dasharray:2 7;stroke-width:2.1}
+.constellation .neighbor text{font-size:21px}
+#loomSwitch button[data-mark]::before{outline:1px solid var(--red);outline-offset:2px}
+#loomSwitch button[data-mark=done]::before{background:var(--red);opacity:1}
+#mast #shelves{display:none}
+@media(max-width:820px) and (orientation:portrait),(max-width:620px){
+ .constellation text.figureSeal{font-size:22px}
+ .constellation .neighbor text{font-size:26px}
+ #mast #shelves{display:block}
+ #mast #shelves[aria-expanded=true]{color:var(--red)}
+ #codex:not(.showShelves) #rnav{display:none}
+ #codex.showShelves #rnav{order:-1}
+ #codex.showShelves #mast{order:-2}
+ #codex.showShelves #rnav:before{top:auto}
+}
+@media(max-width:620px) and (max-height:680px){
+ #mast #shelves{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #atlas #codex,#atlas #firmament,.constellation text,.constellation .sidePath,.constellation .neighbor{transition:none}
+}
 /* @end */</style></head>
 <body class="ringing"><canvas id="land"></canvas><canvas id="paper"></canvas>
 <header><button id="brand" title="回到全图"><span class="seal">遺一</span><span><b>大衍遗一</b><small>樊桥记 · 求道星图</small></span></button><nav id="nav"></nav></header>
@@ -533,11 +693,27 @@ body.noanim #inkShade.open{transition-delay:0s!important}
   <output id="viewNote" hidden></output><div class="rim bottom"><button id="rless" aria-label="缩小">−</button><output id="rscale">100%</output><button id="rmore" aria-label="放大">＋</button><button id="rfit">全图</button></div>
  </div>
  <div id="codex">
-  <div id="mast"><strong>大衍遗一</strong><button id="expand">展卷</button><button id="rhelp" title="图说与操作">图说</button></div>
-  <div id="casebar"><button id="rdesk">五案 · 行仪</button><button id="rlens">观象</button><button id="rcompare">并读</button><button id="rback">回望</button></div>
+  <div id="mast"><strong>大衍遗一</strong><button id="shelves" aria-expanded="false" aria-controls="rnav">卷目</button><button id="expand">展卷</button><button id="rhelp" title="图说与操作">图说</button></div>
+  <div id="casebar"><button id="rdesk">五案 · 行仪</button><button id="rlens">筛选</button><button id="rcompare">并读</button><button id="rback">回望</button></div>
   <div id="reading" aria-label="星群细读"></div>
   <div id="rnav"><button id="rbook">星簿</button><button id="rlog">行记</button><button id="rcourt">神谱</button><button id="rarchive">八卷</button><button id="rsource">典源</button><button id="rsearch">搜索</button><button id="rold">旧卷</button></div>
  </div>
+ <section id="loom" hidden aria-label="跨重合象">
+   <div class="silk">
+    <div class="silkHead"><button id="unweave">‹　回到九重</button><span id="loomIndex"></span><button id="loomBare" aria-pressed="false">藏名</button></div>
+    <div id="woven"></div>
+    <nav id="loomSwitch" aria-label="切换合象"></nav>
+   </div>
+   <div class="leaves">
+    <div class="loomMain">
+     <div id="loomCap"></div><h2 id="loomName"></h2>
+     <div id="loomPrompt"></div>
+     <div id="loomChoices" role="group" aria-label="推演两种走法"></div>
+     <div id="loomResult" aria-live="polite"></div>
+    </div>
+    <div class="loomEnd"><button id="loomCross" aria-pressed="false">显旁证</button><button id="loomClear">复原</button><button id="loomQuiet">静观</button></div>
+   </div>
+ </section>
 </section>
 <div id="inkShade" aria-hidden="true"></div><div id="tip" hidden></div><dialog id="dialog"><div class="bar"><span id="title"></span><button id="dismiss">关闭　×</button></div><div id="body"></div></dialog>
 <noscript>请在浏览器中允许此离线页运行 JavaScript。</noscript>
@@ -1392,6 +1568,12 @@ const seats=[
  ['凿山','守住桥脚的山石','gen'],['候木','等新木干透','wood'],['藏雷','留下一粒未醒的种子','thunderRite'],['待钟','等无钟院第一声钟','silent'],
  ['守夜','照看借出去的冬天','winter'],['存篆','保存刻歪的最后一刀','chip'],['拾遗','捡起盐工册漏掉的名字','nameless'],['受余','替人承受改写的余数','seat']
 ];
+// 原席号沿用。旧卷保留原题，表内别称同时供搜索和席传对读。
+const seatNames=[["执昼","昧旦","第一个醒来的人"],["合券公","第三指","两家之外的手"],["朱衣吏","夺朱","雨里的第二种红"],["问签","何从","问卜者的回声"],["执镜","不迎","镜背来客"],["留名","阿谁","第四夜应声的人"],["度纸","尺素","纸边的行人"],["墨母","西窗","井底的收信人"],["守契","左契","只收半句的债主"],["校影","日中之斗","正午的七颗星"],["画界","无厚","住在碑里的那一家"],["藏历","夜光","缺页上的月亮"],["留席母","如在","门外的主人"],["解缆童子","不系之舟","放走来年的人"],["分水","三江君","枕下的第三条河"],["知潮","潮有信","先于归人抵岸的声音"],["背井客","胡不归","井下的乡音"],["拾篙","容与","不肯靠岸的渡夫"],["逐汐","溯洄","迎面而来的退潮"],["护灯","独明","空船上的一盏火"],["量舟","虚船","船底的债主"],["寄饭","既饱","饿死的食客"],["持绳","绸缪","两岸之间喊疼的人"],["听雨","如晦","梁上的水痕"],["伏霆","伏霆","种子里的雷"],["扶尺","一臂","桥的另一只手"],["执梳","镜中霜","先白的一绺"],["归灰","灰中人","炉中来客"],["凿山","他山","不肯过桥的山"],["候木","不材","逃出院墙的树"],["藏雷","黍离","故国仅存的一粒黍"],["待钟","希声","钟铸成以前的第一声"],["守夜","夜未艾","袖中长冬"],["存篆","鸟迹","众字之前的一笔"],["拾遗","百身","盐袋里的百人"],["受余","归奇","只穿左鞋的人"]];
+for(const [i,[prior,title]] of seatNames.entries()){
+ if(seats[i][0]!==prior)throw Error('席序不合 S'+i);
+ seats[i][0]=title
+}
 const wars=[
  ['分候 · 争日','执昼钉死明日。伏霆震落日钉，樊桥投下三道影子。','first','日钉'],
  ['大饥 · 撤碗','留席母护住一只温碗，寄饭却要把最后一口米分给过路人。','famine','温碗'],
@@ -1933,6 +2115,10 @@ const lastLaw='二十四条例刻完。三世各送来一份新历，唯独都�
 
 /* @end */
 /* @module nine.js */
+// 只按席名字段映射，不对古文、物证或同名归处「留名」作全局替换。
+const currentTitle=new Map(seatNames.map(([old,t])=>[old,t]));
+for(const p of principles)for(const pair of p.seats)pair[0]=currentTitle.get(pair[0])||pair[0];
+for(let i=0;i<seatRecords.length;i++)seatRecords[i][0]=seats[i][0];
 // 九重是空间层级。每个核心内的星位独立存放，不计入层数。
 // 旧案随原 F 编号保留。题名、题辞与星形另取自 principles，不改存档中的物证名。
 const strategies=[
@@ -2053,7 +2239,7 @@ for(const [j,[id,inputs,title,story]] of routes.entries()){
  const ss=seatByLaw[j].map((s,z,list)=>{
   const key='S'+s,[n,job,ref]=seats[s],h=halls[Math.floor(s/12)],ink=citations[id][0],thing=signs[parse(witnesses[z]||witnesses[0])[1]].split(' ')[0];
   const ps=duo&&z===0?witnesses:[witnesses[z]||witnesses[0]];
-  place(key,7,a+(list.length>1?(z?1:-1)*unit*.084:0),ps,n,h[0]+'第'+(s%12+1)+'席，'+job+'。'+(s===35?'席上只有一双泥鞋。':'听过「'+title+'」，他要你指出这份见证来自哪一世。'),[21+Math.floor(s/12),'朱牍 沉津 未济 '+thing],[[h[0],thing],'合上所属的一世和手中的见证。','你将'+thing+'放在'+n+'的席前。'+(s===35?'鞋印向桥心走去。':'案头的灯亮了。')],[...new Set([ref,ink])]);
+  place(key,7,a+(list.length>1?(z?1:-1)*unit*.084:0),ps,n,h[0]+'第'+(s%12+1)+'席，'+job+'。'+(s===35?'席上只有一双泥鞋。':'听过「'+title+'」，请指出这份见证来自哪一世。'),[21+Math.floor(s/12),'朱牍 沉津 未济 '+thing],[[h[0],thing],'合上所属的一世和手中的见证。','你将'+thing+'放在'+n+'的席前。'+(s===35?'鞋印向桥心走去。':'案头的灯亮了。')],[...new Set([ref,ink])]);
   return key
  });
  for(let z=0;z<2;z++){
@@ -2074,6 +2260,409 @@ function putStrategy(i,ps){
  place('F'+i,8,T*(i-1.25)/49,ps,title,quote,[100+i,tokens.join(' ')],[pick.split(' '),hint,echo],[...new Set(ps.flatMap(s=>citations[s]))])
 }
 
+/* @end */
+/* @module weave.js */
+// 合流律由两个已有仪式共同引出。每组只有一副主骨，先列入流，再按重次列主星。
+// paths 由真实前置生成。象义只控制节点几何，不能用旁证线绕开原来的合证条件。
+const figures=[
+ {title:'玦与环',mark:'断续',hint:'两路合成一更。七星围成一玦，应与止之间恰好容得下一人。',verse:'绝人以玦，反绝以环。',source:'《荀子·大略》',
+  ask:'屋里只剩一席，你肯把自己的位置留给迟归的人吗？',
+  routes:[['收箸','D3','两端各退一步。今夜你在家中吃饭，等候到此为止。'],['代席','F4','你从桥心补入缺口，故人得归一更。你自己的座位空了。']],
+  lead:'C0',cross:[[4,5],[5,8]]},
+ {title:'悬衡',mark:'轻重',hint:'一根衡木，两端悬着同一渡口的灯与债。哪一头落下，另一头就升起。',ask:'一船只能抵一次渡。你要为谁压下这一头？',
+  routes:[['引归舟','F10','灯沉向旧岸。一家人认出了窗火，余债仍归船客。'],['代渡债','F11','另一端低垂。船身浮起，代偿者的鬓边添了十年霜。']],lead:'C1'},
+ {title:'洄澜',mark:'去来',hint:'两道水同源。回流在女宿留下旧痕，退潮从虚宿露出河床。',ask:'旧渡已经没入水中，你要追那一声回响，还是等水落？',
+  routes:[['溯流','F16','来路盘回旧岸。雨痕可以重验，那一夜也重来一次。'],['候退','F17','水线逐层退去。河床上露出了缺板的桥。']],lead:'C2',cross:[[4,5],[5,8]]},
+ {title:'合契',mark:'分合',hint:'两半契据隔缝相对。对准壁宿的一齿，两份互异的证词才可相验。',ask:'两张契纸各有半枚指印。合纸验诺，还是分纸验印？',
+  routes:[['合券','F22','断口相吻，纸缝中出现第三指。两世的许诺一起生效。'],['分朱','F23','错开一齿，重叠的印记分开。你可以辨明哪一押在先。']],lead:'C3'},
+ {title:'连理',mark:'同生',hint:'两根分立，枝条互换方向。借另一株树的一段年轮，才接得回自己的断枝。',ask:'木还没有干透。等它自己长成，还是借一臂的长度接起断处？',
+  routes:[['待成','F28','旧枝伸向新枝，年轮逐次相合。必须让过这一季。'],['接骨','F29','两枝在关节处并拢。每量一寸，舍掉一段共同的记忆。']],lead:'C4',cross:[[4,5],[5,8]]},
+ {title:'对影',mark:'彼此',hint:'参宿悬在镜面。镜中霜和灰中人隔着一道中轴，左右的影子却各有归处。',ask:'要让纸人借走你的形，还是只让它沾上旧灶的气息？',
+  routes:[['借形','F34','两侧互换。纸人带走半张脸，有人开始用你的名字称呼它。'],['染灰','F35','炉灰只越过半面镜。它认得你的家，仍保有自己的形。']],lead:'C5'},
+ {title:'归雁',mark:'去留',hint:'两支雁行从同一处起飞。南北相隔一个节候，领头的那一只决定故乡在哪一边。',ask:'故乡已经沉没。随节候迁徙，还是把最后一粒种带回原土？',
+  routes:[['逐候','F40','雁字斜转。你赶得上异乡的花期，错过了家中的春天。'],['归土','F41','两翼下收，落向原土。种子出芽的时候，播种者的姓名被忘却。']],lead:'C6',cross:[[4,5],[5,8]]},
+ {title:'归奇',mark:'闰余',hint:'两组各得四星，唯有一星落在数外。它既能承接空履，也连向另一重的日影。',ask:'两本历书相差一日，多出的一份由谁收下？',
+  routes:[['承继','F47','余星落入空位。前人已经走远，鞋中仍留着他的泥。'],['留余','F48','余星离开两列，循日影去求第二份证明。无人可以代你答应。']],lead:'C7'}
+];
+const figuresByNode=new Map(),wovenEdges=new Map();
+function outlineKey(u,v){return u+'>'+v}
+for(const [i,f] of figures.entries()){
+ const span=[...previous(f.lead),f.lead];
+ let row=[f.lead];
+ for(let j=0;j<3;j++){row=[...new Set(row.flatMap(children))];span.push(...row)}
+ f.members=span;
+ f.links=span.flatMap((u,k)=>children(u).filter(v=>span.includes(v)).map(v=>[k,span.indexOf(v)]));
+ f.cross=f.cross||[];
+ f.core=f.links.filter(([a,b])=>!f.cross.some(([u,v])=>a===u&&b===v));
+ for(const [a,b] of f.core)wovenEdges.set(outlineKey(span[a],span[b]),i);
+ for(const key of span)figuresByNode.set(key,i);
+}
+// 各象左右两支的独立例仍可单走。沿来处找离当前节点最近的合流，不虚构前置。
+function figureFor(id){
+ if(figuresByNode.has(id))return figuresByNode.get(id);
+ for(const n of parents(id))if(figuresByNode.has(n))return figuresByNode.get(n);
+ return -1
+}
+// 半径保持九重原尺。以合例为极轴，调节第五至第九重星位之间的张角。
+// 左右单例沿外侧留出过道，中间各对星的疏密由图义决定。
+const spans=[
+ [12.4,11.3,4.7],[0,11.4,11.4],[11,5.3,11],[0,4.3,4.3],
+ [6.2,3.5,11.1],[0,11,5.4],[4.5,8.1,11.6],[0,7.1,9.2]
+];
+function alignHouses(){
+ const aim=(id,axis,degrees)=>{const a=axis+degrees*PI/180;angles[id]=a;node[id]=spot(orbit[rank[id]],a)};
+ for(const [i,f] of figures.entries()){
+  const axis=angles[f.lead],pair=(list,offset)=>list.forEach((n,k)=>aim(n,axis,list.length===1?0:(k?1:-1)*offset));
+  for(let j=0;j<3;j++)pair(f.members.filter(n=>rank[n]===j+6&&n!=='F48'),spans[i][j]);
+  for(const [k,base] of f.members.slice(0,2).entries()){
+   const dir=k?1:-1,side='D'+base.slice(1);
+   aim(side,axis,dir*15.5);
+   let fringe=[side];
+   for(let j=0;j<3;j++){
+    fringe=[...new Set(fringe.flatMap(children))].filter(n=>n!=='F48');
+    const outer=Math.max(14.8,(22.5+spans[i][2])/2);
+    const center=dir*(j===0?17.55:j===1?16.45:outer),step=j===2?2.12:j===1?2.82:2.8;
+    fringe.forEach((n,m)=>aim(n,axis,center+(fringe.length===1?0:m?step:-step)))
+   }
+  }
+ }
+ aim('F48',0,0)
+}
+alignHouses();
+// 局部坐标 720 × 662。直接用主星作端点、分叉和折点，所有尺寸由同一状态量驱动。
+// 0 为未决，-1 与 +1 分别对应两条走法。「我」仅在第一象出现，沿用樊桥 O。
+function composeFigure(i,state=0){
+ const l=Math.max(0,-state),r=Math.max(0,state),p=(x,y)=>[x,y];
+ const pair=(x,y)=>[p(360-x,y),p(360+x,y)];
+ const paths=new Map(),curve=(a,b,...k)=>paths.set(a+'>'+b,k),add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+ let pts,actor=null;
+ if(i===0){
+  const angle=45+l*24,step=(180-angle)/3,at=d=>circle(360,285,205,d*PI/180);
+  pts=[...pair(155,585),at(180),at(-180+step),at(180-step),at(-180+2*step),at(180-2*step),at(-angle),at(angle)];
+  actor=[360+Math.sin(r*PI)*28,285-205*r];
+  curve(0,2,305,581,335,528);curve(1,2,415,581,385,528);
+  for(const side of [-1,1]){
+   const ix=side<0?[2,3,5,7]:[2,4,6,8],z=side*step*PI/180,c=4/3*Math.tan(z/4);
+   for(let j=1;j<4;j++){
+    const a=ix[j-1],b=ix[j],u=pts[a],v=pts[b];
+    curve(a,b,...add(u,[(u[1]-285)*c,(360-u[0])*c]),...add(v,[(285-v[1])*c,(v[0]-360)*c]))
+   }
+  }
+  curve(4,5,321,488);curve(5,8,336,126)
+ }else if(i===1){
+  const h=77*state;
+  pts=[...pair(138,560),p(360,409),p(360,171),p(143,171-h),p(577,171+h),p(143,381-h),p(577,381+h)];
+  curve(0,2,311,522);curve(1,2,409,522)
+ }else if(i===2){
+  pts=[p(141,544),p(584,590),p(362,455),p(167-32*l,305),p(548,344+52*r),p(285,134+32*r),p(491-57*r,165+60*r),p(384+25*l,271+68*l),p(421,70+80*r)];
+  curve(0,2,228,600,281,449);curve(1,2,535,487,413,537);curve(2,3,228,477,148,406);
+  curve(2,4,450,428,520,460);curve(3,5,176,192,215,162);curve(4,6,595,221+79*r,535,185+65*r);
+  curve(5,7,452+60*l,69+56*r,561+23*l,283+103*l);
+  curve(6,8,467,100+78*r);curve(4,5,471,241);curve(5,8,380,117)
+ }else if(i===3){
+  const gap=103-60*l+39*r;
+  pts=[...pair(gap+44,568),p(360,464),p(360,346),p(360-gap,288+37*r),p(360+gap,288-37*r),p(360-gap,105+37*r),p(360+gap,105-37*r)];
+  curve(3,4,360-gap*.39,346,360-gap*.64,288+37*r);
+  curve(3,5,360+gap*.39,346,360+gap*.64,288-37*r)
+ }else if(i===4){
+  pts=[...pair(178,575),p(360,463),...pair(93-28*r,360),p(431-40*r,230),p(289+40*r,230),...pair(171-85*l,118-45*l)];
+  curve(0,2,297,574,312,481);curve(1,2,423,574,408,481);
+  curve(2,3,290,428);curve(2,4,430,428);curve(3,5,231+35*r,261,461-42*r,297);
+  curve(4,6,489-35*r,261,259+42*r,297);curve(5,7,410,150,250+80*l,176);
+  curve(6,8,310,150,470-80*l,176);curve(4,5,472,281);curve(5,8,544,172)
+ }else if(i===5){
+  const lft=162-324*l,depth=76*r,shift=47*Math.sin(PI*l);
+  pts=[...pair(168,561),p(360,452),p(360,310),p(360-lft,243+depth+89*Math.sin(PI*l)),p(360+lft,243-depth-89*Math.sin(PI*l)),p(360-lft*.58,90+depth+shift),p(360+lft*.58,90-shift)];
+  curve(0,2,302,528);curve(1,2,418,528);curve(3,4,360-lft*.33,406,360-lft,360+depth);curve(3,5,360+lft*.33,406,360+lft,360-depth);
+  curve(4,6,360-lft*1.34,121+depth);curve(5,7,360+lft*1.34,121)
+ }else if(i===6){
+  pts=[p(312,583),p(408,583),p(360-48*l,101+136*r),p(283-33*l,175+97*r),p(437-30*l,175+97*r),p(189-16*l,231+33*r),p(531-13*l,231+33*r),p(92,298-70*r),p(628,298-70*r)];
+  curve(0,2,413,413,297-48*l,305);curve(1,2,309,409,424-48*l,312);curve(4,5,358,291);curve(5,8,408,134+165*r)
+ }else{
+  pts=[...pair(175,562),p(360,476),p(360,367),...pair(136,263),p(224,134),p(496,134),p(588+37*r-228*l,359+38*r-225*l)];
+  curve(0,2,266,553);curve(1,2,454,553);curve(5,8,558+65*r-121*l,280-135*l)
+ }
+ return {pts,actor,paths}
+}
+// 相邻节点之间的曲率随同一几何一起变。虚线有原图依据，绝不充当前置。
+function lineD(a,b,{pts,paths}){
+ const mid=paths.get(a+'>'+b);
+ return 'M'+pts[a].join(' ')+(mid?(mid.length===2?' Q':' C')+mid.join(' ')+' ':' L')+pts[b].join(' ')
+}
+function symbolSwatch(i){
+ const sample=el('canvas','','swatch'),g=sample.getContext('2d');
+ sample.width=sample.height=174;sample.setAttribute('aria-hidden','true');
+ g.scale(.24,.24);g.translate(0,30);
+ const o=composeFigure(i);
+ for(const [a,b] of figures[i].core){
+  const m=o.paths.get(a+'>'+b);g.beginPath();g.moveTo(...o.pts[a]);
+  if(!m)g.lineTo(...o.pts[b]);else if(m.length===2)g.quadraticCurveTo(...m,...o.pts[b]);else g.bezierCurveTo(...m,...o.pts[b]);
+  g.strokeStyle=ice;g.lineWidth=13;g.stroke()
+ }
+ for(const [j,[x,y]] of o.pts.entries()){g.fillStyle=j===2?red:ice;g.beginPath();g.arc(x,y,j===2?34:25,0,T);g.fill()}
+ return sample
+}
+// 合象只移动既有主星。预演、循路、验成是三件事，未确认的预演不写行记。
+const loom=$('loom'),woven=$('woven'),memoryKey='fanqiao-woven-intentions-1';
+let weaving=false,figureIndex=0,figureChoice=0,figureCross=false,figureBare=false,originButton=null;
+let weaveFrame=0,figurePhase=0,drawFrame=null,routeBook={};
+try{
+ const v=JSON.parse(localStorage.getItem(memoryKey)||'{}');
+ for(const j of figures.keys())if(v?.[j]===1||v?.[j]===-1)routeBook[j]=v[j]
+}catch{}
+// 只取原有神谱、案卷中的一条旁证。互证与同卷可以从任一端读入。
+// 这八条关系连成一圈。点外星，另一象从这颗共同的星展开。
+const waymarks=[
+ ['S12','S19','同盟',80,122], ['S20','B5','互证',653,534],
+ ['S23','S2','相争',96,96], ['F23','B11','同卷',616,147],
+ ['S25','S22','承法',93,266], ['S26','B10','互证',93,428],
+ ['S30','S24','同盟',599,496], ['S35','S31','同盟',619,104]
+];
+function beside(i){
+ const [u,v,kind,x,y]=waymarks[i];
+ const found=wefts.find(e=>e.kind===kind&&((e.u===u&&e.v===v)||((kind==='同卷'||kind==='互证')&&e.u===v&&e.v===u)));
+ return found?{u,v,kind,x,y,next:figuresByNode.get(v)}:null
+}
+function chosenFor(id){
+ return figures.findIndex(({routes},i)=>routeBook[i]&&routes[(routeBook[i]+1)/2][1]===id)
+}
+function chosenLabel(id){
+ const i=chosenFor(id);
+ return i<0?'':figures[i].routes[(routeBook[i]+1)/2][0]
+}
+function confirmed(i){const n=routeBook[i];return n&&done(figures[i].routes[(n+1)/2][1])?n:0}
+function weaveDoor(box,id){
+ const assigned=chosenFor(id),own=assigned<0?figureFor(id):assigned,i=own<0?Math.max(0,figureFor(goal||active)):own,f=figures[i];
+ const b=btn('',()=>openWeave(i,b),'seeFigure'),line=el('span','','figureCard');
+ b.dataset.figure=f.lead;
+ const selected=routeBook[i],route=selected?f.routes[(selected+1)/2]:null;
+ const label=own<0?'八象':name(f.lead);
+ line.append(el('small',label+'　／　'+(route?(confirmed(i)?'已验':'所向')+' · '+route[0]:f.mark)),el('strong',f.title));
+ b.append(symbolSwatch(i),line,el('span',route?'回看合象　›':'观合象　›','openFigure'));
+ b.setAttribute('aria-label','观合象 · '+f.title+'，推演两条星路');
+ box.append(b)
+}
+function weaveElement(tag,attrs={},parent){
+ const item=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))item.setAttribute(k,v);
+ parent.append(item);return item
+}
+function defaultLabels(i,k){
+ const offsets=[
+  [[0,39],[0,39],[0,51],[-48,21],[48,21],[-54,0],[54,0],[-38,-35],[38,-35]],
+  [[0,39],[0,39],[0,45],[0,-38],[-50,0],[50,0],[0,40],[0,40]],
+  [[0,42],[0,39],[0,41],[-50,3],[52,0],[-30,-41],[70,-7],[0,44],[0,-36]],
+  [[-21,37],[21,37],[0,43],[0,-43],[-63,0],[60,0],[0,-38],[0,-38]],
+  [[0,40],[0,40],[0,50],[-55,0],[55,0],[62,0],[-55,0],[0,-37],[0,-37]],
+  [[0,40],[0,40],[0,47],[0,-45],[-4,45],[0,45],[0,-36],[0,-36]],
+  [[-40,20],[40,20],[0,-38],[-42,-18],[45,-18],[-39,-32],[29,-37],[0,39],[0,39]],
+  [[0,39],[0,39],[0,47],[0,-37],[-54,0],[54,0],[0,-38],[0,-38],[0,-39]]
+ ];
+ return offsets[i][k]
+}
+function gestureTarget(i,which){
+ const target=figures[i].routes[which][1];
+ routeBook[i]=which?1:-1;
+ try{localStorage.setItem(memoryKey,JSON.stringify(routeBook))}catch{}
+ exitWeave(target,true)
+}
+function explainWeave(){
+ const f=figures[figureIndex],box=$('loomResult');
+ box.replaceChildren();
+ for(const [j,b] of Array.from($('loomChoices').children).entries())b.setAttribute('aria-pressed',String(figureChoice===2*j-1));
+ if(!figureChoice){
+  box.append(el('p',f.ask,'ask'));
+  const status=el('div',f.members.filter(done).length+' / '+f.members.length+' 已记　·　点星查卷','loomStatus');
+  box.append(status)
+ }else{
+  const i=(figureChoice+1)/2,[what,target,story]=f.routes[i];
+  box.append(el('p',story,'verdict'));
+  const state=done(target)?'已验 · 查看':ready(target)?'去行仪':'循路去';
+  const go=btn(state+'「'+name(target)+'」　›',()=>gestureTarget(figureIndex,i),'commitStar');
+  box.append(go);
+  if(!done(target))box.append(el('div','推演不落笔，完成星路才入行记。','loomStatus'))
+ }
+ inkFlow.enter('weaveStory',box,2,185,0,.24)
+}
+function morphWeave(next){
+ cancelAnimationFrame(weaveFrame);
+ const start=performance.now(),from=figurePhase,n=figureIndex;
+ figureChoice=next;explainWeave();
+ function tick(t){
+  if(!weaving||n!==figureIndex)return;
+  const ratio=anim?Math.min(1,Math.max(0,(t-start)/690)):1,k=ratio*ratio*(3-2*ratio);
+  figurePhase=from+(next-from)*k;drawFrame(figurePhase,1);
+  if(ratio<1)weaveFrame=requestAnimationFrame(tick);else weaveFrame=0
+ }
+ tick(start)
+}
+function mountWeave(i,first=false,through=null){
+ if(!first){
+  if(i===figureIndex&&!through)return;
+  inkFlow.keep('pastFigure',[woven],155)
+ }
+ $('loomName').closest('.leaves').scrollTop=0;
+ cancelAnimationFrame(weaveFrame);weaveFrame=0;
+ const f=figures[i];figureIndex=i;
+ history.replaceState(null,'','#weave/'+f.lead);
+ figureChoice=routeBook[i]||0;figurePhase=figureChoice;
+ $('loomIndex').textContent='第'+ord[i]+'象　·　'+name(f.lead);
+ $('loomCap').textContent='合象　／　'+f.mark+'　·　第五至九重';
+ $('loomName').textContent=f.title;
+ const words=$('loomPrompt');words.replaceChildren();
+ if(f.verse)words.append(el('p',f.verse,'loomVerse'),el('small',f.source));
+ words.append(el('p',f.hint,'loomHint'));
+ const tools=$('loomChoices');tools.replaceChildren();
+ f.routes.forEach(([label],j)=>tools.append(btn(label,()=>morphWeave(2*j-1))));
+ const nav=$('loomSwitch');nav.replaceChildren();
+ figures.forEach((n,j)=>{
+  const b=btn(name(n.lead),()=>{mountWeave(j);$('loomSwitch').children[j].focus({preventScroll:true})});b.title=n.title;if(routeBook[j])b.dataset.mark=confirmed(j)?'done':'seeking';b.setAttribute('aria-pressed',String(i===j));nav.append(b)
+ });
+ $('loomCross').hidden=!beside(i)&&!f.cross.length;
+ explainWeave();
+ if(!first)inkFlow.enter('weaveWords',$('loomName').parentNode,4,235,0,.2);
+ woven.replaceChildren();
+ const draw=weaveElement('svg',{viewBox:'0 0 720 662',class:'constellation','aria-label':f.title+'，点星读卷'},woven);
+ const paperGroup=weaveElement('g',{'aria-hidden':'true',class:'grain'},draw);
+ const linkGroup=weaveElement('g',{'aria-hidden':'true'},draw);
+ const nodeGroup=weaveElement('g',{},draw);
+ const edge=(cls,group=linkGroup)=>weaveElement('path',{class:cls,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},group);
+ const join=f.core.map(([a,b])=>[a,b,edge('softPath'),edge('hardPath')]);
+ const extra=f.cross.map(([a,b])=>[a,b,edge('sidePath')]);
+ let joinEnds,ghost;
+ if(!i){
+  joinEnds=[edge('filled'),edge('filled')];
+  ghost=weaveElement('circle',{cx:360,cy:285,r:12,class:'oldSeat'},paperGroup);
+  for(let j=0;j<72;j++){
+   if(j>32&&j<40||Math.abs(j-Math.round(j/9)*9)<=2)continue;
+   const xy=circle(360,285,257,j*T/72);
+   weaveElement('circle',{cx:xy[0],cy:xy[1],r:j%9?1.05:2.6},paperGroup)
+  }
+ }
+ const guides=[edge('guide',paperGroup),edge('guide',paperGroup)];
+ const caption=weaveElement('text',{x:360,y:0,'text-anchor':'middle',class:'figureSeal'},paperGroup);
+ const keys=i?f.members:[...f.members,'O'];
+ const stars=keys.map((id,k)=>{
+  const isMe=id==='O',r=k===2||isMe?9:rank[id]===7?7:5.4;
+  const group=weaveElement('g',{class:'joint'+(isMe||id===(through?.v||active)&&i?' special':'')+(done(id)?' known':''),role:'button',tabindex:0,'aria-label':isMe?'以自己补缺或退回':name(id)+' · '+layer(id),'data-joint':id},nodeGroup);
+  weaveElement('circle',{r:32,fill:'transparent',class:'touch'},group);
+  weaveElement('circle',{r:r+6,class:'edgeDot'},group);weaveElement('circle',{r,class:'heart'},group);
+  if(k===2||id===active||isMe)weaveElement('circle',{r:r+11,class:'outside'},group);
+  const xy=isMe?[0,43]:defaultLabels(i,k);
+  const title=weaveElement('text',{x:xy[0],y:xy[1]+1,'text-anchor':'middle','dominant-baseline':'central'},group);
+  title.textContent=isMe?'我':name(id);
+  const visit=()=>isMe?morphWeave(figureChoice===1?0:1):exitWeave(id);
+  group.onclick=visit;group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();visit()}};
+  return group
+ });
+ const stitch=beside(i);
+ let trace;
+ if(stitch){
+  const {x,y,u,v,kind,next}=stitch;
+  trace=edge('sidePath otherPath');
+  const jump=weaveElement('g',{class:'joint neighbor',role:'button','data-into':v,transform:'translate('+x+' '+y+')',
+   'aria-label':name(u)+'与'+name(v)+' · '+kind+'，循星进入'+figures[next].title},nodeGroup);
+  weaveElement('circle',{r:40,fill:'transparent'},jump);
+  weaveElement('circle',{r:15,class:'edgeDot'},jump);
+  weaveElement('path',{d:'M-7 0 L0 -7 7 0 0 7Z',class:'heart'},jump);
+  const tx=(s,y)=>{const t=weaveElement('text',{x:0,y,'text-anchor':'middle','dominant-baseline':'central'},jump);t.textContent=s};
+  tx(name(v),-37);tx(kind+' ›',40);
+  const follow=()=>{if(figureCross){mountWeave(next,false,{v,x,y});$('woven').querySelector('[data-joint="'+v+'"]')?.focus({preventScroll:true})}};
+  jump.onclick=follow;jump.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();follow()}}
+ }
+ const from=keys.map(k=>through?[through.x,through.y]:!first?[360,331]:node[k].map((v,j)=>((v-530)*zoom+pan[j])*.57+(j?315:360)));
+ function redraw(q,t){
+  const o=composeFigure(i,q),u=q>0?q:0;
+  if(o.actor)o.pts.push(o.actor);
+  if(t<1){
+   o.pts=o.pts.map(([x,y],j)=>[from[j][0]*(1-t)+x*t,from[j][1]*(1-t)+y*t]);
+   for(const [[a,b],c] of Array.from(o.paths,([k,v])=>[k.split('>').map(Number),v])){
+    c.forEach((v,j)=>{const h=(Math.floor(j/2)+1)/(c.length/2+1);c[j]=v*t+(1-t)*(o.pts[a][j%2]*(1-h)+o.pts[b][j%2]*h)})
+   }
+  }
+  if(i===5)for(const k of [4,5]){
+   const t=stars[k].lastElementChild,x=o.pts[k][0]-360;
+   t.setAttribute('x',Math.sign(x)*Math.min(72,Math.abs(x)*1.3));t.setAttribute('y',0)
+  }
+  stars.forEach((star,k)=>star.setAttribute('transform','translate('+o.pts[k].join(' ')+')'));
+  for(const [a,b,bg,fg] of join){
+   const d=lineD(a,b,o);bg.setAttribute('d',d);fg.setAttribute('d',d)
+  }
+  for(const [a,b,l] of extra)l.setAttribute('d',lineD(a,b,o));
+  if(trace){
+   const [a,b]=o.pts[f.members.indexOf(stitch.u)],{x,y}=stitch;
+   trace.setAttribute('d','M'+a+' '+b+'Q'+(a*.35+x*.65)+' '+(b*.65+y*.35)+' '+x+' '+y)
+  }
+  if(!i){
+   const progress=Math.max(0,(u-.43)/.57);
+   for(let j=0;j<2;j++){
+    const end=circle(360,285,205,(j?1:-1)*(1-progress)*PI/4);
+    joinEnds[j].setAttribute('d',progress?'M'+o.pts[7+j].join(' ')+' A205 205 0 0 '+(1-j)+' '+end.join(' '):'');
+   }
+   ghost.setAttribute('opacity',u);
+   caption.textContent=u>.68?'环':q<-.5?'绝':'阙';caption.setAttribute('y',37);
+   guides[0].setAttribute('d',u>.72?'':'M360 54 L360 98')
+  }else if(i===1){
+   const [x,y]=o.pts[6],[z,w]=o.pts[7];guides[0].setAttribute('d','M'+(x-59)+' '+(y-18)+'q59 56 118 0 M'+(z-59)+' '+(w-18)+'q59 56 118 0')
+  }else if(i===3){
+   const x=o.pts[4][0],y=o.pts[5][0];
+   guides.forEach((g,h)=>{const a=h?y:x,b=h?-1:1;g.setAttribute('d','M'+a+' '+o.pts[h?7:6][1]+'h'+(b*42)+'v53l'+b*21+' 17v31l'+(-b*21)+' 17V'+o.pts[h?5:4][1]+'H'+a)})
+  }else if(i===5)guides[0].setAttribute('d','M360 32 V530');
+  else if(i===7)guides[0].setAttribute('d','M148 134 H572 M360 78 V164');
+  const alpha=Math.max(0,(t-.3)/.7);paperGroup.setAttribute('opacity',alpha);
+  linkGroup.setAttribute('opacity',.2+.8*t);draw.style.setProperty('--titleOpacity',alpha)
+ }
+ drawFrame=redraw;
+ const start=performance.now();
+ function unfold(now){
+  if(!weaving||drawFrame!==redraw)return;
+  const t=anim?Math.max(0,Math.min(1,(now-start)/(first?765:510))):1;
+  redraw(figurePhase,1-(1-t)**3);
+  if(t<1)weaveFrame=requestAnimationFrame(unfold);else weaveFrame=0
+ }
+ unfold(start);
+}
+function exitWeave(id,commit=false){
+ if(!weaving)return;
+ weaving=false;cancelAnimationFrame(weaveFrame);drawFrame=null;
+ if(loom.contains(document.activeElement))document.activeElement.blur();inkFlow.clear('pastFigure');
+ $('atlas').classList.remove('weaving');loom.inert=true;
+ for(const e of [$('firmament'),$('codex')])e.inert=false;
+ const close=inkFlow.run('weaveGate',loom,[{opacity:1},{opacity:0}],anim?205:98);
+ const finish=()=>{if(!weaving){woven.replaceChildren();loom.hidden=true}};
+ if(close)close.addEventListener('finish',finish,{once:true});else finish();
+ if(!id&&location.hash.startsWith('#weave/'))history.replaceState(null,'','#rings/'+active);
+ if(id){
+  if(expanded)$('expand').onclick();
+  choose(id,true,commit);sky.focus({preventScroll:true})
+ }else if(originButton?.isConnected)originButton.focus({preventScroll:true});
+}
+function openWeave(i,entry){
+ if(weaving)return;
+ interrupt();clearNotice();tip.hidden=true;originButton=entry;
+ weaving=true;figureBare=false;figureCross=false;
+ loom.hidden=false;loom.inert=false;loom.classList.remove('blind','crossed');
+ $('atlas').classList.add('weaving');$('codex').inert=$('firmament').inert=true;
+ $('loomBare').textContent='藏名';$('loomBare').setAttribute('aria-pressed','false');$('loomCross').setAttribute('aria-pressed','false');$('loomCross').textContent='显旁证';
+ $('loomQuiet').textContent=anim?'静观':'运笔';
+ mountWeave(i,true);
+ inkFlow.run('weaveGate',loom,[{opacity:.08},{opacity:1}],anim?310:100);
+ $('unweave').focus({preventScroll:true})
+}
+$('unweave').onclick=()=>exitWeave();
+$('loomClear').onclick=()=>morphWeave(0);
+$('loomBare').onclick=()=>{
+ figureBare=!figureBare;loom.classList.toggle('blind',figureBare);
+ $('loomBare').setAttribute('aria-pressed',String(figureBare));$('loomBare').textContent=figureBare?'题名':'藏名'
+};
+$('loomCross').onclick=()=>{
+ figureCross=!figureCross;loom.classList.toggle('crossed',figureCross);
+ $('loomCross').textContent=figureCross?'收旁证':'显旁证';$('loomCross').setAttribute('aria-pressed',String(figureCross))
+};
+$('loomQuiet').onclick=()=>{
+ $('rmotion').onclick();$('loomQuiet').textContent=anim?'静观':'运笔';
+ if(!anim)morphWeave(figureChoice)
+};
 /* @end */
 /* @module nine-map.js */
 const sizes=[18,17,22,14,18,17,13,15,20];
@@ -2096,27 +2685,63 @@ function inkPath(target=focusPath(),via=active){
  }
  return path.reverse()
 }
+function dotSize(id){
+ if(id==='O'||(id===active&&zoom>=2.55))return sizeOf(id);
+ return (id===active?8.4:id[0]==='C'?7.3:id[0]==='S'?5.6:id[0]==='F'?5.1:rank[id]<3?6:4.25)/Math.pow(Math.min(zoom,4),.26)
+}
 function segment(u,v){
  const a=node[u],b=node[v],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
  const at=t=>a.map((k,i)=>k+(b[i]-k)*t/d);
- return [at(sizeOf(u)+2),at(d-sizeOf(v)-2)]
+ return [at(dotSize(u)+2),at(d-dotSize(v)-2)]
 }
-// 每重只留一道淡墨，星群两侧提笔，保留题字和行路的空隙。
-const inkBands=tiers.slice(1).map((row,i)=>{
- const r=orbit[i+1],sorted=row.map(id=>[turn(angles[id],T),(sizeOf(id)+2.4)/r]).sort((a,b)=>a[0]-b[0]);
- return sorted.map(([a,s],j)=>{
-  const [b,t]=sorted[(j+1)%sorted.length];
-  return [r,a+s,b-t+(j===sorted.length-1?T:0)]
- })
-});
+// 保留九重尺度。外沿四十九道刻痕和实星相对，四正、四隅分长短。
 function inkOutline(g){
  g.save();g.strokeStyle=blue;
- for(const [i,band] of inkBands.entries()){
-  const hot=i+1===rank[active];
-  g.beginPath();g.lineWidth=hot?1.22:1;g.globalAlpha=hot?.65:.42;
-  for(const [r,a,b] of band)if(b>a){g.moveTo(...spot(r,a));g.arc(530,530,r,a-PI/2,b-PI/2)}
-  g.stroke()
+ for(let j=1;j<orbit.length;j++){
+  const hot=j===rank[active];
+  g.beginPath();g.lineWidth=hot?1.25:.98;g.globalAlpha=hot?.43:.25;
+  g.arc(530,530,orbit[j],0,T);g.stroke()
  }
+ g.globalAlpha=.43;g.lineWidth=1;
+ g.beginPath();g.arc(530,530,503,0,T);g.stroke();
+ g.beginPath();g.arc(530,530,507,0,T);g.lineWidth=.55;g.stroke();
+ for(let j=0;j<144;j++){
+  const a=T*j/144;
+  g.globalAlpha=j%18?.44:.8;g.lineWidth=j%18?.95:1.5;
+  g.beginPath();g.moveTo(...spot(j%18===0?485:j%3?499:494,a));g.lineTo(...spot(j%18===0?511:503,a));g.stroke()
+ }
+ g.restore()
+}
+function inkKnee(u,v){
+ const i=wovenEdges.get(outlineKey(u,v));
+ if(i===undefined)return;
+ const f=figures[i],a=angles[f.lead],ix=f.members.indexOf(v);
+ const axis=spot(orbit[rank[v]],a),end=node[v],start=node[u];
+ const side=(end[0]-axis[0])*Math.cos(a)+(end[1]-axis[1])*Math.sin(a)>0?1:-1;
+ const bend=[[0,0,11,19,19,10,10,11,11],[0,0,-13,0,0,0,0,0],[0,0,15,-21,28,24,-26,-15,21],
+  [0,0,0,0,0,0,0,0],[0,0,14,20,20,-6,6,21,21],[0,0,0,0,24,24,26,26],[0,0,0,-9,-9,-12,-12,-8,-8],[0,0,17,0,0,0,0,0,16]][i][ix];
+ if(!bend)return;
+ const dx=end[0]-start[0],dy=end[1]-start[1],scale=bend*side/Math.hypot(dx,dy);
+ return [(end[0]+start[0])*.5-dy*scale,(end[1]+start[1])*.5+dx*scale]
+}
+const strokes=edges.map(([u,v])=>[u,v,inkKnee(u,v),wovenEdges.get(outlineKey(u,v))]);
+function drawCurve(g,m,n,k,col,weight,alpha){
+ if(!k){line(g,m,n,col,weight,alpha);return}
+ g.save();g.strokeStyle=col;g.lineCap='round';g.globalAlpha*=alpha;g.lineWidth=weight;
+ g.beginPath();g.moveTo(...m);g.quadraticCurveTo(...k,...n);g.stroke();g.restore()
+}
+function writeJoint(g,id,x,y,R,c,lit,cur,isHub){
+ const a=angles[id],inside=done(id),k=id[0];
+ g.save();ring(g,x,y,R+2.5,paper,1,1,true);
+ if(cur){ring(g,x,y,R+6,red,1.3,.87);ring(g,x,y,R+10,red,.9,.48)}
+ if(k==='C'){
+  g.translate(x,y);g.rotate(a+PI/4);
+  g.fillStyle=c;g.fillRect(-R*.86,-R*.86,R*1.72,R*1.72);g.fillStyle=paper;
+  g.fillRect(-R*.41,-R*.41,.82*R,.82*R)
+ }else if(k==='S'||k==='A'||k==='W'){
+  ring(g,x,y,R,c,1.65,1);star(g,x,y,R*.53,c)
+ }else star(g,x,y,R,c,k==='F'&&!inside&&!lit&&!isHub);
+ if(inside&&k!=='C')ring(g,x,y,R+3,red,1.45,.95);
  g.restore()
 }
 // 卷心钤朱文小印。四边各自略有缺口，中心取一横书出遗一。
@@ -2137,8 +2762,6 @@ function inkSeal(g){
  g.quadraticCurveTo(2,-.4,-8,3);g.lineTo(-10,.2);g.fill();
  g.restore()
 }
-// 星位不动。普通线段沿用两端已裁去星群半径的静态坐标。
-const strokes=edges.map(([u,v])=>[u,v,...segment(u,v)]);
 function mapDraw(g,suppressLabels=false,pad=1){
  // 小屏缩至全图只题当前点和合例，导出按原尺幅排题。
  const smallDisc=g.canvas===sky&&sky.clientWidth>0&&sky.clientWidth<=520;
@@ -2155,42 +2778,38 @@ function mapDraw(g,suppressLabels=false,pad=1){
  const visible=([x,y])=>Math.abs(x-originX)<=reach&&Math.abs(y-originY)<=reach;
  inkOutline(g);
  // 朱砂主脉置于普通支路之上。
- const brightEdges=[];
+ const own=figureFor(active),brightEdges=[];
  for(const edge of strokes){
-  const [u,v,m,n]=edge;
-  if(chosen.has(u)&&chosen.has(v)){brightEdges.push(edge);continue}
+  const [u,v,k,index]=edge,lit=chosen.has(u)&&chosen.has(v);
+  const [m,n]=segment(u,v);
+  if(lit){brightEdges.push([u,v,m,n,k]);continue}
   if(Math.min(m[0],n[0])>originX+reach||Math.max(m[0],n[0])<originX-reach||
      Math.min(m[1],n[1])>originY+reach||Math.max(m[1],n[1])<originY-reach)continue;
-  const kept=done(u)&&done(v);
-  const opacity=filter&&(!inView(u)||!inView(v))?.1:kept?.94:.74;
-  edgeStroke(m,n,kept?gold:ice,false,opacity)
+  const kept=done(u)&&done(v),strong=index!==undefined;
+  const opacity=filter&&(!inView(u)||!inView(v))?.07:kept?.93:strong?(index===own?.98:.81):.43;
+  const scale=(tiny?1.23:1)*lineScale;
+  if(strong&&index===own)drawCurve(g,m,n,k,ice,9*scale,.085);
+  drawCurve(g,m,n,k,kept?gold:ice,(strong?(index===own?2.69:2.17):1.34)*scale,opacity)
  }
- for(const [,,m,n] of brightEdges)edgeStroke(m,n,bright,true,1);
- function edgeStroke(m,n,col,live,opacity){
-  if(live&&!deep){
-   const len=Math.hypot(n[0]-m[0],n[1]-m[1]),lead=compact?6:3.4;
-   if(len>0){
-    const dx=(n[0]-m[0])*lead/len,dy=(n[1]-m[1])*lead/len;
-    m=[m[0]-dx,m[1]-dy];n=[n[0]+dx,n[1]+dy]
-   }
-  }
-  line(g,m,n,col,(live?(compact?4.65:3.36):compact?2.46:1.72)*lineScale,opacity);
-  if(live||detail&&opacity>.4){
+ for(const [,,m,n,k] of brightEdges){
+  drawCurve(g,m,n,k,bright,(compact?4.7:3.18)*lineScale,1);
+  if(!k&&zoom>1.6){
    const dx=n[0]-m[0],dy=n[1]-m[1],x=m[0]+dx*.59,y=m[1]+dy*.59;
-   const f=Math.min(1,Math.sqrt(dx*dx+dy*dy)/11)*(live?1:.65)*arrowScale;
-   g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));g.scale(f,f);g.fillStyle=col;g.globalAlpha*=opacity;
+   const f=Math.min(1,Math.hypot(dx,dy)/11)*arrowScale;
+   g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));g.scale(f,f);g.fillStyle=bright;
    g.beginPath();g.moveTo(5,0);g.lineTo(-3.5,3.6);g.lineTo(-1,0);g.lineTo(-3.5,-3.6);g.fill();g.restore()
   }
  }
  paintThreads(g);const titles=[];
  for(const [id,xy] of Object.entries(node)){
   if(!visible(xy))continue;
-  const [k,i]=parse(id),[x,y]=xy,lit=chosen.has(id),cur=active===id,near=next.includes(id),a=angles[id],R=sizeOf(id),r=rank[id];
+  const [k,i]=parse(id),[x,y]=xy,lit=chosen.has(id),cur=active===id,near=next.includes(id),a=angles[id],R=dotSize(id),r=rank[id];
   const faded=filter&&!inView(id)&&!lit;if(faded){g.save();g.globalAlpha=.13}
   const col=lit?bright:near?ivory:done(id)?gold:r===1||r===2?ivory:ice;
   if(k==='O'){
    inkSeal(g)
   }else{
+   if(cur&&detail){
    if(cur)bloom(g,x,y,R+5,red,.92);
    g.save();g.translate(x,y);g.scale(R/29,R/29);
    if(!cur&&!lit&&!near&&!done(id))g.globalAlpha*=r===6||r===7?.95:1;
@@ -2206,18 +2825,19 @@ function mapDraw(g,suppressLabels=false,pad=1){
     }
    }
    g.restore();
+   }else writeJoint(g,id,x,y,R,col,lit,cur,figuresByNode.get(id)===own);
    const titleWanted=compact ? cur||(r===1&&active==='O')||(lit&&k==='C')
-    : cur||lit||near||detail||(deep&&nameNeighbours&&[2,4,5,7,8].includes(r))||r===2||r===1||(k==='F'&&i%7===0);
+    : cur||lit||near||detail||k==='C'||(deep&&nameNeighbours&&[2,4,5,7,8].includes(r))||r===2||r===1||(k==='F'&&i%7===0);
    if(!suppressLabels&&!faded&&titleWanted){
-    const text=meta[id][0],f=tiny?Math.max((cur?31:26)*phoneSize/zoom,7):detail?Math.max(6.8,17/zoom):deep?11.4:cur?19:lit||near?15:r===2?15:14;
+    const text=meta[id][0],f=tiny?Math.max((cur?31:26)*phoneSize/zoom,7):detail?Math.max(6.8,17/zoom):deep?11.4:cur?22:lit||near?17:r===2||k==='C'?16:14;
     titles.push({id,x,y,text,f,lit,cur,near,r,a,R,priority:cur?7:lit?6:near?5:r===2?4:k==='C'?3:2})
    }
   }
-  if(done(id)){
+  if(done(id)&&(id==='O'||cur&&detail)){
    if(k==='F')ring(g,x,y,R+3,red,1.5);
    else{ring(g,x,y,7,red,1.5);ring(g,x,y,2,red,1,1,true)}
   }
-  if(faded)g.restore();hit.push([id,x,y,R+6])
+  if(faded)g.restore();hit.push([id,x,y,Math.max(R+6,sizeOf(id)+(tiny?8:2))])
  }
  // 每行文字都让开实体星群。低倍率优先显示选中路径。
  const occupied=[];
@@ -2234,7 +2854,7 @@ function mapDraw(g,suppressLabels=false,pad=1){
    let penalty=((px<w||px>1060-w||py<h||py>1060-h)?160:0)+j*.34;
    if(penalty>=cost||occupied.some(k=>Math.abs(k.x-px)<w+k.w+1&&Math.abs(k.y-py)<h+k.h+1))continue;
    for(let j=0;j<hit.length;j++){
-    const entry=hit[j],r=entry[3]-6;
+    const entry=hit[j],r=dotSize(entry[0])+2;
     const dx=Math.abs(entry[1]-px)-w;
     if(dx>=r||entry[0]===id)continue;
     const dy=Math.abs(entry[2]-py)-h;
@@ -2280,6 +2900,8 @@ function traceRoute(opening=false){
   const [a,b]=segment(path[i],path[i+1]);
   key(node[path[i]],i/last,0,.38);
   key(a,(i+.24)/last,.85,1);
+  const k=inkKnee(path[i],path[i+1]);
+  if(k)key(k.map((v,j)=>(a[j]+b[j]+2*v)/4),(i+.5)/last,.9,1);
   key(b,(i+.77)/last,.86,.8)
  }
  key(node[path[last]],1,0,1.3);
@@ -2528,7 +3150,7 @@ function finishView(){
 function paint(){
  if(!shown)return;
  stopFlight();stopWheel();clearRoute();colors();cursorRing('');drawSky();
- setScale();saveView();$('rlens').textContent=activeFilter()?'观象 ·':'观象'
+ setScale();saveView();$('rlens').textContent=activeFilter()?'筛选 ·':'筛选'
 }
 function resize(repaint=true){
  const field=$('firmament'),fw=field.clientWidth,fh=field.clientHeight;
@@ -2560,10 +3182,11 @@ function selectStar(id,center,keepPan=false){
  history.replaceState(null,'','#rings/'+id);
  colors();read();reading.scrollTop=0
 }
-function choose(id,center=false){
+function choose(id,center=false,follow=false){
  if(!ids.includes(id))return;
  if(!shown){open(id);return}
  const old=visibleView();if(id!==active)memo();inkFlow.close();
+ if(follow)goal=done(id)?'':id;
  if(goal&&!parents(goal).includes(id))goal='';
  if(!goal&&rank[id]>0&&!done(id))goal=id;
  if(!restoring){settleOpening();softChart()}
@@ -2572,6 +3195,7 @@ function choose(id,center=false){
 }
 let restoring=false;
 function open(id){
+ if(weaving)exitWeave();
  const switched=inkFlow.ready&&!shown;
  if(switched)inkFlow.scene();
  restoring=!inkFlow.ready||switched;
@@ -2588,6 +3212,7 @@ function open(id){
  if(switched)traceRoute()
 }
 function leave(){
+ if(weaving)exitWeave();
  if(!shown)return;
  saveView();
  clearNotice();interrupt();inkFlow.stop('layout');$('atlas').classList.remove('sliding');
@@ -2648,7 +3273,10 @@ function focusCluster(id){clearNotice();const old=uncoverMap();
  const coords=[...family].map(n=>node[n]);
  const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]),mx=Math.max(...xs),my=Math.max(...ys),lx=Math.min(...xs),ly=Math.min(...ys);
  zoom=Math.max(1.8,Math.min(5,900/(Math.max(mx-lx,my-ly)+110)));
- pan=[clamp((530-(mx+lx)/2)*zoom),clamp((530-(my+ly)/2)*zoom)];slide(old)
+ if(id[0]==='F'&&zoom<2.75){
+  zoom=2.75;pan=node[id].map(x=>clamp((530-x)*zoom))
+ }else pan=[clamp((530-(mx+lx)/2)*zoom),clamp((530-(my+ly)/2)*zoom)];
+ slide(old)
 }
 function badge(id){
  const [k,i]=parse(id);
@@ -2715,6 +3343,7 @@ function emblem(box,id,selected,toggle){
   const entry=principles[shape-100];
   const play=btn('演图',()=>{
    if(!anim||!c.isConnected)return;
+   if(!c.offsetWidth)c.closest('.sheet')?.querySelector('[data-leaf=gloss]')?.click();
    const frame=c.getBoundingClientRect(),area=reading.getBoundingClientRect();
    if(frame.top<area.top||frame.bottom>area.bottom)c.scrollIntoView?.({block:'nearest',behavior:'smooth'});
    readFigure(c,figurePts,entry)
@@ -2799,7 +3428,7 @@ function classicLink(entry){
  a.href=entry.url;a.target='_blank';a.rel='noopener noreferrer';a.title='打开原典 · 需要联网';
  return a
 }
-function readingLeaves(box,id,d){
+function readingLeaves(box,id,d,aux){
  const strip=el('div','','leafStrip'),pages=el('div','','leafPages'),all=[];
  strip.setAttribute('role','group');strip.setAttribute('aria-label','题跋折页');
  function leaf(key,title){
@@ -2822,13 +3451,14 @@ function readingLeaves(box,id,d){
    pair.page.hidden=!show
   }
   if(first)return;
+  if(key==='kin'||current==='kin')paint();
   if(key)inkFlow.enter('fold-in',pages,4,210,0,.1);
   // 折页在视口内时不挪动。否则对齐图首或签首，避免半截按钮留在页眉下。
   if(key&&strip.getBoundingClientRect){
    const edge=reading.getBoundingClientRect(),tab=strip.getBoundingClientRect();
    const end=pages.getBoundingClientRect().bottom;
    if(end>edge.bottom-8){
-    const figure=box.querySelector('.fine').getBoundingClientRect();
+    const figure=box.querySelector('.fine')?.getBoundingClientRect()||tab;
     const anchor=figure.height&&figure.top<tab.top&&end-figure.top<edge.height-16?figure:tab;
     reading.scrollTop+=Math.max(0,anchor.top-edge.top-5)
    }
@@ -2855,7 +3485,8 @@ function readingLeaves(box,id,d){
   const peer=principles.find(t=>t.title===d.compare[0]);
   if(peer)story.append(link(peer.id,'turnTo'))
  }
- const kin=leaf('kin','关联');
+ if(!d&&!ready(id)&&id!=='O')leaf('gloss','物证');
+ const kin=leaf('kin',d?'关联':'来路与旁证');
  if(d){
   const list=el('div','','accord');
   for(const [kind,other,scene] of d.links){
@@ -2876,14 +3507,21 @@ function readingLeaves(box,id,d){
   }
   kin.append(head('星路'))
  }
- kin.append(routeRows(id));neighbors(kin,id);
- if(!d){
-  // 内圈直接列出星路，保留从樊桥逐重选星的短路。
-  box.append(kin);kin.hidden=false
- }else{
-  box.append(strip,pages);
-  turnLeaf(openedLeaves.has(id)?openedLeaves.get(id):'gloss',true)
+ if(d)kin.append(routeRows(id));
+ else{
+  const next=el('div','','nextStars');
+  if(children(id).length>0){
+   next.append(el('small',id==='O'?'可入三世':'通往'));
+   for(const k of children(id))next.append(link(k,done(k)?'sealed':''));
+   box.append(next)
+  }
+  const prev=el('div','','krow');
+  if(previous(id).length){prev.append(el('small','来处'));for(const k of previous(id))prev.append(link(k));kin.append(prev)}
  }
+ neighbors(kin,id);
+ kin.append(aux,steps(id));
+ box.append(strip,pages);
+ turnLeaf(openedLeaves.get(id)||'',true)
 }
 function fine(box,id){
  const choices=id[0]==='C'?[id,...roots(id).reverse()]:[id];
@@ -2925,8 +3563,8 @@ function read(){
  const offer=el('div','','offer onward'),tools=el('div','','mapTools'),extras=el('div');
  const available=ready(id)&&id!=='O',start=!done('O')&&!record.length&&!proofs.includes(id);
  box.dataset.kind=id[0];
- if(d&&!available)box.dataset.preview='1';
- const state=done(id)?'已入行记':goal&&id!==goal?'所向 · '+name(goal):badge(id);
+ if(!available)box.dataset.preview='1';
+ const state=done(id)?'已入行记':goal&&id!==goal?'所向 · '+name(goal):d?String(parse(id)[1]+1).padStart(2,'0')+' / 49':ready(id)?'可行':badge(id);
  cap.append(btn(layer(id)+'　⌄',()=>directory(rank[id]),'rubric'),el('span',state,'lineage'));
  const title=el('div','','name');title.append(el('h2',name(id)));
  const verse=el('p',meta[id][1],'verse');
@@ -2943,7 +3581,8 @@ function read(){
   if(!goal&&id!=='O'&&!done(id))goal=id;
   choose((id!=='O'&&nextFor(id))||(goal&&nextFor(goal))||'W0',true)
  }
- if(start)proceed('从樊桥启程',begin);
+ const intention=chosenLabel(id);
+ if(start)proceed(intention?'循路 · '+intention:'从樊桥启程',begin);
  else if(!ready(id)){
   const dest=goal&&children(id).find(n=>parents(goal).includes(n)&&ready(n))||goal&&nextFor(goal)||nextFor(id)||children(id).find(ready);
   if(dest)proceed((goal&&!inkPath().includes(dest)?'转支 · ':'循线 · ')+name(dest),()=>{if(!goal&&!done(id))goal=id;choose(dest,true)});
@@ -2964,20 +3603,25 @@ function read(){
    }
   }else offer.prepend(item)
  }
- offer.append(tools);
+ if(!available)offer.append(tools);
  if(!canSave)box.append(note('当前浏览器未能保存行记。离开本页会丢失进度。'));
  if(id!=='O'&&!ready(id)&&!done(id)){
   const missing=previous(id).filter(k=>!done(k)).map(name);
   const alt=Object.values(resolutions).some(out=>out[2]===id);
   const hint=d&&missing.length?'循朱线请「'+missing.join('」「')+'」作证'+(alt?'，或试五案':'')+'。':
     missing.length?'先记下「'+missing.join('」「')+'」'+(alt?'，也可由五案取证':'')+'。':'先循朱线，补齐来处。';
-  box.append(el('p',hint,'beforeStep'))
+  if(!start)box.append(el('p',hint,'beforeStep'))
  }
- box.append(offer);
- fine(box,id);
- if(!d&&id[0]!=='A'&&id!=='O'&&!available)box.append(el('div',shapeNames[meaning(id)[0]]||'','figureNote'));
- readingLeaves(box,id,d);
- box.append(aux,steps(id));
+ if(available){
+  if(offer.children.length)box.append(offer);
+  fine(box,id);box.append(tools);
+ }else{
+  box.append(offer);
+  if(id!=='O')fine(box,id);else toggleOnMap=null
+ }
+ if(id!=='O')weaveDoor(box,id);
+ readingLeaves(box,id,d,aux);
+ if(id==='O')weaveDoor(box,id);
  inkFlow.clear('fold');inkFlow.stop('fold-in');
  if(!restoring&&reading.firstElementChild)inkFlow.keep('page',[reading],165);
  reading.replaceChildren(box);
@@ -2993,9 +3637,9 @@ function help(){
  head('从一双筷子开始'),p('点五案行仪。先摆一副长短箸，再去翻县志，改一改时令。换证人或换一世，同一桌饭可能会有另一位客人。实证可直接写入星图。'),
  head('一人执筹，四十九性在外'),
  p('桥心算第一重。第二重入三世，第三重见异，第四重辨时，第五重行仪。到了第六重，才知道两场不同的仪可以合成一条例。再请宿星照见遗痕，走到神席前，最后由人间个案验明所选的性向。'),
- p('第九重每一性自成一座星群。看「图义」读星形与原典，开「试法」找出可改变的条件，读「人间」看这条性向如何在旧案里显现。点「近观」看一条例如何连成几座星群，点「全程」反查每一重。朱线只引一条路，合流所需的其他见证仍以墨线相连。点另一支可改循那条路。'),
+ p('图上以实星和连线共同成象。触「观合象」看两场仪式如何相遇，点任一星可回到九重。两种推演只作预览，点「循路去」才选定目标，原有来路与物证依然要亲历。看「图义」读星形与原典，开「试法」找出可改变的条件，读「人间」看这条性向如何在旧案里显现。点「近观」看一条例如何连成几座星群，点「全程」反查每一重。朱线只引一条路，合流所需的其他见证仍以墨线相连。点另一支可改循那条路。'),
  note('收跋可铺开整幅星图，再按藏名可隐去题名。存图将按当前星路导出完整画卷。静观可关闭动效。'),
- note('点重次数字翻目录。单击选星，双击近观，滚轮与双指缩放，拖动移图。方向键移星，Home 回樊桥，Esc 复位。按 / 搜全文。放大至 410% 可点星群里的朱圈翻阅卷宗。点选右侧细图的子星，或放大至 255% 后直接点选当前星群的小星。'),
+ note('点重次数字翻目录。单击选星，双击近观，滚轮与双指缩放，拖动移图。方向键移星，Home 回樊桥，Esc 复位。按 / 搜全文。放大至 410% 可点星群里的朱圈翻阅卷宗。展开图义或物证后点选右侧细图的子星，或放大至 255% 后直接点选当前星群的小星。'),
  note('外圈题名、箴言取自古籍。释义、星图排布与人间个案皆为本作演绎。行记保存在此浏览器，旧卷与九重各自记载。'),
  btn('看「应」的来路 · 人间隔门',()=>choose('F4',true),'primary'),btn('查典源',sources,'link'))
 }
@@ -3152,6 +3796,7 @@ sky.onpointercancel=sky.onlostpointercapture=releasePointer;
 sky.onpointerleave=()=>{if(hover)cursorRing('');tip.hidden=true};
 window.addEventListener('keydown',e=>{
  if(!shown||dialog.open)return;
+ if(weaving){if(e.key==='Escape'){e.preventDefault();exitWeave()}return}
  if(e.key==='/'){e.preventDefault();search();return}
  if(e.key==='Escape'){if(quiet){quietView(false);return}if(expanded)$('expand').onclick();adjust(1);return}
  if(e.target!==sky)return;
@@ -3289,7 +3934,7 @@ function brushPlan(){
  const r=rand(2069),small=discWidth<540;
  const weight=small?1.45:1,root=inkSeeds(34,r),shell=[],seeds=[];
  const project=([x,y])=>[530+pan[0]+(x-530)*zoom,530+pan[1]+(y-530)*zoom];
- const path=inkPath().map(id=>project(node[id]));
+ const chosen=inkPath(),path=chosen.map(id=>project(node[id]));
  const count=small?33:45;
  for(let i=0;i<count;i++){
   const a=(i+r()*.6)*T/count;
@@ -3301,7 +3946,7 @@ function brushPlan(){
   const [x,y]=project(node[id]),radius=Math.hypot(x-530,y-530);
   if(radius<24||x<-28||x>1088||y<-28||y>1088)continue;
   seeds.push({x,y,radius,delay:r()*11,dx:(x-530)/radius,dy:(y-530)/radius,
-   w:weight*(2.5+2*r()),hot:r()>.67,tail:16+25*r()})
+   w:weight*(2.5+2*r()),focus:chosen.includes(id),hot:r()>.67&&rank[id]<8,tail:16+25*r()})
  }
  return {weight,root,shell,seeds,path}
 }
@@ -3352,7 +3997,7 @@ function brushFront(g,plan,radius,t,fade){
   if(dt<0||dt>1)continue;
   const {x,y,dx,dy}=s,d=dt*s.tail;
   const w=s.w*(1-dt),color=s.hot?bright:ice;
-  ring(g,x,y,7+dt*15,color,weight*2.5,.85*(1-dt)*fade);
+  if(s.focus)ring(g,x,y,7+dt*15,bright,weight*2.5,.85*(1-dt)*fade);
   ring(g,x+dx*d,y+dy*d,w,color,1,.95*(1-dt)*fade,true)
  }
  // 朱线只有既有的一支。锋尖与本重星群同步，不另造捷径或改变依赖。
@@ -3365,7 +4010,7 @@ function brushFront(g,plan,radius,t,fade){
 }
 
 function unroll(replay=false){
- if(!shown||dialog.open||!sky.nodeType)return;
+ if(weaving||!shown||dialog.open||!sky.nodeType)return;
  settleOpening();clearRoute();
  if(flight){stopFlight();paint()}
  if(writing.length)penPaths=writing;
@@ -4269,7 +4914,7 @@ function deity(i){
  const d=lives[i];modal('三十六席　／　'+d.title);
  const [,primary,secondary,source,lost,way,take,account,dispute]=seatRecords[i];
  const goToNature=(label,title)=>btn(label+' · '+title,()=>choose(principles.find(x=>x.title===title).id,true),'outline');
- panel.append(head(d.old+'　·　俗称'+d.folk+'　·　讳「'+d.ban+'」'),p(source),
+ panel.append(head(seatNames[i][2]+(seatNames[i][0]!==d.title?'　·　旧卷作「'+seatNames[i][0]+'」':'')),note(d.old+'　·　俗称'+d.folk+'　·　讳「'+d.ban+'」'),p(source),
   goToNature('主掌',primary),goToNature('兼掌',secondary),p('职在'+d.power+'。'+d.limit+'。'),note([d.a,d.symbol,d.followers,'遗物 · '+d.relic].join('　')),
   head('得失　／　'+eras[d.era]+'之争'),p(lost),p(dispute),btn('对读旧史与旁证',()=>{modal(d.title+'　／　异辞');panel.append(head(eras[d.era]),p(wars[d.era][1]),p(counter[d.era]),head('席上传闻'),p(d.origin+'。'),p(d.history.join('　／　')),btn('回席传',()=>deity(i),'outline'))},'outline'));
  for(const [k,t] of [['ally','结盟'],['rival','相争'],['prior','承法']])panel.append(btn(t+' · '+name(d[k]),()=>deity(parse(d[k])[1]),'outline'));
@@ -4382,7 +5027,7 @@ function slide(old,route=false){
  const stamp={zoom:old.zoom,pan:old.pan,handle:0};
  const duration=Math.min(540,205+132*delta+distance*.05);
  tip.hidden=true;
- setScale();saveView();$('rlens').textContent=activeFilter()?'观象 ·':'观象';
+ setScale();saveView();$('rlens').textContent=activeFilter()?'筛选 ·':'筛选';
  if(route){
   const z=zoom,p=pan;
   try{zoom=stamp.zoom;pan=stamp.pan;drawSky()}finally{zoom=z;pan=p}
@@ -4405,7 +5050,7 @@ function slide(old,route=false){
 const activeFilter=()=>filters.a||filters.world>=0||filters.era>=0||filters.kind;
 function paintThreads(g){
  const seenLines=new Set();
- for(const e of localOf(active)){
+ if(zoom>=1.55||openedLeaves.get(active)==='kin')for(const e of localOf(active)){
   const b=otherEnd(e,active);if(seenLines.has(b)||!inView(b))continue;seenLines.add(b);
   if(previous(active).includes(b)||children(active).includes(b))continue;
   const [a,t]=segment(e.u,e.v),friend=e.kind!=='相争',c=e.gate||!friend?ivory:e.kind==='承法'?gold:blue;
@@ -4445,7 +5090,7 @@ function annotate(box,id){
  box.append(band)
 }
 function lens(){
- modal('观象　／　按世、纪与性相寻星');
+ modal('筛选　／　按世、纪与性相寻星');
  function pick(t,k,opts,values){
   panel.append(head(t),strip(['不限',...opts],values.indexOf(filters[k])+1,i=>{filters[k]=i?values[i-1]:typeof values[0]==='number'?-1:'';lens()}))
  }
@@ -4480,7 +5125,7 @@ function extraSearch(q,out){
  for(const d of schools)if([d.title,d.thesis,d.claim].join('').includes(q))out.append(result(d.title,d.thesis,()=>desk(5),'诸家'));
  for(const [k,s] of Object.entries(elements))if((k+s).includes(q))out.append(result(k,s,()=>desk(4),'性相'));
  for(const d of scraps)if((d.title+d.text).includes(q))out.append(result(d.title,d.text,()=>slipRead(d),'案牍'));
- lives.forEach((d,i)=>{if([d.title,d.old,d.folk,d.ban,d.origin,d.power,d.limit,d.symbol,d.followers,d.history,d.relic,...seatRecords[i]].join(' ').includes(q))out.append(result(d.title,d.origin,()=>deity(i),'席传'))});
+ lives.forEach((d,i)=>{if([...seatNames[i],d.title,d.old,d.folk,d.ban,d.origin,d.power,d.limit,d.symbol,d.followers,d.history,d.relic,...seatRecords[i]].join(' ').includes(q))out.append(result(d.title,d.origin,()=>deity(i),'席传'))});
  counter.forEach((s,i)=>{if((s+wars[i].join('')).includes(q))out.append(result(eras[i],s,()=>{filters.era=i;lens()},'四纪'))})
 }
 $('rdesk').onclick=()=>desk();$('rlens').onclick=lens;$('rcompare').onclick=()=>compare();
@@ -4526,12 +5171,17 @@ function exportWorld(){
    requires:previous(id),unlocks:children(id),references:refs(id),leaves:wanted,alternative:Object.keys(resolutions).filter(k=>resolutions[k][2]===id),
    children:term.map((name,i)=>({id:id+'.'+i,name,point:i,depth:Math.min(3,1+new Set(geometry[shape].pts.map(p=>Math.round(Math.hypot(...p)*3)).filter(t=>t<Math.round(Math.hypot(...geometry[shape].pts[i])*3))).size)}))}
  });
- return {schema:'dayan.2',size:1060,layers:cycles,worlds,schools,elements,calendar:termsOfYear,witnesses:furnishings,targets:victims,prices:pledges,eras:wars.map((r,i)=>({title:r[0],account:r[1],ref:r[2],counter:counter[i],relic:r[3]})),powers:lives.map((d,i)=>({...d,charter:seatRecords[i]})),principles,cases:leaves.map((c,i)=>({...c,actionName:omens[i]})),treasures,resolutions,departures,geometry:geometry.filter(Boolean),nodes,relations:wefts,origins:branches.map(b=>({title:b[2],url:'https://zh.wikisource.org/wiki/'+b[3],interpretation:b[4]})),books:book.nodes,manuscriptIndex:book.manuscripts.map(d=>[d.id,d.p,d.n]),paired:book.concordance}
+ const constellations=figures.map((f,i)=>{
+  const edges=xs=>xs.map(([u,v])=>[f.members[u],f.members[v]]);
+  return {id:f.lead,title:f.title,meaning:f.mark,members:f.members,outline:edges(f.core),cross:edges(f.cross),bridge:beside(i),
+   positions:composeFigure(i).pts,choices:f.routes.map(([action,target],j)=>({action,target,positions:composeFigure(i,2*j-1).pts}))}
+ });
+ return {schema:'dayan.2',size:1060,constellations,layers:cycles,worlds,schools,elements,calendar:termsOfYear,witnesses:furnishings,targets:victims,prices:pledges,eras:wars.map((r,i)=>({title:r[0],account:r[1],ref:r[2],counter:counter[i],relic:r[3]})),powers:lives.map((d,i)=>({...d,charter:seatRecords[i]})),principles,cases:leaves.map((c,i)=>({...c,actionName:omens[i]})),treasures,resolutions,departures,geometry:geometry.filter(Boolean),nodes,relations:wefts,origins:branches.map(b=>({title:b[2],url:'https://zh.wikisource.org/wiki/'+b[3],interpretation:b[4]})),books:book.nodes,manuscriptIndex:book.manuscripts.map(d=>[d.id,d.p,d.n]),paired:book.concordance}
 }
 
 /* @end */
 /* @module api.js */
-return {open,leave,resize,searchInto,references,get shown(){return shown},deity,desk,exportWorld,unroll,interrupt,discardWriting}
+return {open,leave,resize,searchInto,references,get shown(){return shown},deity,desk,exportWorld,unroll,interrupt,discardWriting,constellation:i=>openWeave(i,document.querySelector('.seeFigure'))}
 
 
 /* @end */
@@ -4688,9 +5338,16 @@ window.addEventListener('keydown',e=>{
  let rank=list.map(n=>{let dx=pos[n.id][0]-x,dy=pos[n.id][1]-y,t=a*dx+b*dy;return [n.id,t>2?t+Math.abs(a*dy-b*dx)*2:Infinity]}).sort((a,b)=>a[1]-b[1]);
  if(isFinite(rank[0][1]))svg.querySelector('[data-key="'+rank[0][0]+'"]').focus()
 });
+$('shelves').onclick=()=>{
+ const b=$('shelves'),open=b.getAttribute('aria-expanded')!=='true';
+ if(!open)inkFlow.keep('shelves-out',[$('rnav')],125);
+ $('codex').classList.toggle('showShelves',open);b.setAttribute('aria-expanded',String(open));
+ if(open)inkFlow.enter('shelves-in',$('rnav'),-5,190)
+};
 let atlasStarted=false;
 function fromURL(){
  const [mode,id]=location.hash.slice(1).split('/');
+ if(mode==='weave'&&/^C[0-7]$/.test(id)){rings.open(id==='C0'?'F4':id);rings.constellation(+id[1]);return}
  if(mode==='cases'){rings.open();rings.desk(0);return}
  if(!mode||mode==='rings'){
   rings.open(id);
